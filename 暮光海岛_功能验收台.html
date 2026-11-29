@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>暮光海岛 · 项目功能验收台</title>
+<style>
+  :root{
+    --bg:#0a0e1a; --panel:#131a2b; --panel2:#182137; --line:#26314c;
+    --text:#e7edf7; --muted:#93a2bd; --accent:#4fd1c5; --accent2:#8b7cf6;
+    --pass:#3fb98a; --fail:#e26060; --warn:#e0a94a; --idle:#5b6780;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;line-height:1.6;padding:28px 20px 60px}
+  .wrap{max-width:1180px;margin:0 auto}
+  header{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:22px}
+  h1{font-size:26px;font-weight:700;letter-spacing:.5px}
+  h1 span{color:var(--accent)}
+  .sub{color:var(--muted);font-size:13px;margin-top:6px}
+  .stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 18px;min-width:118px}
+  .stat b{display:block;font-size:22px;color:var(--accent)}
+  .stat small{color:var(--muted);font-size:12px}
+  .bar{height:8px;background:var(--panel2);border-radius:6px;overflow:hidden;margin-top:14px}
+  .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+  nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+  nav button{background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:9px 16px;cursor:pointer;font-size:14px}
+  nav button.on{background:var(--panel2);color:var(--text);border-color:var(--accent)}
+  nav button small{color:var(--muted);margin-left:6px}
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+  .toolbar button{background:var(--accent2);color:#0a0e1a;border:0;border-radius:8px;padding:9px 16px;cursor:pointer;font-weight:700;font-size:13px}
+  .toolbar button.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+  .toolbar label{color:var(--muted);font-size:13px;margin-left:auto}
+  select,input[type=text]{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px}
+  .section{display:none}
+  .section.on{display:block}
+  .sec-desc{color:var(--muted);font-size:13px;margin-bottom:14px}
+  .card{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--idle);border-radius:10px;padding:16px 18px;margin-bottom:12px}
+  .card[data-status=pass]{border-left-color:var(--pass)}
+  .card[data-status=fail]{border-left-color:var(--fail)}
+  .card[data-status=blocked]{border-left-color:var(--warn)}
+  .card-top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .id{font-family:Consolas,monospace;font-size:12px;color:var(--accent);background:var(--panel2);padding:2px 8px;border-radius:5px}
+  .lvl{font-size:11px;padding:2px 8px;border-radius:5px;background:var(--panel2);color:var(--muted)}
+  .lvl.p0,.lvl.高{color:var(--fail)} .lvl.p1,.lvl.中{color:var(--warn)} .lvl.p2{color:var(--accent)}
+  .title{font-weight:700;font-size:15px}
+  .std{color:var(--muted);font-size:13px;margin:9px 0 4px}
+  .ev{color:#7f8da8;font-size:12px;font-family:Consolas,monospace;word-break:break-all}
+  .card-foot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+  .states{display:flex;gap:6px}
+  .states button{font-size:12px;padding:5px 11px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+  .states button.on{color:#0a0e1a;font-weight:700;border-color:transparent}
+  .states button[data-s=pass].on{background:var(--pass)}
+  .states button[data-s=fail].on{background:var(--fail)}
+  .states button[data-s=blocked].on{background:var(--warn)}
+  .states button[data-s=pending].on{background:var(--accent)}
+  .note{flex:1;min-width:180px}
+  .note input{width:100%}
+  .empty{color:var(--muted);text-align:center;padding:40px 0}
+  footer{color:#6b7892;font-size:12px;margin-top:30px;border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>暮光海岛 · <span>项目功能验收台</span></h1>
+  <div class="sub">静态验收工具 · 数据来源于《暮光海岛_调查报告》《暮光海岛_协议还原》《暮光海岛_项目审计报告》与本地工件实测 · 状态与备注仅保存在本机浏览器</div>
+  <div class="stats" id="stats"></div>
+  <div class="bar"><i id="bar"></i></div>
+</header>
+<nav id="nav"></nav>
+<div class="toolbar">
+  <button id="export">导出验收结果</button>
+  <button id="reset" class="ghost">清空本机记录</button>
+  <label>筛选状态 <select id="filter"><option value="all">全部</option><option value="pending">待验收</option><option value="pass">通过</option><option value="fail">失败</option><option value="blocked">阻塞</option></select></label>
+  <input type="text" id="search" placeholder="搜索编号 / 标题 / 证据">
+</div>
+<div id="sections"></div>
+<footer>说明：本页只做验收记录，不连接任何外部服务。点击状态按钮即写入 localStorage；导出为 JSON 文件，可交给项目方作为验收凭据。</footer>
+</div>
+<script>
+var MODULES = [
+  {id:"fix", name:"审计修复", desc:"审计报告 P0/P1/P2 发现，逐项确认是否已修复。验收标准即报告第 5 节的修复建议。", items:[
+    {id:"P0-1", lvl:"P0", title:"重建本地化 game.js 并更新指纹", std:"unpacked_script 原版重新应用 31 处 CDN 替换 + 1 处 require 补丁，保持 LF 行尾；报告与 README 的 MD5/大小同步更新，注明共 3 类改动。", ev:"审计报告 A1；调查报告第 10 节；local_project/README.md 第 5-6、73-82 行"},
+    {id:"P0-2", lvl:"P0", title:"配对规律数字改为可复现计算", std:"proto_doc.py 不再硬编码 233/237；按明确口径从 protocol_map.json 计算并同步三处文档。", ev:"审计报告 A2；ev_stage/proto_doc.py、proto_gen.py"},
+    {id:"P1-1", lvl:"P1", title:"统一协议计数为 259 / 311", std:"调查报告开头、第 6.2 节、README 第 69 行、fnd_13 全部统一；旧值标注为第 2 轮粗查口径。", ev:"审计报告 A3；protocol_raw.json 实测 259/311/155/31=756"},
+    {id:"P1-2", lvl:"P1", title:"补齐证据账本最后两轮", std:"state.json 与 findings.md 增补 fnd_19/fnd_20，handoff 补第 4 轮，证据计数改为 28。", ev:"审计报告 A4；state.json findings=18，evidence 目录实有 28 个文件"},
+    {id:"P1-3", lvl:"P1", title:"收敛四份计划文件", std:"根目录 plan.json 更新为最终状态，旧版归档，明确唯一权威版本。", ev:"审计报告 A5；plan.json / ev_stage/plan{,2,3}.json"},
+    {id:"P1-4", lvl:"P1", title:"修正镜像完整性表述并加断言", std:"写明 86 项 native zero_hit 类型构成与 manifest 4602 vs 磁盘 4534 差异；verify_mirror.py 缺失时非零退出。", ev:"审计报告 A6；verify_mirror.py 实跑输出；cdn_mirror/_missing.txt"},
+    {id:"P2-1", lvl:"P2", title:"补好友服 FS 协议族说明", std:"协议文档补 50000-50025 消息族，并说明 30 条无 OpCode 下行消息来源。", ev:"审计报告 A7；protocol_raw.json protocol/common 命名空间"},
+    {id:"P2-2", lvl:"P2", title:"重排报告结构与复现指引", std:"第 10 节并入正文，落款置文末，复现指引补第 4 轮四个工具。", ev:"审计报告 A8"},
+    {id:"P2-3", lvl:"P2", title:"安全观察反馈项目方", std:"S1-S5 作为观察报告提交，不在本项目内做验证性利用。", ev:"审计报告第 4 节"}
+  ]},
+  {id:"game", name:"游戏功能", desc:"按玩法系统逐项验收，证据为 UI 文本、prefab 与协议名三重来源。验收方式：在报告或本地工程中定位对应证据。", items:[
+    {id:"F-01", lvl:"高", title:"蘑菇蛋孵化卡池", std:"十连保底（必出传说及以上）、稀有度五档、卡池信息/抽卡协议均存在。", ev:"UI 文本 + C2LS_GetMushroomGachaInfo / MushroomGachaDraw；ev_c3a77928"},
+    {id:"F-02", lvl:"高", title:"蘑菇养成与成长实验室", std:"升级/重置/升稀有度（含看广告加速）、MBTI 属性、人口与成长实验室协议齐全。", ev:"C2LS_MushroomLevelUp / MushroomReset / UpRarity_Ad / GrowthLab"},
+    {id:"F-03", lvl:"高", title:"对抗与抢夺玩法", std:"抓小偷、偷金币、偷建筑、抢夺疲劳状态机（正常/兴奋/疲劳/脱力）可定位。", ev:"ArrestMushroomThief / StealCoins / StealProductionBuilding；ev_6fe1e8b8"},
+    {id:"F-04", lvl:"高", title:"领地战完整子系统", std:"组队/阵营/匹配/运输/仓库/贡献/任务/结算，30 条以上协议。", ev:"C2LS_TerritoryWar* 系列（12250-12351）"},
+    {id:"F-05", lvl:"中", title:"赛事与战令", std:"锦标赛、每日赛、拉锯、助威、阵营切换、战令赛季“冬日童话”可定位。", ev:"Tournament / DailyMatch / TugLane / Cheer；ev_8d18b598"},
+    {id:"F-06", lvl:"中", title:"培育社交与互助", std:"好友培育请求/收发列表/历史、海滩互助、矿区互助、订单帮助协议齐全。", ev:"FriendCultivation* / BeachAssist / MineAssist / UpdateOrderHelp"},
+    {id:"F-07", lvl:"中", title:"基建经营系统", std:"地块解锁、建筑升级、沙滩、贸易船、远征、矿山、雷达任务、派遣、图鉴可定位。", ev:"ExpandMapTile / TradeShip* / Expedition* / Mine* / RadarTask / SelectOwlOrder"},
+    {id:"F-08", lvl:"中", title:"运营与变现系统", std:"签到、周任务、邮件、兑换码、礼包、权益、订阅、激励视频广告位与 adunit 存在。", ev:"UseRedeemCode / Gift* / Entitlement* / ManageSubscription；adunit-732bde4e..."},
+    {id:"F-09", lvl:"低", title:"私域引流入口", std:"“从我的小程序启动游戏即可领取奖励”文案与群二维码 API 存在。", ev:"/client/group-qrcode/*；privateDomain 相关 UI"},
+    {id:"F-10", lvl:"高", title:"支付链路闭环", std:"建单 → 服务端发货 → 未发货补单轮询；米大师插件与贪玩通道均在。", ev:"C2LS_CreatePayOrder / PayDeliver / QueryPayNotDeliverOrder；ev_cbf6aced"}
+  ]},
+  {id:"arch", name:"协议架构", desc:"以 protocol_dump 与原始 game.js 为准，核对服务器权威架构与环境矩阵。", items:[
+    {id:"A-01", lvl:"高", title:"协议规模与字段", std:"上行 259 / 下行 311 / 共享 155+31 = 756 条消息，2280 字段，四个 .proto 一一对应。", ev:"protocol_dump/protocol_raw.json 实测"},
+    {id:"A-02", lvl:"高", title:"服务器权威架构", std:"客户端仅发 protobuf 请求，玩法状态由服务端计算；协议定义内嵌于客户端。", ev:"fnd_13；NetSocket/NetWx、authToken、OpCode 调度"},
+    {id:"A-03", lvl:"中", title:"多渠道环境矩阵", std:"微信正式服、贪玩渠道服、抖音渠道服、beta、8 个 dev 环境均可定位。", ev:"fnd_16；envMap（devHanNiao 等）"},
+    {id:"A-04", lvl:"高", title:"登录墙不可绕过", std:"本地测试号登录返回 40029 invalid code，符合预期；本地无法伪造登录。", ev:"fnd_18；local_project/README.md 第 110-122 行"},
+    {id:"A-05", lvl:"中", title:"CDN 静态资料本地化", std:"4534 文件 / 174.6 MB 镜像，import/pack 清单 0 缺失；native 86 项 zero_hit 已说明。", ev:"verify_mirror.py 实跑；审计报告 A6"}
+  ]},
+  {id:"run", name:"本地运行", desc:"微信开发者工具 + 小游戏测试号 + 本地镜像服务的实测环节。墙后无法逾越属预期，不算失败。", items:[
+    {id:"R-01", lvl:"高", title:"引擎启动", std:"Cocos Creator 3.8.4 引擎初始化无致命错误。", ev:"fnd_18；DevTools Stable 2.01.2510280 / 基础库 3.18.1"},
+    {id:"R-02", lvl:"高", title:"主场景与资源加载", std:"main.scene 打开，label-plus bundle 从 127.0.0.1:9234 加载成功。", ev:"fnd_18；serve_cdn.py"},
+    {id:"R-03", lvl:"高", title:"script 分包业务代码执行", std:"8.2MB 分包加载，Console 出现广告 SDK / recharge_flags / videoRewardPoints 日志。", ev:"local_project/README.md 第 110-118 行"},
+    {id:"R-04", lvl:"高", title:"账号服通信", std:"POST /user/login 发出且收到服务端响应（40029 属预期结果）。", ev:"fnd_18"},
+    {id:"R-05", lvl:"低", title:"resources 大包偶发失败", std:"偶发资源加载失败点“重试”可恢复，非功能缺陷。", ev:"local_project/README.md 第 138 行"},
+    {id:"R-06", lvl:"中", title:"完整进游戏（预期阻塞）", std:"无法绕过登录墙；若此项“通过”反而说明架构判断有问题，应标为阻塞而非失败。", ev:"服务器权威架构 fnd_13 / fnd_18"}
+  ]},
+  {id:"sec", name:"安全合规", desc:"静态观察项，未对目标服务做任何主动请求。验收含义为“是否已向项目方反馈并得到处置说明”。", items:[
+    {id:"S-01", lvl:"高", title:"测试 GM 密钥硬编码", std:"beta-admin-secret（6 处）与 dev secKey 已轮换/移除，或项目方给出风险接受说明。", ev:"原始 game.js 中 ad_sec_v2 请求头；审计报告 S1"},
+    {id:"S-02", lvl:"高", title:"GM 接口与内网拓扑泄露", std:"/admin/v2/user_gm_item（9 处）、192.168.*（24 处）、正式 CDN 的 GM 面板已处置。", ev:"审计报告 S2；ev_99dd6624；C2LS_Farm_Gm"},
+    {id:"S-03", lvl:"中", title:"支付字段服务端校验", std:"确认服务端不信任客户端上报的 token/userIp/params，以自身会话与订单为准。", ev:"C2LS_CreatePayOrder 字段定义；审计报告 S3"},
+    {id:"S-04", lvl:"中", title:"广告归因防篡改", std:"gdt_vid/weixinadinfo/site_id/agent_id 由服务端从微信上下文核验。", ev:"/user/login 参数；审计报告 S4"},
+    {id:"S-05", lvl:"中", title:"多渠道隐私合规", std:"Joyo / ThinkingData / 广点通 / QQ dataNexus 的数据流向被隐私政策覆盖。", ev:"fnd_11；隐私政策生效 2026-08-12；审计报告 S5"},
+    {id:"S-06", lvl:"低", title:"本地镜像回源 TLS 校验", std:"serve_cdn.py 恢复证书校验，或文件头明确标注本地研究用途与风险。", ev:"serve_cdn.py 第 34-36 行；审计报告 A10 / S6"}
+  ]}
+];
+var LABELS={pending:"待验收",pass:"通过",fail:"失败",blocked:"阻塞"};
+var KEY="twilight_acceptance_v1";
+var state={};
+try{ state=JSON.parse(localStorage.getItem(KEY)||"{}"); }catch(e){ state={}; }
+function get(id){ return state[id]||{status:"pending",note:""}; }
+function set(id,k,v){ if(!state[id]) state[id]={status:"pending",note:""}; state[id][k]=v; localStorage.setItem(KEY,JSON.stringify(state)); render(); }
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]}); }
+function total(){ var n=0; MODULES.forEach(function(m){n+=m.items.length}); return n; }
+function counts(){ var c={pending:0,pass:0,fail:0,blocked:0}; MODULES.forEach(function(m){m.items.forEach(function(it){c[get(it.id).status]++})}); return c; }
+function renderStats(){ var c=counts(),n=total(),done=c.pass+c.fail+c.blocked; document.getElementById("stats").innerHTML=
+  '<div class="stat"><b>'+n+'</b><small>验收项总数</small></div>'+
+  '<div class="stat"><b style="color:var(--pass)">'+c.pass+'</b><small>通过</small></div>'+
+  '<div class="stat"><b style="color:var(--fail)">'+c.fail+'</b><small>失败</small></div>'+
+  '<div class="stat"><b style="color:var(--warn)">'+c.blocked+'</b><small>阻塞</small></div>'+
+  '<div class="stat"><b>'+c.pending+'</b><small>待验收</small></div>'+
+  '<div class="stat"><b>'+Math.round(done/n*100)+'%</b><small>完成度</small></div>';
+  document.getElementById("bar").style.width=(done/n*100)+"%"; }
+function render(){ renderStats();
+  var f=document.getElementById("filter").value, q=document.getElementById("search").value.trim().toLowerCase();
+  MODULES.forEach(function(m){
+    var box=document.getElementById("sec-"+m.id), html='<div class="sec-desc">'+esc(m.desc)+'</div>', shown=0;
+    m.items.forEach(function(it){ var s=get(it.id);
+      if(f!=="all"&&s.status!==f) return;
+      if(q&&(it.id+" "+it.title+" "+it.ev).toLowerCase().indexOf(q)<0) return;
+      shown++;
+      html+='<div class="card" data-status="'+s.status+'"><div class="card-top">'+
+        '<span class="id">'+it.id+'</span><span class="lvl '+it.lvl.toLowerCase()+'">'+it.lvl+'</span>'+
+        '<span class="title">'+esc(it.title)+'</span></div>'+
+        '<div class="std"><b>验收标准：</b>'+esc(it.std)+'</div>'+
+        '<div class="ev">证据：'+esc(it.ev)+'</div>'+
+        '<div class="card-foot"><div class="states">'+Object.keys(LABELS).map(function(k){
+          return '<button data-s="'+k+'" class="'+(s.status===k?"on":"")+'" data-id="'+it.id+'">'+LABELS[k]+'</button>'}).join("")+'</div>'+
+        '<div class="note"><input type="text" placeholder="备注 / 验收结论" value="'+esc(s.note)+'" data-note="'+it.id+'"></div></div></div>';
+    });
+    box.innerHTML=shown?html:'<div class="empty">当前筛选条件下无验收项</div>';
+  });
+}
+function init(){ var nav=document.getElementById("nav"),secs=document.getElementById("sections");
+  MODULES.forEach(function(m,i){
+    var b=document.createElement("button"); b.textContent=m.name+" "; b.innerHTML+='<small>'+m.items.length+' 项</small>';
+    b.className=i===0?"on":""; b.onclick=function(){ document.querySelectorAll("nav button").forEach(function(x){x.classList.remove("on")}); b.classList.add("on");
+      document.querySelectorAll(".section").forEach(function(s){s.classList.remove("on")}); document.getElementById("sec-"+m.id).classList.add("on"); };
+    nav.appendChild(b);
+    var sec=document.createElement("div"); sec.className="section"+(i===0?" on":""); sec.id="sec-"+m.id; secs.appendChild(sec);
+  });
+  document.addEventListener("click",function(e){ if(e.target.tagName==="BUTTON"&&e.target.dataset.s){ set(e.target.dataset.id,"status",e.target.dataset.s); } });
+  document.addEventListener("change",function(e){ if(e.target.dataset.note){ set(e.target.dataset.note,"note",e.target.value); } });
+  document.getElementById("filter").onchange=render;
+  document.getElementById("search").oninput=render;
+  document.getElementById("export").onclick=function(){
+    var out={project:"暮光海岛",exported_at:new Date().toISOString(),summary:counts(),items:[]};
+    MODULES.forEach(function(m){m.items.forEach(function(it){var s=get(it.id);out.items.push({id:it.id,module:m.name,title:it.title,status:s.status,note:s.note,evidence:it.ev})})});
+    var blob=new Blob([JSON.stringify(out,null,2)],{type:"application/json"});
+    var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="暮光海岛_验收结果_"+new Date().toISOString().slice(0,10)+".json"; a.click(); URL.revokeObjectURL(a.href);
+  };
+  document.getElementById("reset").onclick=function(){ if(confirm("确认清空本机所有验收状态与备注？此操作不可恢复。")){ localStorage.removeItem(KEY); state={}; render(); } };
+  render();
+}
+init();
+</script>
+</body>
+</html>
