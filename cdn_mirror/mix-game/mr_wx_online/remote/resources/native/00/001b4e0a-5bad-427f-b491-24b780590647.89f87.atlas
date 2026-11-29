@@ -1,0 +1,20 @@
+
+check_mark.png
+size: 133,85
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+icon_a
+  rotate: false
+  xy: 2, 2
+  size: 82, 81
+  orig: 84, 83
+  offset: 1, 1
+  index: -1
+icon_b
+  rotate: true
+  xy: 86, 36
+  size: 47, 45
+  orig: 49, 47
+  offset: 1, 1
+  index: -1

@@ -1,0 +1,1 @@
+{"claim":"解密后wxapkg为新版18字节头格式(0xBE+u32ver=0+u32idxLen=3914+u32bodyLen=3214565+0xED+u32fileCount=53)，条目=[nameLen u32][name][offset u32][size u32]，首条目offset=3928=14+3914","prediction":"全量解析53个条目应自洽：offset单调且末条目offset+size==总长3218493","evidence_for":["decrypt2.py输出first byte 0xbe","xxd头部hex","连续条目offset/size自洽(3928+1932=5860)"]}

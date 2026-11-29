@@ -1,0 +1,34 @@
+
+facility_01.png
+size: 344,344
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+guangdian
+  rotate: false
+  xy: 155, 65
+  size: 41, 41
+  orig: 47, 46
+  offset: 3, 2
+  index: -1
+guanghuan
+  rotate: false
+  xy: 2, 2
+  size: 151, 151
+  orig: 161, 161
+  offset: 5, 5
+  index: -1
+jinbidaiguang
+  rotate: false
+  xy: 2, 155
+  size: 196, 187
+  orig: 240, 241
+  offset: 28, 23
+  index: -1
+xingxing
+  rotate: true
+  xy: 155, 108
+  size: 45, 44
+  orig: 50, 50
+  offset: 3, 3
+  index: -1

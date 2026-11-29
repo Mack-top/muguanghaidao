@@ -1,0 +1,13 @@
+
+tip.png
+size: 503,87
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+black
+  rotate: false
+  xy: 2, 2
+  size: 499, 83
+  orig: 501, 83
+  offset: 1, 0
+  index: -1

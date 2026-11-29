@@ -1,0 +1,244 @@
+
+mainscene_trainingcamp_01.png
+size: 844,844
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+lv1_qizi1
+  rotate: false
+  xy: 504, 286
+  size: 75, 96
+  orig: 75, 96
+  offset: 0, 0
+  index: -1
+lv1_qizi2
+  rotate: true
+  xy: 246, 274
+  size: 108, 189
+  orig: 110, 191
+  offset: 1, 1
+  index: -1
+xiaoshiyan_01
+  rotate: false
+  xy: 157, 492
+  size: 51, 51
+  orig: 54, 53
+  offset: 1, 1
+  index: -1
+xiaoshiyan_02
+  rotate: true
+  xy: 210, 493
+  size: 50, 44
+  orig: 53, 47
+  offset: 1, 1
+  index: -1
+xiaoshiyan_03
+  rotate: true
+  xy: 725, 151
+  size: 121, 114
+  orig: 123, 116
+  offset: 1, 1
+  index: -1
+xiaoshiyan_04
+  rotate: true
+  xy: 382, 5
+  size: 97, 103
+  orig: 99, 105
+  offset: 1, 1
+  index: -1
+xiaoshiyan_05
+  rotate: true
+  xy: 148, 3
+  size: 97, 104
+  orig: 100, 106
+  offset: 2, 1
+  index: -1
+xiaoshiyan_06
+  rotate: true
+  xy: 487, 7
+  size: 95, 71
+  orig: 97, 73
+  offset: 1, 1
+  index: -1
+xunlian_cao1
+  rotate: true
+  xy: 810, 721
+  size: 23, 28
+  orig: 25, 30
+  offset: 1, 1
+  index: -1
+xunlian_cao2
+  rotate: false
+  xy: 810, 746
+  size: 28, 28
+  orig: 30, 30
+  offset: 1, 1
+  index: -1
+xunlian_cao3
+  rotate: true
+  xy: 810, 540
+  size: 12, 20
+  orig: 14, 22
+  offset: 1, 1
+  index: -1
+xunlian_cao4
+  rotate: false
+  xy: 810, 776
+  size: 28, 35
+  orig: 30, 37
+  offset: 1, 1
+  index: -1
+xunlian_cao5
+  rotate: true
+  xy: 810, 813
+  size: 29, 32
+  orig: 31, 34
+  offset: 1, 1
+  index: -1
+xunlian_cao6
+  rotate: true
+  xy: 437, 288
+  size: 43, 42
+  orig: 45, 44
+  offset: 1, 1
+  index: -1
+xunlian_deng1
+  rotate: true
+  xy: 2, 3
+  size: 97, 144
+  orig: 99, 146
+  offset: 1, 1
+  index: -1
+xunlian_deng2
+  rotate: false
+  xy: 2, 482
+  size: 40, 61
+  orig: 40, 61
+  offset: 0, 0
+  index: -1
+xunlian_dikuai
+  rotate: false
+  xy: 256, 384
+  size: 326, 159
+  orig: 328, 161
+  offset: 1, 1
+  index: -1
+xunlian_dikuaida
+  rotate: false
+  xy: 2, 545
+  size: 597, 297
+  orig: 599, 299
+  offset: 1, 1
+  index: -1
+xunlian_dunpai
+  rotate: true
+  xy: 44, 489
+  size: 54, 41
+  orig: 56, 43
+  offset: 1, 1
+  index: -1
+xunlian_fangzi
+  rotate: false
+  xy: 584, 274
+  size: 258, 205
+  orig: 260, 207
+  offset: 1, 1
+  index: -1
+xunlian_fangzidi
+  rotate: true
+  xy: 2, 102
+  size: 377, 242
+  orig: 379, 244
+  offset: 1, 1
+  index: -1
+xunlian_fangzidi1
+  rotate: true
+  xy: 601, 481
+  size: 361, 207
+  orig: 363, 209
+  offset: 1, 1
+  index: -1
+xunlian_jian1
+  rotate: false
+  xy: 810, 637
+  size: 24, 82
+  orig: 26, 84
+  offset: 1, 1
+  index: -1
+xunlian_jian2
+  rotate: false
+  xy: 810, 554
+  size: 22, 81
+  orig: 24, 83
+  offset: 1, 1
+  index: -1
+xunlian_jiancao
+  rotate: false
+  xy: 629, 143
+  size: 94, 129
+  orig: 96, 131
+  offset: 1, 1
+  index: -1
+xunlian_jianjia
+  rotate: false
+  xy: 372, 104
+  size: 130, 168
+  orig: 132, 170
+  offset: 1, 1
+  index: -1
+xunlian_jiaren
+  rotate: false
+  xy: 246, 103
+  size: 124, 169
+  orig: 126, 171
+  offset: 1, 1
+  index: -1
+xunlian_shitou1
+  rotate: true
+  xy: 87, 490
+  size: 53, 68
+  orig: 55, 70
+  offset: 1, 1
+  index: -1
+xunlian_shitou2
+  rotate: false
+  xy: 560, 13
+  size: 113, 101
+  orig: 115, 103
+  offset: 1, 1
+  index: -1
+xunlian_shitou3
+  rotate: true
+  xy: 437, 333
+  size: 49, 64
+  orig: 51, 66
+  offset: 1, 1
+  index: -1
+xunlian_taijie
+  rotate: true
+  xy: 504, 116
+  size: 156, 123
+  orig: 158, 125
+  offset: 1, 1
+  index: -1
+xunlian_yan1
+  rotate: false
+  xy: 675, 102
+  size: 40, 39
+  orig: 42, 41
+  offset: 1, 1
+  index: -1
+xunlian_yancong
+  rotate: false
+  xy: 725, 67
+  size: 82, 82
+  orig: 84, 84
+  offset: 1, 1
+  index: -1
+xunlian_zhalan1
+  rotate: true
+  xy: 254, 2
+  size: 99, 126
+  orig: 101, 128
+  offset: 1, 1
+  index: -1

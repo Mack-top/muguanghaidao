@@ -1,0 +1,11 @@
+### Result
+Total messages: 105 (Errors: 1, Warnings: 6)
+Returning 1 messages for level "error"
+
+[ERROR] Failed to load resource: the server responded with a status of 404 (not found: /favicon.ico) @ http://127.0.0.1:9235/favicon.ico:0
+### Page
+- Page URL: http://127.0.0.1:9235/
+- Page Title: 暮光海岛 · Web 研究环境
+- Console: 1 errors, 6 warnings
+### Events
+- New console entries: .playwright-cli\console-2026-11-29T14-09-20-507Z.log#L5-L98

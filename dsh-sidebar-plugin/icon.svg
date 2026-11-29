@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4a7c8e"/>
+      <stop offset="100%" stop-color="#2d5a6b"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="12" fill="url(#bg)"/>
+  <g fill="none" stroke="#e8d5b0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Island shape -->
+    <path d="M18 38 Q14 42 16 48 Q18 52 24 50 Q28 48 32 50 Q36 52 40 50 Q46 48 44 42 Q42 38 38 36 Q32 34 26 36 Q22 37 18 38Z" fill="#c4945a" stroke="#c4945a" stroke-width="1"/>
+    <!-- Palm tree trunk -->
+    <path d="M30 36 L32 24"/>
+    <!-- Palm leaves -->
+    <path d="M32 24 Q26 18 20 20"/>
+    <path d="M32 24 Q38 18 44 20"/>
+    <path d="M32 24 Q30 16 32 12"/>
+  </g>
+  <!-- Sun/moon accent -->
+  <circle cx="48" cy="14" r="5" fill="#e8d5b0" opacity="0.8"/>
+</svg>

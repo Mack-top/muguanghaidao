@@ -1,0 +1,1 @@
+{"statement":"本地缓存包为微信PC端加密格式V1MMWX：前1024B用AES-256-CBC解密（密钥=PBKDF2-SHA1(appid,'saltiest',1000,32)，iv='the iv: 16 bytes'），其余与ord(appid[-2])=0x37逐字节XOR；解密后首字节0xBE校验通过","confidence":"derived","evidence_ids":["ev_bc4027afb643f28beb0ad3e95ec3d54f2a9a82967971e51318b944730360283f","ev_d5f89d5774c76cd390b0b6172c972f10159185a4820c3061efbfa9015d1c83ec"]}

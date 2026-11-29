@@ -1,0 +1,48 @@
+{
+  "id": "ev_ebe2e07212564ff7c21546ea417e8438a9be5038bf1eab9305ede459160ebd80",
+  "subject": {
+    "kind": "script",
+    "sha256": "ed1e77dce5fb97ee431ed720fd92a8481d5b7b14b8361684a4909a07fb13a4ca",
+    "name": "game.js"
+  },
+  "operation": "core_target_triage",
+  "params": {
+    "path": "D:/Work/git_xiaoyouxi/暮光海岛/unpacked_main/game.js"
+  },
+  "result": {
+    "description": "A script or web page",
+    "kind": "script",
+    "next_steps": [
+      {
+        "tool": "js_app_map",
+        "why": "parse the code, modules and endpoints"
+      }
+    ],
+    "plain_english": "game.js is a script or web page.",
+    "recommended_toolsets": [
+      "core",
+      "javascript"
+    ],
+    "size": 2465058
+  },
+  "summary": "game.js is a script or web page.",
+  "confidence": "inferred",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "detected_by_content",
+      "message": "the kind is detected from the first bytes and, to break ties, the file name"
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [],
+  "links": []
+}

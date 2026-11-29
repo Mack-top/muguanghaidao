@@ -1,0 +1,41 @@
+
+beach_cheerup.png
+size: 224,224
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+xiaoshiyan_02
+  rotate: false
+  xy: 2, 62
+  size: 50, 44
+  orig: 53, 47
+  offset: 1, 1
+  index: -1
+xiaoshiyan_03
+  rotate: false
+  xy: 2, 108
+  size: 121, 114
+  orig: 123, 116
+  offset: 1, 1
+  index: -1
+xiaoshiyan_04
+  rotate: false
+  xy: 125, 13
+  size: 97, 103
+  orig: 99, 105
+  offset: 1, 1
+  index: -1
+xiaoshiyan_05
+  rotate: false
+  xy: 125, 118
+  size: 97, 104
+  orig: 100, 106
+  offset: 2, 1
+  index: -1
+xingxing
+  rotate: true
+  xy: 54, 61
+  size: 45, 44
+  orig: 50, 50
+  offset: 3, 3
+  index: -1

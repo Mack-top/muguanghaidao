@@ -1,0 +1,13 @@
+{
+  "id": "unk_5734468c4fb4de7f",
+  "revision": 1,
+  "question": "游戏后端API域名与通信协议（登录/存档/排行榜上报）——业务JS在未下载的script分包(c68b8)内，主包与CDN资源中均未出现",
+  "severity": "high",
+  "domain": "general",
+  "status": "open",
+  "probes": [
+    "在微信PC端运行游戏触发script分包下载后提取；或mitmproxy抓包"
+  ],
+  "evidence_for": [],
+  "evidence_against": []
+}

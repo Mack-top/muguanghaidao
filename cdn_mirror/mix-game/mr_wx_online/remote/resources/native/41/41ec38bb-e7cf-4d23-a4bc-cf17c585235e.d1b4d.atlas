@@ -1,0 +1,41 @@
+
+dig_get.png
+size: 201,201
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+guang
+  rotate: false
+  xy: 2, 53
+  size: 55, 55
+  orig: 63, 63
+  offset: 4, 4
+  index: -1
+p
+  rotate: false
+  xy: 48, 8
+  size: 7, 7
+  orig: 9, 9
+  offset: 1, 1
+  index: -1
+rock1
+  rotate: true
+  xy: 48, 17
+  size: 34, 31
+  orig: 37, 33
+  offset: 1, 1
+  index: -1
+rock2
+  rotate: true
+  xy: 2, 2
+  size: 49, 44
+  orig: 52, 46
+  offset: 2, 1
+  index: -1
+xx
+  rotate: false
+  xy: 2, 110
+  size: 89, 89
+  orig: 89, 100
+  offset: 0, 11
+  index: -1

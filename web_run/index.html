@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>暮光海岛 · Web 研究环境</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { width:100%; height:100%; background:#05070d; overflow:hidden; }
+  body { display:flex; align-items:center; justify-content:center; }
+  #stage { position:relative; width:100vw; height:100vh; display:flex; align-items:center; justify-content:center; }
+  #gameCanvas { display:block; width:100%; height:100%; object-fit:contain; }
+  #hud { position:fixed; right:10px; top:10px; z-index:9999; width:340px; max-height:52vh; overflow:auto;
+         background:rgba(10,16,28,.88); color:#cfe3ff; font:12px/1.5 Consolas,monospace;
+         border:1px solid #2b4266; border-radius:8px; padding:10px; }
+  #hud h4 { font-size:12px; margin-bottom:6px; color:#4fd1c5; }
+  #hud .line { border-top:1px solid #223450; padding:3px 0; word-break:break-all; }
+  #hud .err { color:#ff8a8a; }
+  #hud .ok { color:#6ee7a8; }
+  #hud .warn { color:#f0c674; }
+  #toggle { position:fixed; left:10px; top:10px; z-index:10000; background:#1a2942; color:#8fd8ff;
+            border:1px solid #2b4266; border-radius:6px; padding:6px 10px; cursor:pointer; font-size:12px; }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="gameCanvas" width="750" height="1334"></canvas></div>
+<button id="toggle">显示日志</button>
+<div id="hud" style="display:none"><h4>启动诊断（暮光海岛 Web 研究环境）</h4><div id="log"></div></div>
+<script>
+(function () {
+  var logEl = document.getElementById('log');
+  var hud = document.getElementById('hud');
+  document.getElementById('toggle').onclick = function () {
+    var hide = hud.style.display !== 'none';
+    hud.style.display = hide ? 'none' : 'block';
+    this.textContent = hide ? '显示日志' : '隐藏日志';
+  };
+  function append(cls, text) {
+    var d = document.createElement('div');
+    d.className = 'line ' + (cls || '');
+    d.textContent = text;
+    logEl.appendChild(d);
+    hud.scrollTop = hud.scrollHeight;
+  }
+  window.__diag = append;
+
+  // Forward engine console into HUD (filtered)
+  var origLog = console.log, origWarn = console.warn, origErr = console.error;
+  console.log = function () { var s = Array.prototype.slice.call(arguments).join(' '); append('', 'LOG ' + s.slice(0, 260)); origLog.apply(console, arguments); };
+  console.warn = function () { var s = Array.prototype.slice.call(arguments).join(' '); append('warn', 'WARN ' + s.slice(0, 260)); origWarn.apply(console, arguments); };
+  console.error = function () { var s = Array.prototype.slice.call(arguments).join(' '); append('err', 'ERR ' + s.slice(0, 400)); origErr.apply(console, arguments); };
+  window.addEventListener('error', function (e) { append('err', 'UNCAUGHT ' + e.message + ' @ ' + e.filename + ':' + e.lineno); });
+  window.addEventListener('unhandledrejection', function (e) { append('err', 'REJECT ' + (e.reason && e.reason.message || e.reason)); });
+
+  append('ok', '1/3 加载 wx 兼容层…');
+  var s = document.createElement('script');
+  s.src = 'wx-polyfill.js';
+  s.onerror = function () { append('err', 'wx-polyfill.js 加载失败'); };
+  s.onload = function () {
+    append('ok', '2/3 加载主包 game.js（2.46MB 引擎层）…');
+    var g = document.createElement('script');
+    g.src = 'game.js';
+    g.onerror = function () { append('err', 'game.js 加载失败'); };
+    g.onload = function () {
+      append('ok', '3/3 主包执行完毕，引擎启动中（观察下方日志）…');
+      append('warn', 'wx.login 为模拟，账号服将返回 40029 —— 登录墙属预期');
+    };
+    document.head.appendChild(g);
+  };
+  document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>

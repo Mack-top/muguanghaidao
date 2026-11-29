@@ -1,0 +1,51 @@
+{
+  "id": "ev_97f0c596f5538e8c4d09ef5c4966e85a0e4bc0964e59db7180946a602551401b",
+  "subject": {
+    "kind": "text",
+    "sha256": "fa169fb2395681fcdf0b3a86553d7a66cd896d9eb9325b6f34235247c0f4d7e8",
+    "name": "plugin.json"
+  },
+  "operation": "core_target_triage",
+  "params": {
+    "path": "D:/Work/git_xiaoyouxi/暮光海岛/unpacked_plugin/plugin.json"
+  },
+  "result": {
+    "description": "A text file (notes, source code or settings)",
+    "kind": "text",
+    "next_steps": [
+      {
+        "tool": "core_text_read",
+        "why": "read it as text, a page at a time"
+      },
+      {
+        "tool": "native_bytes_find",
+        "why": "search it for a word or bytes"
+      }
+    ],
+    "plain_english": "plugin.json is a text file (a script, notes or settings).",
+    "recommended_toolsets": [
+      "core"
+    ],
+    "size": 19
+  },
+  "summary": "plugin.json is a text file (a script, notes or settings).",
+  "confidence": "inferred",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "detected_by_content",
+      "message": "the kind is detected from the first bytes and, to break ties, the file name"
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [],
+  "links": []
+}

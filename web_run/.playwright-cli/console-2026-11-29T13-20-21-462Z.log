@@ -1,0 +1,28 @@
+[      49ms] [LOG] [wx-polyfill] ready; modules: 0 @ http://127.0.0.1:9235/:48
+[     189ms] [LOG] {platform: devtools, system: Windows, language: zh_CN, screenWidth: 1280, screenHeight: 720} @ http://127.0.0.1:9235/:48
+[     249ms] [ERROR] Failed to load resource: the server responded with a status of 404 (not found: /favicon.ico) @ http://127.0.0.1:9235/favicon.ico:0
+[     431ms] [WARNING] Read json failed: path: wxfile://usr/gamecaches/cacheList.json message: Unexpected end of JSON input @ http://127.0.0.1:9235/:49
+[     570ms] [LOG] [label-plus] load materials success. @ http://127.0.0.1:9235/:48
+[     639ms] [TIMEEND] LoadScene db://assets/scene/main.scene: 66.9609375 ms @ http://127.0.0.1:9235/game.js:7953
+[     978ms] [LOG] [wx-polyfill] subpackage evaluated OK, System modules registered: 1152 @ http://127.0.0.1:9235/:48
+[    1296ms] [WARNING] [wx-polyfill] missing module: buffer -> buffer.js @ http://127.0.0.1:9235/:49
+[    1297ms] [WARNING] [wx-polyfill] missing module: long -> long.js @ http://127.0.0.1:9235/:49
+[    1298ms] [WARNING] [wx-polyfill] missing module: fs -> fs.js @ http://127.0.0.1:9235/:49
+[    1298ms] [WARNING] [wx-polyfill] missing module: fs -> fs.js @ http://127.0.0.1:9235/:49
+[    1318ms] [LOG] [TwG] [systemInfo ::, Object] @ http://127.0.0.1:9235/:48
+[    1518ms] [TIMEEND] LoadScene game: 198.73291015625 ms @ http://127.0.0.1:9235/game.js:7953
+[    3585ms] [LOG] [TwG] [init error ::, appid参数为空] @ http://127.0.0.1:9235/:48
+[    3586ms] [LOG] {ios_recharge: true, and_recharge: true} @ http://127.0.0.1:9235/:48
+[    3586ms] [LOG] [TwG] [createVideoReward : , Object] @ http://127.0.0.1:9235/:48
+[    3588ms] TypeError: t.list[e].Ad.onLoad is not a function
+    at t.registerVideoAd (eval at <anonymous> (http://127.0.0.1:9235/wx-polyfill.js:238:18), <anonymous>:1092:47948)
+    at n.default.t.createVideoReward (eval at <anonymous> (http://127.0.0.1:9235/wx-polyfill.js:238:18), <anonymous>:1092:61565)
+    at e.createVideoReward (eval at <anonymous> (http://127.0.0.1:9235/wx-polyfill.js:238:18), <anonymous>:1816:4527)
+    at i.createVideoAd (eval at <anonymous> (http://127.0.0.1:9235/wx-polyfill.js:238:18), <anonymous>:25:1449)
+    at eval (eval at <anonymous> (http://127.0.0.1:9235/wx-polyfill.js:238:18), <anonymous>:749:3036)
+    at eval (eval at <anonymous> (http://127.0.0.1:9235/wx-polyfill.js:238:18), <anonymous>:1816:2453)
+    at eval (eval at <anonymous> (http://127.0.0.1:9235/wx-polyfill.js:238:18), <anonymous>:1092:58078)
+[    4097ms] [WARNING] [wx-polyfill] wx.login called — fake code (server will reject with 40029) @ http://127.0.0.1:9235/:49
+[    4762ms] [ERROR] [TwG][2026-11-29T13:20:26.223Z][Error] Server login failed: {error: appid参数为空, timestamp: 2026-11-29T13:20:26.223Z} @ http://127.0.0.1:9235/:50
+[    4762ms] [ERROR] [TwG][2026-11-29T13:20:26.224Z][Error] Login failed: {error: appid参数为空, timestamp: 2026-11-29T13:20:26.224Z} @ http://127.0.0.1:9235/:50
+[    4763ms] [LOG] [wx.showModal] 提示 appid参数为空 @ http://127.0.0.1:9235/:48

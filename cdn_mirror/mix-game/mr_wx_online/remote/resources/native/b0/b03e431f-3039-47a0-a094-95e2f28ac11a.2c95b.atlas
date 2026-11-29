@@ -1,0 +1,34 @@
+
+cloudframe.png
+size: 1140,1140
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+cloud1a
+  rotate: true
+  xy: 717, 391
+  size: 747, 239
+  orig: 747, 239
+  offset: 0, 0
+  index: -1
+cloud2
+  rotate: false
+  xy: 476, 29
+  size: 405, 360
+  orig: 405, 360
+  offset: 0, 0
+  index: -1
+cloud3
+  rotate: false
+  xy: 2, 581
+  size: 713, 557
+  orig: 713, 557
+  offset: 0, 0
+  index: -1
+cloud4
+  rotate: false
+  xy: 2, 2
+  size: 472, 577
+  orig: 472, 577
+  offset: 0, 0
+  index: -1

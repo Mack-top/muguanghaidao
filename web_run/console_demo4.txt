@@ -1,0 +1,20 @@
+### Result
+Total messages: 5 (Errors: 2, Warnings: 0)
+
+[LOG] [wx_shim] ready, API surface: 78 @ http://127.0.0.1:8931/web/wx_shim.js?v=4:342
+[LOG] [boot] root game.js executed @ http://127.0.0.1:8931/web/boot.js?v=4:74
+[ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:8931/favicon.ico:0
+[LOG] {platform: devtools, system: devtools, version: 8.0.60, SDKVersion: 2.33.0, enableDebug: false} @ http://127.0.0.1:8931/web/boot.js?v=4:74
+[ERROR] [wx] subpackage load fail: engine Error: module not found: cocos/cocos2d-js-min.js (as cocos/cocos2d-js-min.js) from base "subpackages/engine"
+    at http://127.0.0.1:8931/web/boot.js?v=4:38:23
+    at Object.eval [as f] (eval at <anonymous> (http://127.0.0.1:8931/web/wx_shim.js?v=4:261:18), <anonymous>:18617:1)
+    at http://127.0.0.1:8931/web/boot.js?v=4:44:11
+    at eval (eval at <anonymous> (http://127.0.0.1:8931/web/wx_shim.js?v=4:261:18), <anonymous>:18631:10)
+    at eval (<anonymous>)
+    at http://127.0.0.1:8931/web/wx_shim.js?v=4:261:18 @ http://127.0.0.1:8931/web/boot.js?v=4:74
+### Page
+- Page URL: http://127.0.0.1:8931/?v=4
+- Page Title: 幸福小厨师 - 本地 Web 运行时
+- Console: 2 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli\console-2026-11-29T14-04-05-423Z.log#L5-L109

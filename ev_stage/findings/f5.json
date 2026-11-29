@@ -1,0 +1,1 @@
+{"statement":"主包game.js(2.46MB)为纯引擎层：仅Cocos引擎+微信适配器（wx.request/storage/loadSubpackage等引擎API），无任何业务关键词与业务URL；游戏业务逻辑在独立script分包（root=/subpackages/script/，版本c68b8），该分包按需从微信服务器下载，本地缓存中不存在","confidence":"derived","evidence_ids":["ev_ebe2e07212564ff7c21546ea417e8438a9be5038bf1eab9305ede459160ebd80","ev_d6e1177dda19d8209208328428d72d7c731c54271d7d1eb96145f5846beec3be"]}

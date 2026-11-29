@@ -1,0 +1,97 @@
+
+mainscene_magictower_01.png
+size: 1494,1494
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+1
+  rotate: true
+  xy: 632, 420
+  size: 419, 439
+  orig: 421, 441
+  offset: 1, 1
+  index: -1
+2
+  rotate: false
+  xy: 1073, 400
+  size: 419, 439
+  orig: 421, 441
+  offset: 1, 1
+  index: -1
+3
+  rotate: true
+  xy: 655, 841
+  size: 651, 512
+  orig: 653, 514
+  offset: 1, 1
+  index: -1
+4
+  rotate: true
+  xy: 2, 284
+  size: 651, 512
+  orig: 653, 514
+  offset: 1, 1
+  index: -1
+5
+  rotate: false
+  xy: 2, 937
+  size: 651, 555
+  orig: 653, 557
+  offset: 1, 1
+  index: -1
+lv1_qizi1
+  rotate: true
+  xy: 615, 343
+  size: 75, 96
+  orig: 75, 96
+  offset: 0, 0
+  index: -1
+lv1_qizi2
+  rotate: false
+  xy: 516, 623
+  size: 108, 189
+  orig: 110, 191
+  offset: 1, 1
+  index: -1
+xiaoshiyan_01
+  rotate: false
+  xy: 713, 367
+  size: 51, 51
+  orig: 54, 53
+  offset: 1, 1
+  index: -1
+xiaoshiyan_02
+  rotate: true
+  xy: 766, 368
+  size: 50, 44
+  orig: 53, 47
+  offset: 1, 1
+  index: -1
+xiaoshiyan_03
+  rotate: true
+  xy: 516, 814
+  size: 121, 114
+  orig: 123, 116
+  offset: 1, 1
+  index: -1
+xiaoshiyan_04
+  rotate: false
+  xy: 516, 412
+  size: 97, 103
+  orig: 99, 105
+  offset: 1, 1
+  index: -1
+xiaoshiyan_05
+  rotate: false
+  xy: 516, 517
+  size: 97, 104
+  orig: 100, 106
+  offset: 2, 1
+  index: -1
+xiaoshiyan_06
+  rotate: true
+  xy: 516, 315
+  size: 95, 71
+  orig: 97, 73
+  offset: 1, 1
+  index: -1

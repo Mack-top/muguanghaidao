@@ -1,0 +1,20 @@
+[      50ms] [LOG] [wx-polyfill] ready; modules: 0 @ http://127.0.0.1:9235/:48
+[     209ms] [LOG] {platform: devtools, system: Windows, language: zh_CN, screenWidth: 1280, screenHeight: 720} @ http://127.0.0.1:9235/:48
+[     303ms] [ERROR] Failed to load resource: the server responded with a status of 404 (not found: /favicon.ico) @ http://127.0.0.1:9235/favicon.ico:0
+[     482ms] [WARNING] Read json failed: path: wxfile://usr/gamecaches/cacheList.json message: Unexpected end of JSON input @ http://127.0.0.1:9235/:49
+[     623ms] [LOG] [label-plus] load materials success. @ http://127.0.0.1:9235/:48
+[     680ms] [TIMEEND] LoadScene db://assets/scene/main.scene: 54.77001953125 ms @ http://127.0.0.1:9235/game.js:7953
+[     957ms] [LOG] [wx-polyfill] subpackage evaluated OK, System modules registered: 1152 @ http://127.0.0.1:9235/:48
+[    1313ms] [WARNING] [wx-polyfill] missing module: buffer -> buffer.js @ http://127.0.0.1:9235/:49
+[    1314ms] [WARNING] [wx-polyfill] missing module: long -> long.js @ http://127.0.0.1:9235/:49
+[    1316ms] [WARNING] [wx-polyfill] missing module: fs -> fs.js @ http://127.0.0.1:9235/:49
+[    1316ms] [WARNING] [wx-polyfill] missing module: fs -> fs.js @ http://127.0.0.1:9235/:49
+[    1329ms] [LOG] [TwG] [systemInfo ::, Object] @ http://127.0.0.1:9235/:48
+[    1579ms] [TIMEEND] LoadScene game: 249.788818359375 ms @ http://127.0.0.1:9235/game.js:7953
+[    1950ms] [LOG] [TwG] [init error ::, appid参数为空] @ http://127.0.0.1:9235/:48
+[    1950ms] [LOG] {ios_recharge: true, and_recharge: true} @ http://127.0.0.1:9235/:48
+[    1951ms] [LOG] [TwG] [createVideoReward : , Object] @ http://127.0.0.1:9235/:48
+[    2854ms] [WARNING] [wx-polyfill] wx.login called — fake code (server will reject with 40029) @ http://127.0.0.1:9235/:49
+[    3146ms] [ERROR] [TwG][2026-11-29T13:26:58.276Z][Error] Server login failed: {error: appid参数为空, timestamp: 2026-11-29T13:26:58.276Z} @ http://127.0.0.1:9235/:50
+[    3146ms] [ERROR] [TwG][2026-11-29T13:26:58.276Z][Error] Login failed: {error: appid参数为空, timestamp: 2026-11-29T13:26:58.276Z} @ http://127.0.0.1:9235/:50
+[    3146ms] [LOG] [wx.showModal] 提示 appid参数为空 @ http://127.0.0.1:9235/:48

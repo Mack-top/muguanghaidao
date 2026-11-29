@@ -1,0 +1,104 @@
+
+tradecargo.png
+size: 357,357
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+caidai1
+  rotate: false
+  xy: 268, 250
+  size: 42, 39
+  orig: 43, 40
+  offset: 1, 1
+  index: -1
+cargo_gaizi1
+  rotate: false
+  xy: 135, 187
+  size: 138, 53
+  orig: 140, 55
+  offset: 1, 1
+  index: -1
+cargo_gaizi2
+  rotate: false
+  xy: 104, 28
+  size: 137, 51
+  orig: 139, 53
+  offset: 1, 1
+  index: -1
+cargo_gaizi3
+  rotate: false
+  xy: 135, 81
+  size: 139, 50
+  orig: 140, 55
+  offset: 0, 3
+  index: -1
+cargo_xiangzi
+  rotate: false
+  xy: 2, 242
+  size: 131, 113
+  orig: 133, 115
+  offset: 1, 1
+  index: -1
+cargo_xiangzi3
+  rotate: false
+  xy: 2, 127
+  size: 131, 113
+  orig: 133, 115
+  offset: 1, 1
+  index: -1
+cargo_xiangzihou
+  rotate: true
+  xy: 317, 32
+  size: 127, 38
+  orig: 129, 40
+  offset: 1, 1
+  index: -1
+cargo_xiangzihou3
+  rotate: true
+  xy: 317, 161
+  size: 128, 32
+  orig: 130, 35
+  offset: 1, 2
+  index: -1
+event01_cargo_gaizi
+  rotate: false
+  xy: 135, 133
+  size: 139, 52
+  orig: 141, 54
+  offset: 1, 1
+  index: -1
+event01_cargo_xiangzi
+  rotate: false
+  xy: 135, 242
+  size: 131, 113
+  orig: 133, 115
+  offset: 1, 1
+  index: -1
+event01_cargo_xiangzihou
+  rotate: true
+  xy: 276, 118
+  size: 130, 39
+  orig: 132, 41
+  offset: 1, 1
+  index: -1
+guangdai1
+  rotate: false
+  xy: 276, 25
+  size: 35, 91
+  orig: 39, 96
+  offset: 2, 1
+  index: -1
+guanghuan
+  rotate: false
+  xy: 2, 25
+  size: 100, 100
+  orig: 108, 102
+  offset: 4, 1
+  index: -1
+lv1_star1
+  rotate: false
+  xy: 268, 291
+  size: 65, 64
+  orig: 72, 72
+  offset: 4, 4
+  index: -1

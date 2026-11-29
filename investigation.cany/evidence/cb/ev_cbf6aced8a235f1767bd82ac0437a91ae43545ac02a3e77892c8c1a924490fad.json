@@ -1,0 +1,48 @@
+{
+  "id": "ev_cbf6aced8a235f1767bd82ac0437a91ae43545ac02a3e77892c8c1a924490fad",
+  "subject": {
+    "kind": "script",
+    "sha256": "f0cddf0d26389315e04f49755aa3737d46ea43de0053b8d1055065dce9c44391",
+    "name": "plugin.js"
+  },
+  "operation": "core_target_triage",
+  "params": {
+    "path": "D:/Work/git_xiaoyouxi/暮光海岛/unpacked_plugin/plugin.js"
+  },
+  "result": {
+    "description": "A script or web page",
+    "kind": "script",
+    "next_steps": [
+      {
+        "tool": "js_app_map",
+        "why": "parse the code, modules and endpoints"
+      }
+    ],
+    "plain_english": "plugin.js is a script or web page.",
+    "recommended_toolsets": [
+      "core",
+      "javascript"
+    ],
+    "size": 141549
+  },
+  "summary": "plugin.js is a script or web page.",
+  "confidence": "inferred",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "detected_by_content",
+      "message": "the kind is detected from the first bytes and, to break ties, the file name"
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [],
+  "links": []
+}

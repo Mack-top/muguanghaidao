@@ -1,0 +1,34 @@
+
+wave.png
+size: 1000,1000
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+paopao
+  rotate: false
+  xy: 2, 143
+  size: 36, 36
+  orig: 38, 38
+  offset: 1, 1
+  index: -1
+wave_01
+  rotate: false
+  xy: 2, 181
+  size: 349, 814
+  orig: 349, 814
+  offset: 0, 0
+  index: -1
+wave_02
+  rotate: false
+  xy: 353, 181
+  size: 337, 814
+  orig: 337, 814
+  offset: 0, 0
+  index: -1
+wave_03
+  rotate: false
+  xy: 692, 181
+  size: 303, 814
+  orig: 303, 814
+  offset: 0, 0
+  index: -1

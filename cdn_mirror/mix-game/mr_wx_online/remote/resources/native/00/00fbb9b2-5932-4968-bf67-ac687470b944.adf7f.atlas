@@ -1,0 +1,13 @@
+
+caoduo.png
+size: 234,234
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+caoduo
+  rotate: false
+  xy: 2, 111
+  size: 230, 121
+  orig: 230, 121
+  offset: 0, 0
+  index: -1

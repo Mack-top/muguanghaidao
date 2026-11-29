@@ -1,0 +1,23 @@
+[     184ms] [LOG] [wx-polyfill] ready; modules: 0 @ http://127.0.0.1:9235/:48
+[     307ms] [LOG] {platform: devtools, system: Windows, language: zh_CN, screenWidth: 464, screenHeight: 660} @ http://127.0.0.1:9235/:48
+[     356ms] [ERROR] Failed to load resource: the server responded with a status of 404 (not found: /favicon.ico) @ http://127.0.0.1:9235/favicon.ico:0
+[     500ms] [WARNING] Read json failed: path: wxfile://usr/gamecaches/cacheList.json message: Unexpected end of JSON input @ http://127.0.0.1:9235/:49
+[     635ms] [LOG] [label-plus] load materials success. @ http://127.0.0.1:9235/:48
+[     685ms] [TIMEEND] LoadScene db://assets/scene/main.scene: 48.455078125 ms @ http://127.0.0.1:9235/game.js:7953
+[     951ms] [LOG] [wx-polyfill] subpackage evaluated OK, System modules registered: 1152 @ http://127.0.0.1:9235/:48
+[    1207ms] [WARNING] [wx-polyfill] missing module: buffer -> buffer.js @ http://127.0.0.1:9235/:49
+[    1208ms] [WARNING] [wx-polyfill] missing module: long -> long.js @ http://127.0.0.1:9235/:49
+[    1209ms] [WARNING] [wx-polyfill] missing module: fs -> fs.js @ http://127.0.0.1:9235/:49
+[    1209ms] [WARNING] [wx-polyfill] missing module: fs -> fs.js @ http://127.0.0.1:9235/:49
+[    1217ms] [LOG] [TwG] [systemInfo ::, Object] @ http://127.0.0.1:9235/:48
+[    1402ms] [TIMEEND] LoadScene game: 184.5859375 ms @ http://127.0.0.1:9235/game.js:7953
+[    4633ms] [WARNING] [wx-polyfill] wx.login called — fake code (server will reject with 40029) @ http://127.0.0.1:9235/:49
+[    4634ms] [LOG] [wx-polyfill][DEMO] 拦截登录请求 -> 注入模拟会话 @ http://127.0.0.1:9235/:48
+[    4740ms] [INFO] [TwG][2026-11-29T14:27:54.527Z][Business] Login success: {uid: 100001, isNew: 0, isReactiveUser: 0, platform: wx} @ :1070
+[    4741ms] [LOG] [TwG] [heartbeat close notfound] @ http://127.0.0.1:9235/:48
+[    4742ms] [LOG] [wx-polyfill][DEMO] 拦截平台登录 /api/client/login -> 注入游戏会话 @ http://127.0.0.1:9235/:48
+[    4768ms] [LOG] [TwG] [init error ::, appid参数为空] @ http://127.0.0.1:9235/:48
+[    4768ms] [LOG] {ios_recharge: true, and_recharge: true} @ http://127.0.0.1:9235/:48
+[    4769ms] [LOG] [TwG] [createVideoReward : , Object] @ http://127.0.0.1:9235/:48
+[    4824ms] [LOG] platform login: {uid: 100001, token: mock_game_token_100001, openId: mock_openid_100001, expireMs: 86400000} @ http://127.0.0.1:9235/:48
+[    5370ms] [LOG] [TwG] [init error ::, appid参数为空] @ http://127.0.0.1:9235/:48

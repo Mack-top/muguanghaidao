@@ -1,0 +1,1 @@
+{"statement":"开发痕迹：main bundle包含未使用的Test.scene测试场景；GM调试面板DebugGmPanel打包进正式资源（含'寒鸟测试'字样，疑为开发者/项目代号）；resources bundle含3907个带@f9941后缀的跨bundle引用uuid与278个资源pack","confidence":"observed","evidence_ids":["ev_ebe2e07212564ff7c21546ea417e8438a9be5038bf1eab9305ede459160ebd80","ev_99dd6624cbf06bc88aeeb32fc99bed91e1105e3a9faf866586084b82e6b14370"]}

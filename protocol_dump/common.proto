@@ -1,0 +1,1233 @@
+// Twilight Island (wx40672c6f884bb771) recovered protocol - namespace protocol
+// Generated from client bundle static analysis (script subpackage game.js, c68b8)
+syntax = "proto2";
+package protocol;
+
+  message ActivitySyncInfo {
+    int32 activityId = 1;
+    int32 status = 2;
+  }
+
+  message AttributeInfoMsg {
+    int32 Id = 1;
+    int32 Value = 2;
+  }
+
+  message AuraInfo {
+    int32 SourceType = 1;
+    int32 AuraId = 2;
+  }
+
+  message AwardInfo {
+    int32 awardId = 1;
+    int32 awardType = 2;
+    int64 awardCnt = 3;
+    string reason = 4;
+  }
+
+  message BattlePassInfo {
+    int32 activityId = 1;
+    int32 level = 2;
+    int32 levelScore = 3;
+    protocol.BattlePassTaskInfo taskInfo = 4;
+    int32 dailyFinishTaskCount = 5;
+    int32 dailyRefreshTaskCount = 6;
+    bool advancedUnlocked = 9;
+  }
+
+  message BattlePassTaskInfo {
+    int32 taskId = 1;
+    int32 battlePassScore = 2;
+    int64 progress = 3;
+    int32 state = 4;
+  }
+
+  message BeachAssistInfo {
+    protocol.PlayerBaseData playerBaseData = 1;
+    protocol.SimpleMushroomInfo mushroomInfo = 2;
+    int32 power = 3;
+    string mushroomId = 4;
+  }
+
+  message BeachDepletionInfo {
+    int32 typeId = 1;
+    int32 currentDepletionScore = 2;
+  }
+
+  message BeachExtraInfo {
+    string uid = 1;
+  }
+
+  message BeachGrowthFundInfo {
+    int32 fundId = 1;
+    bool purchased = 2;
+    int32 paySkuType = 4;
+  }
+
+  message BeachVisitLog {
+    int32 eventType = 1;
+    int32 eventId = 2;
+    int64 recordTime = 3;
+    protocol.PlayerBaseData player = 4;
+    bool isRead = 5;
+    int32 laneConfigId = 6;
+    repeated protocol.Item items = 7;
+  }
+
+  message BeachVisitorInfo {
+    protocol.PlayerBaseData playerBaseData = 1;
+    int64 activeTime = 2;
+  }
+
+  message BlockData {
+    int64 blockId = 1;
+    int64 createTime = 2;
+  }
+
+  message BufferInfo {
+    int32 buffId = 1;
+    int64 expireTime = 2;
+  }
+
+  // OpCode=50016
+  message C2FS_AddFriend {
+    string liteId = 1;
+  }
+
+  // OpCode=50022
+  message C2FS_AddFriendDirect {
+    string liteId = 1;
+  }
+
+  // OpCode=50008
+  message C2FS_GetApplyList {
+  }
+
+  // OpCode=50014
+  message C2FS_GetFriendList {
+    int32 page = 1;
+  }
+
+  // OpCode=50010
+  message C2FS_HandleApply {
+    int32 approvalStatus = 1;
+    repeated string liteIds = 2;
+  }
+
+  // OpCode=50024
+  message C2FS_IsFriend {
+    string Target = 1;
+  }
+
+  // OpCode=50012
+  message C2FS_RecommendFriends {
+    bool refresh = 1;
+  }
+
+  // OpCode=50002
+  message C2FS_RemoveFriend {
+    string liteId = 1;
+  }
+
+  // OpCode=50004
+  message C2FS_SearchFriends {
+    string liteId = 1;
+  }
+
+  // OpCode=50006
+  message C2FS_TopSettingFriend {
+    string liteId = 1;
+  }
+
+  message CargoHold {
+    int32 cargoHoldId = 1;
+    int32 orderId = 2;
+    bool isCompleted = 3;
+    bool isHelped = 4;
+    protocol.PlayerBaseData playerBaseData = 5;
+    bool isActivityOrder = 6;
+  }
+
+  message CharacterData {
+    string nickname = 1;
+    bool isPassedGuideLevel = 2;
+    bool isPassedNewPlayerLevel = 3;
+    bool isAuthorized = 4;
+  }
+
+  message CultivateCost {
+    int32 quality = 1;
+    int64 count = 2;
+    repeated protocol.Item itemList = 3;
+  }
+
+  message DispatchInfo {
+    string dispatchId = 1;
+    int32 dispatchConfigId = 2;
+    int32 status = 3;
+    int64 createTime = 4;
+    int64 startTime = 5;
+    int64 finishTime = 6;
+    int64 expireTime = 7;
+    repeated string mushroomIdList = 8;
+    int32 dispatchMushroomConfigId = 9;
+    int64 baseBuildingOutput = 10;
+  }
+
+  message DrawActivityAssistRecord {
+    string assistId = 1;
+    protocol.PlayerBaseData helperInfo = 2;
+    int64 assistTime = 3;
+    int32 rewardId = 4;
+    bool claimed = 5;
+    repeated protocol.Item rewardList = 6;
+  }
+
+  message DrawActivityBattlePassInfo {
+    int32 score = 1;
+    bool advancedUnlocked = 2;
+    bool superUnlocked = 3;
+    repeated protocol.DrawActivityBattlePassStage stages = 7;
+    int32 advancedSkuId = 8;
+    int32 superSkuId = 9;
+  }
+
+  message DrawActivityBattlePassRewards {
+    bool claimed = 1;
+    repeated protocol.Item items = 3;
+  }
+
+  message DrawActivityBattlePassStage {
+    int32 stage = 1;
+    int32 score = 2;
+    protocol.DrawActivityBattlePassRewards commonRewards = 3;
+    protocol.DrawActivityBattlePassRewards advancedRewards = 4;
+    protocol.DrawActivityBattlePassRewards superRewards = 5;
+  }
+
+  message DrawActivityDrawResult {
+    int32 rewardId = 1;
+    repeated protocol.Item rewardList = 2;
+    repeated protocol.MushroomInfo mushroomList = 3;
+  }
+
+  message DrawActivityInfo {
+    int32 activityId = 1;
+    int32 totalDrawCount = 2;
+    repeated protocol.DrawActivityTaskInfo taskList = 4;
+    int32 todayReceivedAssistanceCount = 5;
+    protocol.DrawActivityBattlePassInfo battlePassInfo = 6;
+  }
+
+  message DrawActivityLuckyRecord {
+    protocol.PlayerBaseData playerInfo = 1;
+    int64 drawTime = 2;
+    int32 rewardId = 3;
+    repeated protocol.SimpleMushroomInfo mushroomList = 4;
+  }
+
+  message DrawActivityTaskInfo {
+    int32 taskId = 1;
+    int64 progress = 2;
+    int32 state = 3;
+    int64 demand = 4;
+    int32 score = 5;
+  }
+
+  message EnemyInfo {
+    string enemyUid = 1;
+    string enemyNickname = 2;
+    string enemyPhotoUri = 3;
+    int64 logTimeStamp = 4;
+    int32 gender = 5;
+    int32 count = 6;
+  }
+
+  message ExpeditionAssistInfo {
+    protocol.ExpeditionBaseInfo baseInfo = 1;
+    repeated protocol.Item rewardList = 2;
+    repeated protocol.ExpeditionMemberInfo memberList = 3;
+    int64 deadlineTime = 4;
+    int64 finishTime = 5;
+  }
+
+  message ExpeditionAssistRemoveInfo {
+    string expeditionId = 1;
+    int32 reason = 2;
+  }
+
+  message ExpeditionBaseInfo {
+    string expeditionId = 1;
+    int32 expeditionConfigId = 2;
+    int32 state = 3;
+  }
+
+  message ExpeditionInfo {
+    protocol.ExpeditionBaseInfo baseInfo = 1;
+    repeated protocol.Item rewardList = 2;
+    repeated protocol.ExpeditionMemberInfo memberList = 3;
+    bool canFreeRefresh = 4;
+    int64 deadlineTime = 5;
+    int64 finishTime = 6;
+    int64 canUseAfterTime = 7;
+  }
+
+  message ExpeditionMemberInfo {
+    protocol.PlayerBaseData playerBaseData = 1;
+    bool isCaptain = 2;
+    int64 joinTime = 3;
+    int32 displayMushroomConfigId = 4;
+  }
+
+  message ExpulsionCdTime {
+    int32 itemId = 1;
+    int64 cdTime = 2;
+  }
+
+  // OpCode=50023
+  message FS2C_AddFriendDirect_Ack {
+    int32 ackCode = 1;
+    repeated string liteIds = 2;
+    repeated common.FriendUserInfo approvedFriendList = 3;
+  }
+
+  // OpCode=50017
+  message FS2C_AddFriend_Ack {
+    int32 ackCode = 1;
+    string liteId = 2;
+  }
+
+  // OpCode=50009
+  message FS2C_ApplyListSync {
+    int32 ackCode = 1;
+    repeated common.FriendUserInfo friendList = 3;
+  }
+
+  // OpCode=50018
+  message FS2C_FriendInfoSync {
+    int32 syncType = 1;
+    string uid = 2;
+    string liteId = 3;
+    common.FriendUserInfo friendInfo = 4;
+  }
+
+  // OpCode=50015
+  message FS2C_FriendListSync {
+    int32 ackCode = 1;
+    int32 page = 2;
+    int32 total = 3;
+    int32 friendLimit = 4;
+    repeated common.FriendUserInfo friendList = 5;
+    repeated protocol.ProductionBuildingStealTargetInfo productionBuildingStealList = 6;
+  }
+
+  // OpCode=50011
+  message FS2C_HandleApply_Ack {
+    int32 ackCode = 1;
+    int32 approvalStatus = 2;
+    repeated string liteIds = 3;
+    repeated common.FriendUserInfo approvedFriendList = 4;
+  }
+
+  // OpCode=50025
+  message FS2C_IsFriend_Ack {
+    int32 ackCode = 1;
+  }
+
+  // OpCode=50013
+  message FS2C_RecommendFriends_Ack {
+    int32 ackCode = 1;
+    int32 refreshTs = 2;
+    repeated protocol.RecommendFriendInfo userInfo = 3;
+  }
+
+  // OpCode=50003
+  message FS2C_RemoveFriend_Ack {
+    int32 ackCode = 1;
+    string liteId = 2;
+  }
+
+  // OpCode=50005
+  message FS2C_SearchFriends_Ack {
+    int32 ackCode = 1;
+    protocol.RecommendFriendInfo userInfo = 2;
+  }
+
+  // OpCode=50007
+  message FS2C_TopSettingFriend_Ack {
+    int32 ackCode = 1;
+  }
+
+  message FS2LS_CreatePlayerLiteId_Ack {
+    int32 code = 1;
+    string liteId = 2;
+  }
+
+  // OpCode=50019
+  message FS2LS_GetLitePlayerInfo {
+    string uid = 1;
+    string liteId = 2;
+    string nickname = 3;
+    string photoUri = 4;
+    int32 loginTs = 5;
+    int32 logoffTs = 6;
+    int64 star = 7;
+    string sign = 8;
+    int64 coin = 9;
+    int64 piggyCoin = 10;
+    int32 adCode = 11;
+    int32 gender = 12;
+    int32 CharacterSkin = 13;
+    int32 cityStar = 14;
+  }
+
+  // OpCode=50021
+  message FS2LS_UpdateRecommendList_Ack {
+    int32 ackCode = 1;
+  }
+
+  // OpCode=50001
+  message FS2RS_FriendListWithUID {
+    int32 code = 1;
+    int32 pageNo = 2;
+    int32 pageSize = 3;
+    repeated protocol.FriendUserInfoWithUID list = 4;
+  }
+
+  message FS2RS_FriendListWithUID_Ack {
+    int32 code = 1;
+    int32 pageNo = 2;
+    int32 pageSize = 3;
+    int32 totalCount = 4;
+    repeated protocol.FriendUserInfoWithUID list = 5;
+  }
+
+  message FarmEnemyInfo {
+    protocol.PlayerBaseData enemy = 1;
+    int32 attackCoins = 2;
+    int32 attackCount = 3;
+    int64 attackTime = 4;
+  }
+
+  message FarmInfo {
+    repeated protocol.FarmlandInfo farmlands = 2;
+  }
+
+  message FarmVisitLog {
+    string enemyUid = 1;
+    string enemyNickname = 2;
+    string enemyPhotoUri = 3;
+    int64 logTimeStamp = 4;
+    int32 eventId = 5;
+    bool isSuccess = 6;
+    int32 coins = 7;
+    int32 farmlandId = 8;
+    bool isRead = 9;
+  }
+
+  message FarmlandInfo {
+    int32 farmlandId = 1;
+    int64 ripeningTime = 2;
+    string mushroomId = 3;
+    repeated protocol.MushroomPart MushroomParts = 4;
+    repeated protocol.MushroomSkill MushroomTraits = 5;
+    bool isCanSteal = 6;
+    int32 level = 7;
+  }
+
+  message FriendUserInfoWithUID {
+    string uid = 1;
+  }
+
+  message FunctionUnlockInfo {
+    int32 functionId = 1;
+    int32 mapId = 2;
+  }
+
+  message GameTag {
+    string name = 1;
+    int64 count = 2;
+    string id = 3;
+  }
+
+  message GameTagInfo {
+    repeated protocol.GameTag list = 1;
+    int32 ver = 2;
+    int32 pageNo = 3;
+    int32 pageSize = 4;
+    int64 ex = 5;
+  }
+
+  message GameplayState {
+    int32 type = 1;
+    bool isOpen = 2;
+  }
+
+  message HomeInfo {
+    int32 buildingLevel = 1;
+    int32 coinsProduce = 2;
+    int32 storageLimit = 3;
+    int32 coinsProductivity = 4;
+    int32 resistWeight = 5;
+    repeated protocol.SlotInfo slotList = 6;
+    int32 remainSeconds = 7;
+  }
+
+  message HomeStateMsg {
+    string ownerUid = 1;
+    string ownerNickname = 2;
+    string ownerPhotoUri = 3;
+    int32 buildingLevel = 4;
+    int32 coinsProduce = 5;
+    int32 storageLimit = 6;
+    int32 coinsProductivity = 7;
+    int32 resistWeight = 8;
+    repeated protocol.SlotInfo slotList = 9;
+    repeated protocol.PlayerBaseData playerList = 10;
+  }
+
+  message HomeVisitLog {
+    string enemyUid = 1;
+    string enemyNickname = 2;
+    string enemyPhotoUri = 3;
+    int64 logTimeStamp = 4;
+    int32 eventId = 5;
+    bool isSuccess = 6;
+    int32 coins = 7;
+  }
+
+  message Item {
+    string ItemUid = 1;
+    int32 ItemId = 2;
+    int64 ItemCount = 3;
+    int64 CreateTime = 4;
+    string Reason = 5;
+    int32 ItemType = 6;
+  }
+
+  message ItemDataMsg {
+    int32 itemId = 1;
+    int64 itemCount = 2;
+    bool state = 3;
+  }
+
+  // OpCode=50000
+  message LS2FS_CreatePlayerLiteId {
+  }
+
+  // OpCode=50020
+  message LS2FS_UpdateRecommendList {
+  }
+
+  message MailAwardItem {
+    int32 ItemId = 1;
+    int32 ItemType = 2;
+    int32 ItemCount = 3;
+    bool ItemState = 4;
+    int32 index = 5;
+  }
+
+  message MailData {
+    string mailId = 1;
+    int32 mailType = 2;
+    string title = 3;
+    string content = 4;
+    string fromId = 5;
+    repeated protocol.MailAwardItem attachments = 6;
+    bool extracted = 7;
+    bool haveRead = 8;
+    bool skinState = 9;
+    int64 expireTime = 10;
+    int64 sendTime = 11;
+    int32 mailContentType = 12;
+  }
+
+  message MapItemDataMsg {
+    string MapItemUid = 1;
+    int32 MapItemId = 2;
+    int32 Status = 3;
+    int64 StartClearTime = 4;
+    int64 RefreshTime = 5;
+    string MushroomId = 6;
+    int32 RefreshSlot = 7;
+    int32 mapId = 8;
+  }
+
+  message MatchPlayInfo {
+    int32 gameType = 1;
+    repeated protocol.MatchStepInfo stepInfoList = 4;
+  }
+
+  message MatchStepInfo {
+    int32 chessIndex = 1;
+    int32 timeTag = 2;
+    int32 deltaTime = 3;
+  }
+
+  message MineInfo {
+    int32 level = 1;
+    int32 progress = 2;
+    int32 maxProgress = 3;
+    repeated protocol.MineSlotInfo slotListMine = 4;
+    repeated protocol.OtherSlotInfo slotListOther = 5;
+    repeated protocol.OrderInfo orderList = 6;
+    int32 dayRefreshCount = 7;
+    int32 dayFinishCount = 8;
+    int64 refreshCd = 9;
+    int64 dayHelpCount = 10;
+    repeated protocol.PlayerBaseData playerList = 11;
+    string miningCounts = 12;
+    repeated protocol.MineSlotInfo slotListOccupied = 13;
+    int32 dayExpatriateCount = 14;
+  }
+
+  message MineMaterial {
+    int32 materialId = 1;
+    protocol.TugLane tugLane = 2;
+    bool isClaimed = 3;
+  }
+
+  message MineSceneInfo {
+    int32 status = 1;
+    repeated string deployedMushroomIdList = 2;
+    string ownerId = 3;
+    int64 unlockTs = 4;
+    int64 expireTs = 5;
+    int64 serverTs = 6;
+    repeated protocol.MineMaterial mineMaterial = 7;
+    int32 assistNumMost = 9;
+    int32 assistCount = 10;
+  }
+
+  message MineSlotInfo {
+    int32 slotId = 1;
+    string mushroomId = 2;
+    int64 placeTime = 3;
+    int64 remainTime = 4;
+    repeated protocol.MushroomPart MushroomParts = 5;
+    repeated protocol.MushroomSkill MushroomTraits = 6;
+    protocol.PlayerBaseData playerInfo = 7;
+    repeated protocol.ExpulsionCdTime expulsionCdTimes = 8;
+  }
+
+  message MineStateMsg {
+    string ownerUid = 1;
+    string ownerNickname = 2;
+    string ownerPhotoUri = 3;
+    int32 level = 4;
+    int32 progress = 5;
+    int32 maxProgress = 6;
+    repeated protocol.MineSlotInfo slotListMine = 7;
+    repeated protocol.OtherSlotInfo slotListOther = 8;
+    repeated protocol.OrderInfo orderList = 9;
+    repeated protocol.MineSlotInfo slotListOccupied = 10;
+    int64 refreshCd = 11;
+    string miningCounts = 12;
+    int32 dispatchCount = 13;
+    protocol.PlayerBaseData playerInfo = 14;
+  }
+
+  message MinerInfo {
+    string uid = 1;
+    string nickname = 2;
+    string photoUri = 3;
+    int32 eventId = 4;
+    int32 workStatus = 5;
+    int32 minedCount = 6;
+    string mushroomId = 7;
+  }
+
+  message MushroomCodexInfo {
+    int32 mushroomConfigId = 1;
+    int32 status = 2;
+  }
+
+  message MushroomComboSkill {
+    int32 ComboSkillId = 1;
+    protocol.AttributeInfoMsg Effect = 2;
+    int32 Score = 4;
+  }
+
+  message MushroomInfo {
+    string MushroomId = 1;
+    int32 MushroomConfigId = 2;
+    string Name = 3;
+    string Source = 4;
+    string MushroomNum = 7;
+    int32 RemainCultivateCount = 8;
+    int32 RemainItemCultivateCount = 9;
+    bool IsCollected = 13;
+    int32 UsageStatus = 14;
+    int32 SuitRank = 15;
+    int32 GrowthValue = 16;
+    repeated protocol.MushroomSkill MushroomSkillList = 17;
+    int32 MushroomLevel = 18;
+    protocol.MushroomInfo Father = 19;
+    protocol.MushroomInfo Mother = 20;
+    bool IsNew = 21;
+    int32 Score = 22;
+    bool IsHistoryHighestScore = 23;
+    string OwnerName = 24;
+    repeated protocol.MushroomComboSkill MushroomComboSkillList = 25;
+  }
+
+  message MushroomPart {
+    string MushroomId = 1;
+    int32 PartId = 2;
+    repeated protocol.AttributeInfoMsg AttributeList = 3;
+    int32 GeneticType = 4;
+    bool IsNew = 5;
+  }
+
+  message MushroomSkill {
+    int32 SkillId = 1;
+    int32 Status = 2;
+    repeated protocol.AttributeInfoMsg AttributeList = 3;
+    bool IsNew = 4;
+    int32 Score = 5;
+  }
+
+  message OrderInfo {
+    int32 orderId = 1;
+    bool isHelp = 2;
+    int64 orderTime = 3;
+    int32 index = 4;
+    protocol.PlayerBaseData player = 5;
+  }
+
+  message OtherSlotInfo {
+    int32 slotId = 1;
+    repeated protocol.MushroomPart mushroomParts = 2;
+    int64 placeTime = 3;
+    int64 remainTime = 4;
+    string playerUid = 5;
+    string playerNickname = 6;
+    string playerPhotoUri = 7;
+  }
+
+  message OutsideSDKTaskClaimInfo {
+    int32 taskId = 1;
+    int32 claimedCount = 2;
+  }
+
+  message OwlData {
+    int32 refreshCount = 1;
+    int64 dailyRefreshTime = 2;
+    int64 nextRefreshTime = 3;
+    int32 laneConfigId = 4;
+  }
+
+  message PlayerBaseData {
+    string uid = 1;
+    string liteId = 2;
+    string name = 3;
+    string avatar = 4;
+    int32 gender = 5;
+    int64 loginTs = 6;
+    int64 logoffTs = 7;
+    int32 adCode = 8;
+    string sign = 9;
+    bool isOnline = 10;
+    int32 star = 11;
+    int64 userLevel = 12;
+    int32 mineLevel = 13;
+    int32 beachLevel = 14;
+    int32 prosperity = 15;
+  }
+
+  message PlayerBasicInfo {
+    string uid = 1;
+    string nickName = 2;
+    string photoUri = 3;
+    int32 gender = 4;
+    int32 adCode = 5;
+    int32 star = 6;
+    string liteId = 7;
+    bool isOnline = 8;
+    int32 characterSkin = 9;
+  }
+
+  message PlayerData {
+    string uid = 1;
+    string nickname = 2;
+    string photoUri = 3;
+  }
+
+  message ProductionBuildingStealTargetInfo {
+    protocol.PlayerBaseData player = 1;
+  }
+
+  message RadarInfo {
+    int32 radarId = 1;
+    int32 status = 2;
+    int64 createTime = 3;
+    int64 startTime = 4;
+    int64 finishTime = 5;
+    int32 slot = 6;
+    int32 radarMushroomConfigId = 7;
+    repeated string radarMushroomIdList = 8;
+  }
+
+  message RecommendFriendInfo {
+    common.FriendUserInfo userInfo = 1;
+    int32 state = 2;
+  }
+
+  message ResidentOrderInfo {
+    int32 orderId = 1;
+    repeated protocol.Item orderCost = 2;
+    repeated protocol.Item orderReward = 3;
+    string mushroomId = 4;
+    string mushroomName = 5;
+    int64 orderTime = 7;
+    int32 index = 8;
+  }
+
+  message RewardInfoMsg {
+    int32 rewardType = 1;
+    int32 rewardPkgId = 2;
+    int32 pkgId = 3;
+    int32 rewardCount = 4;
+    repeated protocol.ItemDataMsg rewardList = 5;
+    repeated protocol.MushroomInfo mushroomList = 6;
+  }
+
+  message RewardResultMsg {
+    bool isPopUp = 1;
+    repeated protocol.RewardInfoMsg rewardList = 2;
+  }
+
+  message SimpleMushroomInfo {
+    string MushroomId = 1;
+    int32 MushroomConfigId = 2;
+    repeated protocol.MushroomSkill MushroomSkill = 3;
+    int32 MushroomScore = 4;
+    int32 MushroomGrowth = 5;
+    int32 MushroomLevel = 6;
+    repeated protocol.MushroomComboSkill MushroomComboSkillList = 7;
+  }
+
+  message SlotInfo {
+    int32 slotId = 1;
+    int32 slotLevel = 2;
+    string mushroomId = 3;
+  }
+
+  message StageData {
+    int32 stageId = 1;
+    int32 stageStar = 2;
+    string designerId = 3;
+    int32 designerType = 4;
+    bool isPassed = 5;
+  }
+
+  message SubscriptionTarget {
+    int32 type = 1;
+    protocol.TerritoryWarSubscriptionScope territoryWar = 100;
+  }
+
+  message SuitRankInfo {
+    int32 suitId = 1;
+    int32 suitRank = 2;
+    string mushroomId = 3;
+    string mushroomNum = 4;
+    int64 refreshTime = 5;
+  }
+
+  message TaskDataMsg {
+    int32 taskId = 1;
+    int32 functionType = 2;
+    int32 taskType = 3;
+    int32 demand = 5;
+    int32 rewardId = 6;
+    string desc = 7;
+    int64 curProgress = 8;
+  }
+
+  message TerritoryWarCarrier {
+    protocol.PlayerBaseData player = 1;
+    repeated protocol.SimpleMushroomInfo mushrooms = 2;
+  }
+
+  message TerritoryWarDataChange {
+    int32 area = 1;
+  }
+
+  message TerritoryWarDistributionShare {
+    string uid = 1;
+    int32 shareCount = 2;
+  }
+
+  message TerritoryWarEmptyLaneRefreshInfo {
+    int32 laneIndexId = 1;
+    int64 emptySinceTs = 2;
+    int64 nextRefreshTs = 3;
+  }
+
+  message TerritoryWarInfo {
+    int64 periodId = 1;
+    int32 groupId = 2;
+    string teamId = 3;
+    int32 teamNumber = 4;
+    int32 stage = 5;
+    repeated protocol.TerritoryWarStageTime stageTimes = 6;
+    int32 participationStatus = 7;
+    protocol.TerritoryWarNextStage nextStage = 8;
+  }
+
+  message TerritoryWarMatchMaterialSummary {
+    string materialInstanceId = 1;
+    int32 materialConfigId = 2;
+    int32 laneIndexId = 3;
+  }
+
+  message TerritoryWarMatchTeamInfo {
+    string teamId = 1;
+    int32 teamNumber = 2;
+    string teamName = 3;
+    string captainUid = 4;
+    protocol.PlayerBaseData member = 5;
+    int32 beachLevel = 6;
+    int32 rank = 7;
+    int64 accumulatedScore = 8;
+    repeated protocol.TerritoryWarMatchMaterialSummary materials = 9;
+  }
+
+  message TerritoryWarMatchTeamsInfo {
+    int64 periodId = 1;
+    string matchId = 2;
+    repeated protocol.TerritoryWarMatchTeamInfo teams = 3;
+  }
+
+  message TerritoryWarMaterial {
+    protocol.TerritoryWarMaterialSummary material = 1;
+    protocol.TerritoryWarQueue defender = 2;
+    protocol.TerritoryWarQueue attacker = 3;
+    int32 mushroomLimitPerSide = 4;
+    double initialProgress = 5;
+    double progress = 6;
+    int64 sampleTs = 7;
+    double progressPerSecond = 8;
+    int32 movementDirection = 9;
+    int64 estimatedFinishTs = 10;
+    int64 defenderProtectEndTs = 11;
+    int64 seizeProtectEndTs = 12;
+    bool attackerProtected = 13;
+  }
+
+  message TerritoryWarMaterialCompletion {
+    string materialInstanceId = 1;
+    int32 winningSide = 2;
+    string winningTeamId = 3;
+    string firstCarrierUid = 4;
+    int64 points = 5;
+    int64 completedTs = 6;
+  }
+
+  message TerritoryWarMaterialSummary {
+    string materialInstanceId = 1;
+    int32 materialConfigId = 2;
+    int32 laneIndexId = 3;
+    int64 points = 4;
+    int32 itemRewardOwner = 5;
+    repeated protocol.Item rewardPreview = 6;
+    int32 movementDirection = 7;
+  }
+
+  message TerritoryWarMemberMushroomInfo {
+    protocol.SimpleMushroomInfo mushroomInfo = 1;
+    int32 workState = 2;
+  }
+
+  message TerritoryWarMemberTaskContribution {
+    protocol.PlayerBaseData playerBaseData = 1;
+    int64 taskContribution = 2;
+  }
+
+  message TerritoryWarMemberTransportInfo {
+    protocol.PlayerBaseData player = 1;
+    repeated protocol.TerritoryWarMushroomTransportInfo mushrooms = 2;
+  }
+
+  message TerritoryWarMushroomTransportInfo {
+    protocol.SimpleMushroomInfo mushroom = 1;
+    int32 workState = 2;
+    string ownerTeamId = 3;
+    string materialInstanceId = 4;
+    int32 materialConfigId = 5;
+    int32 laneIndexId = 6;
+    int32 side = 7;
+    int32 movementDirection = 8;
+    int64 estimatedFinishTs = 9;
+  }
+
+  message TerritoryWarNextStage {
+    int64 periodId = 1;
+    int32 groupId = 2;
+    int32 stage = 3;
+    int64 startTs = 4;
+  }
+
+  message TerritoryWarPlayerState {
+    int64 periodId = 1;
+    string teamId = 2;
+    bool rosterLocked = 3;
+    repeated protocol.TerritoryWarMushroomTransportInfo transportList = 4;
+    repeated protocol.Item cardItems = 5;
+  }
+
+  message TerritoryWarQueue {
+    string teamId = 1;
+    int32 teamNumber = 2;
+    repeated protocol.TerritoryWarCarrier carrierList = 3;
+    int32 mushroomCount = 4;
+    int64 power = 5;
+    int32 speedBonusPermille = 6;
+    protocol.TerritoryWarQueueEffect powerEffect = 7;
+    protocol.TerritoryWarQueueEffect speedEffect = 8;
+  }
+
+  message TerritoryWarQueueEffect {
+    int32 itemType = 1;
+    int32 itemId = 2;
+    int64 startTs = 3;
+    int64 endTs = 4;
+    int32 bonusPermille = 5;
+    int32 usedCount = 6;
+  }
+
+  message TerritoryWarSceneDelta {
+    int64 periodId = 1;
+    string ownerTeamId = 2;
+    repeated protocol.TerritoryWarMaterial updatedMaterials = 3;
+    repeated string removedMaterialInstanceIds = 4;
+    protocol.TerritoryWarSceneRefreshInfo refreshInfo = 5;
+    repeated protocol.TerritoryWarVisitor updatedVisitors = 6;
+    repeated string removedVisitorUids = 7;
+    repeated protocol.TerritoryWarMaterialCompletion completions = 8;
+  }
+
+  message TerritoryWarSceneInfo {
+    int64 periodId = 1;
+    string matchId = 2;
+    string ownerTeamId = 3;
+    int32 ownerTeamNumber = 4;
+    string teamName = 5;
+    int32 beachLevel = 6;
+    repeated protocol.TerritoryWarMaterial materials = 7;
+    protocol.TerritoryWarSceneRefreshInfo refreshInfo = 8;
+    repeated protocol.TerritoryWarVisitor visitors = 9;
+    protocol.PlayerBaseData ownerPlayerBaseData = 10;
+  }
+
+  message TerritoryWarSceneRefreshInfo {
+    repeated protocol.TerritoryWarEmptyLaneRefreshInfo emptyLanes = 1;
+  }
+
+  message TerritoryWarSettlementInfo {
+    int64 periodId = 1;
+    string teamId = 2;
+    int32 teamNumber = 3;
+    string captainUid = 4;
+    int32 finalRank = 5;
+    int64 accumulatedScore = 6;
+    repeated protocol.Item totalItems = 7;
+    repeated protocol.TerritoryWarSettlementMember members = 8;
+    int32 distributionStatus = 9;
+    int64 distributionDeadlineTs = 10;
+    int64 submittedTs = 11;
+    int32 distributionMethod = 12;
+  }
+
+  message TerritoryWarSettlementMember {
+    protocol.PlayerBaseData player = 1;
+    int64 battleContribution = 2;
+    int32 shareCount = 3;
+    repeated protocol.Item allocatedItems = 4;
+  }
+
+  message TerritoryWarStageTime {
+    int32 stage = 1;
+    int64 startTs = 2;
+    int64 endTs = 3;
+  }
+
+  message TerritoryWarSubscriptionScope {
+    int64 periodId = 1;
+    string matchId = 2;
+    string teamId = 3;
+  }
+
+  message TerritoryWarTaskInfo {
+    string taskInstanceId = 1;
+    int32 slotIndex = 2;
+    int32 configId = 3;
+    int32 star = 4;
+    int64 progress = 5;
+    int64 target = 6;
+    int32 state = 7;
+    int64 contributionReward = 8;
+    string rewardExpression = 9;
+    repeated protocol.Item completeNowCostList = 10;
+  }
+
+  message TerritoryWarTaskListInfo {
+    int64 periodId = 1;
+    string teamId = 2;
+    repeated protocol.TerritoryWarTaskInfo taskList = 3;
+    int32 resetCount = 4;
+    int32 nextResetMethod = 5;
+    repeated protocol.Item nextResetCostList = 6;
+    int64 personalTaskContribution = 7;
+    int32 resetLimit = 8;
+    repeated protocol.Item refreshCostList = 9;
+  }
+
+  message TerritoryWarTeamInfo {
+    int64 periodId = 1;
+    string teamId = 2;
+    int32 teamNumber = 3;
+    string captainUid = 4;
+    int32 memberLimit = 5;
+    repeated protocol.TerritoryWarTeamMemberInfo memberList = 6;
+    bool registered = 7;
+    string matchId = 8;
+    bool memberDetailsIncluded = 9;
+    bool rosterLocked = 10;
+  }
+
+  message TerritoryWarTeamMemberInfo {
+    protocol.PlayerBaseData playerBaseData = 1;
+    repeated protocol.TerritoryWarMemberMushroomInfo mushroomList = 2;
+    int64 taskContribution = 3;
+    int64 battleContribution = 4;
+  }
+
+  message TerritoryWarTeamMembership {
+    int64 periodId = 1;
+    string teamId = 2;
+    int32 participationStatus = 3;
+  }
+
+  message TerritoryWarTeamProgress {
+    int64 periodId = 1;
+    string teamId = 2;
+    int32 beachLevel = 3;
+    int64 totalTaskContribution = 4;
+    int64 levelProgress = 5;
+    int64 nextLevelRequiredContribution = 6;
+    repeated protocol.TerritoryWarMemberTaskContribution memberContributionList = 7;
+  }
+
+  message TerritoryWarTransportInfo {
+    int64 periodId = 1;
+    string teamId = 2;
+    repeated protocol.TerritoryWarMemberTransportInfo members = 3;
+    repeated protocol.TerritoryWarTransportMaterialSummary ownMaterials = 4;
+  }
+
+  message TerritoryWarTransportMaterialSummary {
+    string materialInstanceId = 1;
+    int32 materialConfigId = 2;
+    int32 laneIndexId = 3;
+    int32 movementDirection = 4;
+  }
+
+  message TerritoryWarVisitor {
+    protocol.PlayerBaseData player = 1;
+    string teamId = 2;
+  }
+
+  message TerritoryWarWarehouseInfo {
+    int64 periodId = 1;
+    string teamId = 2;
+    int64 accumulatedScore = 3;
+    repeated protocol.Item warehouseItems = 4;
+    bool frozen = 5;
+  }
+
+  message TradeShipActivityInfo {
+    int32 activityId = 1;
+    int32 todayGeneratedActivityOrderCount = 2;
+  }
+
+  message TradeShipInfo {
+    int32 shipId = 1;
+    int32 state = 2;
+    repeated protocol.CargoHold cargoHold = 3;
+    int64 departTime = 4;
+    int64 returnTime = 5;
+    int32 shipTicketConsume = 6;
+    int32 unitTime = 7;
+    bool isGoldShip = 8;
+    int32 todaySentCount = 9;
+  }
+
+  message TugLane {
+    protocol.PlayerBaseData ownerPlayerBaseData = 1;
+    string serialId = 2;
+    int32 laneIndexId = 3;
+    int32 laneConfigId = 4;
+    protocol.TugTeam attacker = 5;
+    protocol.TugTeam defender = 6;
+    int32 goalPoint = 7;
+    int32 currPoint = 8;
+    int64 optionTs = 9;
+    int64 finishTs = 10;
+    int64 protectTs = 11;
+    int64 seizeTs = 12;
+    bool isOwlOrder = 13;
+    bool isLastLaneProtected = 15;
+    int64 attackerProtectTs = 16;
+    bool autoProtectTriggered = 17;
+  }
+
+  message TugTeam {
+    protocol.PlayerBaseData playerBaseData = 1;
+    repeated protocol.SimpleMushroomInfo mushroomInfo = 2;
+    repeated protocol.Item useItems = 3;
+    int32 power = 4;
+    repeated protocol.PlayerBaseData cheerPlayer = 5;
+    int32 speedPermille = 6;
+    int32 plunderCount = 8;
+    repeated protocol.BeachAssistInfo assistPlayer = 9;
+  }
+
+  message UserBaseInfo {
+    string name = 1;
+    string avatar = 2;
+    int32 skin = 3;
+    int32 areaId = 4;
+  }
+
+  message UserInfo {
+    string uid = 1;
+    repeated protocol.BufferInfo buffList = 2;
+    int32 finishStage = 3;
+    repeated protocol.FunctionUnlockInfo funcStageList = 5;
+  }
+
+  message VisitLog {
+    int32 eventType = 1;
+    int32 eventId = 2;
+    int64 recordTime = 3;
+    protocol.PlayerBaseData player = 4;
+    int32 count = 5;
+    int32 farmlandId = 6;
+    bool isRead = 7;
+    bool isSuccess = 8;
+    int32 laneConfigId = 9;
+    int32 itemId = 10;
+    int64 itemCount = 11;
+  }
+
+  message WeekTaskActivityInfo {
+    int32 activityId = 1;
+    repeated protocol.WeekTaskActivityTaskInfo taskList = 2;
+  }
+
+  message WeekTaskActivityTaskInfo {
+    int32 taskId = 1;
+    int64 progress = 2;
+    int32 state = 3;
+  }

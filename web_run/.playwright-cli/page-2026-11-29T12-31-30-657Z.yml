@@ -1,0 +1,15 @@
+- generic [active] [ref=e1]:
+  - button "隐藏日志" [ref=e4] [cursor=pointer]
+  - generic [ref=e5]:
+    - heading "启动诊断（暮光海岛 Web 研究环境）" [level=4] [ref=e6]
+    - generic [ref=e7]:
+      - generic [ref=e8]: 1/3 加载 wx 兼容层…
+      - generic [ref=e9]: "LOG [wx-polyfill] ready; modules: 0"
+      - generic [ref=e10]: 2/3 加载主包 game.js（2.46MB 引擎层）…
+      - generic [ref=e11]: LOG [object Object]
+      - generic [ref=e12]: 3/3 主包执行完毕，引擎启动中（观察下方日志）…
+      - generic [ref=e13]: wx.login 为模拟，账号服将返回 40029 —— 登录墙属预期
+      - generic [ref=e14]: "WARN Read json failed: path: wxfile://usr/gamecaches/cacheList.json message: Unexpected end of JSON input"
+      - generic [ref=e15]: "ERR TypeError: Cannot read properties of undefined (reading 'instantiate')"
+      - generic [ref=e16]: ERR Aborted(no native wasm support detected)
+      - generic [ref=e17]: "ERR TypeError: Cannot read properties of undefined (reading 'RuntimeError')"

@@ -1,0 +1,111 @@
+
+ui_breed_multiple.png
+size: 632,632
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+baiban
+  rotate: false
+  xy: 271, 195
+  size: 81, 82
+  orig: 81, 82
+  offset: 0, 0
+  index: -1
+getnew_guangquan
+  rotate: false
+  xy: 0, 278
+  size: 355, 354
+  orig: 383, 383
+  offset: 14, 15
+  index: -1
+huan1
+  rotate: true
+  xy: 0, 143
+  size: 134, 135
+  orig: 138, 139
+  offset: 2, 2
+  index: -1
+huan2
+  rotate: false
+  xy: 136, 142
+  size: 134, 135
+  orig: 138, 139
+  offset: 2, 2
+  index: -1
+huan3
+  rotate: false
+  xy: 0, 7
+  size: 134, 135
+  orig: 138, 139
+  offset: 2, 2
+  index: -1
+huan4
+  rotate: true
+  xy: 352, 48
+  size: 134, 135
+  orig: 140, 141
+  offset: 3, 3
+  index: -1
+point1
+  rotate: true
+  xy: 271, 153
+  size: 41, 40
+  orig: 47, 46
+  offset: 3, 3
+  index: -1
+point1e
+  rotate: false
+  xy: 312, 155
+  size: 39, 39
+  orig: 47, 46
+  offset: 4, 4
+  index: -1
+point1f
+  rotate: false
+  xy: 268, 102
+  size: 39, 39
+  orig: 43, 43
+  offset: 2, 3
+  index: -1
+xingbao2
+  rotate: false
+  xy: 356, 483
+  size: 144, 149
+  orig: 152, 159
+  offset: 4, 5
+  index: -1
+xingbao3
+  rotate: false
+  xy: 356, 333
+  size: 144, 149
+  orig: 152, 159
+  offset: 4, 5
+  index: -1
+xingbao4
+  rotate: false
+  xy: 356, 183
+  size: 144, 149
+  orig: 152, 159
+  offset: 4, 5
+  index: -1
+xx
+  rotate: true
+  xy: 488, 50
+  size: 132, 131
+  orig: 148, 147
+  offset: 8, 8
+  index: -1
+xx3
+  rotate: false
+  xy: 135, 10
+  size: 132, 131
+  orig: 148, 147
+  offset: 8, 8
+  index: -1
+xxred
+  rotate: true
+  xy: 501, 500
+  size: 132, 131
+  orig: 148, 147
+  offset: 8, 8
+  index: -1

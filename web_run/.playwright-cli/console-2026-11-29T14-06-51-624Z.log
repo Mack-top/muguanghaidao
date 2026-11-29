@@ -1,0 +1,98 @@
+[      37ms] [LOG] [wx-polyfill] ready; modules: 0 @ http://127.0.0.1:9235/:48
+[     137ms] [LOG] {platform: devtools, system: Windows, language: zh_CN, screenWidth: 1280, screenHeight: 720} @ http://127.0.0.1:9235/:48
+[     300ms] [ERROR] Failed to load resource: the server responded with a status of 404 (not found: /favicon.ico) @ http://127.0.0.1:9235/favicon.ico:0
+[     336ms] [WARNING] Read json failed: path: wxfile://usr/gamecaches/cacheList.json message: Unexpected end of JSON input @ http://127.0.0.1:9235/:49
+[     401ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/config.1be56.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[     426ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/label-plus/config.b5d00.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[     434ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/label-plus/import/09/092a290f4.620d7.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[     442ms] [LOG] [label-plus] load materials success. @ http://127.0.0.1:9235/:48
+[     497ms] [TIMEEND] LoadScene db://assets/scene/main.scene: 49.406005859375 ms @ http://127.0.0.1:9235/game.js:7953
+[     754ms] [LOG] [wx-polyfill] subpackage evaluated OK, System modules registered: 1152 @ http://127.0.0.1:9235/:48
+[    1012ms] [WARNING] [wx-polyfill] missing module: buffer -> buffer.js @ http://127.0.0.1:9235/:49
+[    1012ms] [WARNING] [wx-polyfill] missing module: long -> long.js @ http://127.0.0.1:9235/:49
+[    1014ms] [WARNING] [wx-polyfill] missing module: fs -> fs.js @ http://127.0.0.1:9235/:49
+[    1014ms] [WARNING] [wx-polyfill] missing module: fs -> fs.js @ http://127.0.0.1:9235/:49
+[    1025ms] [LOG] [TwG] [systemInfo ::, Object] @ http://127.0.0.1:9235/:48
+[    1041ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/import/0d/0d29e341e.2b65c.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1044ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/import/0b/0b58fc008.356d2.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1044ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/import/30/302447a8-f44d-4081-b221-8cf8c269b599.456f7.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1045ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/import/05/050f8937e.7a197.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1045ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/import/77/77f2cd41-c8c5-424c-96f4-3602a98be624.c32f4.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1055ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/native/4d/4de63e74-ea39-4796-9aa2-a5fbc0f19548.52553.bin ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1056ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/import/02/0212f7bac.9f135.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1058ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/native/8d/8d102225-facb-4632-aae0-5d841546df40.1acbb.bin ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1058ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/import/0e/0ea9e01ab.4b049.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1059ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/import/0a/0a2f4beb0.d3202.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1059ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/native/9a/9a1653e1-e466-4ad0-9854-fea8ee6282b1.3268d.bin ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1069ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/import/7b/7b576ddb-adb6-47cd-976f-b25aaa758eda.53287.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1069ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/import/c8/c8d21b67-ffc9-427f-bee2-a839487f5fd5.53287.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1070ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/import/a0/a038a30b-948f-4646-83a8-5d4dad3725a4.a2533.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1070ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/import/10/10fc6900-96fe-4b6e-9db9-7cf9902e0d8e.53287.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1070ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/import/1e/1ea9e01ab.36168.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1073ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/import/1a/1a2f4beb0.d56c7.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1085ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/native/c8/c8d21b67-ffc9-427f-bee2-a839487f5fd5.f6c40.png ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1086ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/native/1e/1ea9e01ab.4bb6d.png ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1087ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/native/10/10fc6900-96fe-4b6e-9db9-7cf9902e0d8e.76727.png ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1090ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/native/7b/7b576ddb-adb6-47cd-976f-b25aaa758eda.1d404.png ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1101ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/native/1a/1a2f4beb0.d1f44.png ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1141ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/native/a0/a038a30b-948f-4646-83a8-5d4dad3725a4.5b2d3.png ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1187ms] [TIMEEND] LoadScene game: 161.279052734375 ms @ http://127.0.0.1:9235/game.js:7953
+[    1210ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/import/f6/f68e317d-5da8-48ac-8cfe-056bfa312965.864b3.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1212ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/import/0b/0ba9a127d.6b7b2.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1214ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/import/25/2556407f-a9dd-44d9-af05-b7a5d3510fa7.4ec96.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1215ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/import/9d/9d2c38d9-9244-4f88-afd9-5522f9aff1dc.819f7.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1268ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/import/0d/0d9f5a1f3.473b1.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1268ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/import/09/09f64bba0.9dd13.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1268ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/import/c9/c94e372d-5912-45d3-9d9a-bee7a0c0012e.53287.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1273ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/native/67/674aa6fc-a3fd-4a5e-a42c-9588735d20d7.bbd7d.bin ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1274ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/import/06/06c14312a.54996.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1275ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/import/0d/0d72b4d5a.ca534.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1276ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/import/0c/0c1862b90.bf332.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1276ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/import/06/06794c48e.e3b62.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1277ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/import/91/91e4645e-a098-4802-be95-0b4aa9fc126d.53287.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1277ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/import/fb/fba58ff6-8378-42fa-9917-76498e8f8fd7.c16a8.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1310ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/import/f8/f8bc7549-44fd-44aa-b1bd-1ca648f80150.0f004.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1355ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/import/19/19f64bba0.bfa7d.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1355ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/import/1d/1d9f5a1f3.1ebdb.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1356ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/native/c9/c94e372d-5912-45d3-9d9a-bee7a0c0012e.b98af.png ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1356ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/import/16/16c14312a.63a43.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1374ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/import/1d/1d72b4d5a.0c44b.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1375ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/native/be/befaa108-b56f-437b-97dd-26162382427e.70afb.bin ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1376ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/import/84/84ad602f-f496-4728-ab7a-770a8653da68.a2533.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1377ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/native/91/91e4645e-a098-4802-be95-0b4aa9fc126d.5a154.png ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1381ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/native/fb/fba58ff6-8378-42fa-9917-76498e8f8fd7.d1286.jpg ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1597ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/import/02/024d7b708.ce707.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1599ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/import/f1/f1cb9b63-a3ac-4f7f-8992-17956ab64288.00113.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1616ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/native/19/19f64bba0.059d1.png ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1620ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/native/16/16c14312a.b2ae3.png ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1638ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/native/1d/1d72b4d5a.922e7.png ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1670ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/native/1d/1d9f5a1f3.465fd.png ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1768ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/native/84/84ad602f-f496-4728-ab7a-770a8653da68.a8f70.png ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1783ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/import/21/21725496-39e0-4f84-a399-9897b3f3af63.53287.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1784ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/import/01/018253190.c1d97.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1856ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/native/24/246f46b8-8cca-4483-897a-2f3998337253.6af9d/FZY4JW.ttf ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1867ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/native/21/21725496-39e0-4f84-a399-9897b3f3af63.c8c09.png ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1867ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/import/11/118253190.ca44b.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    1873ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/native/11/118253190.a1ded.png ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    2909ms] [LOG] [wx-polyfill][RES] https://api.datanexus.qq.com/data-nexus-config/v1/sdk/config/get ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    4487ms] [LOG] [wx-polyfill][RES] https://ipv6-log.tanwan.com/ ec= 10001 msg= undefined @ http://127.0.0.1:9235/:48
+[    4511ms] [WARNING] [wx-polyfill] wx.login called — fake code (server will reject with 40029) @ http://127.0.0.1:9235/:49
+[    4512ms] [LOG] [wx-polyfill][DEMO] 拦截登录请求 -> 注入模拟会话 @ http://127.0.0.1:9235/:48
+[    4617ms] [INFO] [TwG][2026-11-29T14:06:56.241Z][Business] Login success: {uid: 100001, isNew: 0, isReactiveUser: 0, platform: wx} @ :1070
+[    4618ms] [LOG] [TwG] [heartbeat close notfound] @ http://127.0.0.1:9235/:48
+[    4619ms] [LOG] [wx-polyfill][DEMO] 拦截平台登录 /api/client/login -> 注入游戏会话 @ http://127.0.0.1:9235/:48
+[    4702ms] [LOG] platform login: {uid: 100001, token: mock_game_token_100001, openId: mock_openid_100001, expireMs: 86400000} @ http://127.0.0.1:9235/:48
+[    4713ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/import/48/484dad1e-0827-4f87-84b0-51d078258d73.fc4d3.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    4714ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/import/04/0476c1c3-9d31-475d-8604-142b36e3b989.9cd07.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    4722ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/import/bb/bb990d2a-975e-4176-8aec-3bcfa2120b54.c5be0.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    4725ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/import/09/09b9c7860.37dec.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    4731ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/import/bb/bb990d2a-975e-4176-8aec-3bcfa2120b54.c5be0.bin ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    4733ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/import/8f/8fd30368-0e03-4d2a-b010-6df6040b70dd.53287.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    4748ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/native/8f/8fd30368-0e03-4d2a-b010-6df6040b70dd.fc527.png ec= undefined msg= undefined @ http://127.0.0.1:9235/:48
+[    5402ms] [LOG] [wx-polyfill][RES] https://xyxapi.tanwan.com/wx/init ec= 30160011 msg= appid参数为空 @ http://127.0.0.1:9235/:48
+[    5403ms] [LOG] [TwG] [init error ::, appid参数为空] @ http://127.0.0.1:9235/:48
+[    5403ms] [LOG] {ios_recharge: true, and_recharge: true} @ http://127.0.0.1:9235/:48
+[    5404ms] [LOG] [TwG] [createVideoReward : , Object] @ http://127.0.0.1:9235/:48
+[    7707ms] [LOG] [wx-polyfill][RES] https://shu.easygame2021.com/config?appid=a49616d886d14008abe8e16073f099b9 ec=  msg=  @ http://127.0.0.1:9235/:48
+[    8132ms] [LOG] [wx-polyfill][RES] https://xyxapi.tanwan.com/wx/init ec= 30160011 msg= appid参数为空 @ http://127.0.0.1:9235/:48
+[    8132ms] [LOG] [TwG] [init error ::, appid参数为空] @ http://127.0.0.1:9235/:48

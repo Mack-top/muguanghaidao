@@ -1,0 +1,83 @@
+
+icon_cheerup.png
+size: 284,284
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+mogu_shenti
+  rotate: false
+  xy: 2, 104
+  size: 107, 86
+  orig: 107, 86
+  offset: 0, 0
+  index: -1
+mogu_shentidi
+  rotate: false
+  xy: 2, 192
+  size: 110, 89
+  orig: 110, 89
+  offset: 0, 0
+  index: -1
+mogu_tou
+  rotate: false
+  xy: 111, 85
+  size: 117, 62
+  orig: 117, 62
+  offset: 0, 0
+  index: -1
+mogu_toudi
+  rotate: false
+  xy: 114, 215
+  size: 122, 66
+  orig: 122, 66
+  offset: 0, 0
+  index: -1
+mogu_yan1
+  rotate: true
+  xy: 178, 3
+  size: 80, 27
+  orig: 83, 29
+  offset: 1, 1
+  index: -1
+mogu_yan2
+  rotate: true
+  xy: 207, 2
+  size: 81, 27
+  orig: 83, 29
+  offset: 1, 1
+  index: -1
+mogu_youbi
+  rotate: false
+  xy: 2, 15
+  size: 86, 87
+  orig: 86, 87
+  offset: 0, 0
+  index: -1
+mogu_zui
+  rotate: true
+  xy: 240, 147
+  size: 36, 20
+  orig: 36, 20
+  offset: 0, 0
+  index: -1
+mogu_zuobi
+  rotate: false
+  xy: 90, 4
+  size: 86, 79
+  orig: 86, 79
+  offset: 0, 0
+  index: -1
+zhuwei1
+  rotate: true
+  xy: 240, 185
+  size: 96, 32
+  orig: 98, 34
+  offset: 1, 1
+  index: -1
+zhuwei2
+  rotate: false
+  xy: 114, 149
+  size: 124, 64
+  orig: 126, 66
+  offset: 1, 1
+  index: -1

@@ -1,0 +1,21 @@
+[     136ms] [LOG] [wx-polyfill] ready; modules: 0 @ http://127.0.0.1:9235/:48
+[     406ms] [LOG] {platform: devtools, system: Windows, language: zh_CN, screenWidth: 1280, screenHeight: 720} @ http://127.0.0.1:9235/:48
+[     692ms] [ERROR] Failed to load resource: the server responded with a status of 404 (not found: /favicon.ico) @ http://127.0.0.1:9235/favicon.ico:0
+[     748ms] [WARNING] Read json failed: path: wxfile://usr/gamecaches/cacheList.json message: Unexpected end of JSON input @ http://127.0.0.1:9235/:49
+[     898ms] [LOG] [label-plus] load materials success. @ http://127.0.0.1:9235/:48
+[     967ms] [TIMEEND] LoadScene db://assets/scene/main.scene: 66.846923828125 ms @ http://127.0.0.1:9235/game.js:7953
+[    1377ms] [LOG] [wx-polyfill] subpackage evaluated OK, System modules registered: 1152 @ http://127.0.0.1:9235/:48
+[    1700ms] [WARNING] [wx-polyfill] missing module: buffer -> buffer.js @ http://127.0.0.1:9235/:49
+[    1701ms] [WARNING] [wx-polyfill] missing module: long -> long.js @ http://127.0.0.1:9235/:49
+[    1702ms] [WARNING] [wx-polyfill] missing module: fs -> fs.js @ http://127.0.0.1:9235/:49
+[    1703ms] [WARNING] [wx-polyfill] missing module: fs -> fs.js @ http://127.0.0.1:9235/:49
+[    1720ms] [LOG] [TwG] [systemInfo ::, Object] @ http://127.0.0.1:9235/:48
+[    1941ms] [TIMEEND] LoadScene game: 220.264892578125 ms @ http://127.0.0.1:9235/game.js:7953
+[    2477ms] [LOG] [TwG] [init error ::, appid参数为空] @ http://127.0.0.1:9235/:48
+[    2477ms] [LOG] {ios_recharge: true, and_recharge: true} @ http://127.0.0.1:9235/:48
+[    2478ms] [LOG] [TwG] [createVideoReward : , Object] @ http://127.0.0.1:9235/:48
+[    2992ms] [WARNING] [wx-polyfill] wx.login called — fake code (server will reject with 40029) @ http://127.0.0.1:9235/:49
+[    2995ms] [LOG] [wx.request][LOGIN-DEBUG] https://xyxapi.tanwan.com/wx/authorized {"code":"WEB_RESEARCH_FAKE_CODE","avatar":"","nickName":"","site_id":"60907988","agent_id":"118574","appid":"20874","systemversion":"Windows","system_version":"Windows","mnos":4,"os":"devtools","app_version_code":"3.18.1","app_version":"8.0.0","devicebrand":"devtools","brand":"devtools","model":"web","pf":"devtools","system":"Windows","ad_click_id":"","weixinadinfo":"","scene":"","referrerInfo":"","do":"authLogin","ios_appid":"20870","launchScene":1001,"queryData":"{\"sdkInitWx\":1}","entryQuery":"{}","queryExtraData":"{}","time":1795960062,"nonce":"uvpdUWWk3gg3T2ZU","sign":"d44852bb7b115ca8d4e5a0d8df116c68","sdkVersion":"51","imei":"go-mini-program","init_app_version":"2548","ipv4":"","ipv6":"","trace_id":"xsJzpzsyCWG0MVJN37eghwYLBfJtPpSa","request_id":"3d1c89fa7046f9ab5d29ccd886f4447d"} @ http://127.0.0.1:9235/:48
+[    3156ms] [ERROR] [TwG][2026-11-29T13:47:42.802Z][Error] Server login failed: {error: appid参数为空, timestamp: 2026-11-29T13:47:42.802Z} @ http://127.0.0.1:9235/:50
+[    3156ms] [ERROR] [TwG][2026-11-29T13:47:42.803Z][Error] Login failed: {error: appid参数为空, timestamp: 2026-11-29T13:47:42.803Z} @ http://127.0.0.1:9235/:50
+[    3157ms] [LOG] [wx.showModal] 提示 appid参数为空 @ http://127.0.0.1:9235/:48

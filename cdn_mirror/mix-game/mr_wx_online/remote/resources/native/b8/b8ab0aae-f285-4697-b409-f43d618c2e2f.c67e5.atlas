@@ -1,0 +1,125 @@
+
+breed_scene_lvup.png
+size: 559,559
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+dengjibanxin_fuwen1
+  rotate: true
+  xy: 380, 356
+  size: 51, 62
+  orig: 54, 65
+  offset: 2, 1
+  index: -1
+dengjibanxin_fuwen2
+  rotate: true
+  xy: 511, 343
+  size: 40, 47
+  orig: 42, 49
+  offset: 1, 1
+  index: -1
+dengjibanxin_fuwen3
+  rotate: true
+  xy: 311, 312
+  size: 44, 63
+  orig: 47, 66
+  offset: 2, 1
+  index: -1
+dengjibanxin_fuwen4
+  rotate: true
+  xy: 311, 357
+  size: 50, 68
+  orig: 53, 72
+  offset: 2, 2
+  index: -1
+dengjibanxin_fuwen5
+  rotate: true
+  xy: 443, 364
+  size: 40, 67
+  orig: 44, 69
+  offset: 2, 1
+  index: -1
+dengjibanxin_fuwen6
+  rotate: true
+  xy: 462, 405
+  size: 60, 61
+  orig: 62, 64
+  offset: 1, 2
+  index: -1
+dengjibanxin_guang1
+  rotate: false
+  xy: 1, 249
+  size: 309, 309
+  orig: 315, 315
+  offset: 3, 3
+  index: -1
+dengjibanxin_guang2
+  rotate: false
+  xy: 311, 408
+  size: 150, 150
+  orig: 152, 152
+  offset: 1, 1
+  index: -1
+guangdian
+  rotate: false
+  xy: 493, 301
+  size: 41, 41
+  orig: 47, 46
+  offset: 3, 2
+  index: -1
+kuang
+  rotate: false
+  xy: 1, 179
+  size: 545, 69
+  orig: 710, 151
+  offset: 80, 41
+  index: -1
+lvup_caidai1
+  rotate: true
+  xy: 375, 290
+  size: 31, 33
+  orig: 33, 35
+  offset: 1, 1
+  index: -1
+lvup_caidai2
+  rotate: false
+  xy: 524, 423
+  size: 31, 42
+  orig: 33, 44
+  offset: 1, 1
+  index: -1
+lvup_caidai3
+  rotate: false
+  xy: 524, 384
+  size: 33, 38
+  orig: 35, 40
+  offset: 1, 1
+  index: -1
+lvup_caidai4
+  rotate: true
+  xy: 375, 322
+  size: 33, 38
+  orig: 35, 40
+  offset: 1, 1
+  index: -1
+lvup_caidai5
+  rotate: true
+  xy: 409, 290
+  size: 31, 33
+  orig: 33, 35
+  offset: 1, 1
+  index: -1
+point
+  rotate: false
+  xy: 443, 314
+  size: 49, 49
+  orig: 65, 65
+  offset: 8, 8
+  index: -1
+xing
+  rotate: true
+  xy: 462, 466
+  size: 92, 95
+  orig: 99, 102
+  offset: 4, 3
+  index: -1

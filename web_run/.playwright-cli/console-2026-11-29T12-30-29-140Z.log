@@ -1,0 +1,35 @@
+[     104ms] [LOG] [wx-polyfill] ready; modules: 0 @ http://127.0.0.1:9235/:48
+[     253ms] [LOG] {platform: devtools, system: Windows, language: zh_CN, screenWidth: 1280, screenHeight: 720} @ http://127.0.0.1:9235/:48
+[     449ms] [ERROR] Failed to load resource: the server responded with a status of 404 (not found: /favicon.ico) @ http://127.0.0.1:9235/favicon.ico:0
+[     505ms] [ERROR] Access to XMLHttpRequest at 'wxfile://usr/gamecaches/cacheList.json' from origin 'http://127.0.0.1:9235' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-experimental-site-token-provider, chrome-extension, chrome-untrusted, data, http, https, isolated-app. @ http://127.0.0.1:9235/wx-polyfill.js:359
+[     505ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://127.0.0.1:9235/wx-polyfill.js:359
+[     507ms] [WARNING] Read json failed: path: wxfile://usr/gamecaches/cacheList.json message: Unexpected end of JSON input @ http://127.0.0.1:9235/:49
+[     507ms] [WARNING] Make directory failed: path: wxfile://usr/gamecaches message: o.mkdirSync is not a function @ http://127.0.0.1:9235/:49
+[     508ms] [WARNING] Write file failed: path: wxfile://usr/gamecaches/cacheList.json message: o.writeFileSync is not a function @ http://127.0.0.1:9235/:49
+[     515ms] [ERROR] TypeError: Cannot read properties of undefined (reading 'instantiate')
+    at http://127.0.0.1:9235/game.js:7954:782637
+    at async Promise.all (index 0) @ http://127.0.0.1:9235/:50
+[     517ms] [ERROR] Aborted(no native wasm support detected) @ http://127.0.0.1:9235/:50
+[     518ms] [ERROR] TypeError: Cannot read properties of undefined (reading 'RuntimeError')
+    at O (http://127.0.0.1:9235/game.js:8635:35)
+    at http://127.0.0.1:9235/game.js:8611:261
+    at http://127.0.0.1:9235/game.js:7956:649915
+    at new Promise (<anonymous>)
+    at http://127.0.0.1:9235/game.js:7956:649825
+    at async Promise.all (index 1) @ http://127.0.0.1:9235/:50
+[     534ms] [WARNING] Read json failed: path: assets/internal/config.bb093.json message: Unexpected token 'o', "[object ArrayBuffer]" is not valid JSON @ http://127.0.0.1:9235/:49
+[    2552ms] [WARNING] Read json failed: path: assets/internal/config.bb093.json message: Unexpected token 'o', "[object ArrayBuffer]" is not valid JSON @ http://127.0.0.1:9235/:49
+[    4565ms] [WARNING] Read json failed: path: assets/internal/config.bb093.json message: Unexpected token 'o', "[object ArrayBuffer]" is not valid JSON @ http://127.0.0.1:9235/:49
+[    6581ms] [WARNING] Read json failed: path: assets/internal/config.bb093.json message: Unexpected token 'o', "[object ArrayBuffer]" is not valid JSON @ http://127.0.0.1:9235/:49
+[    6582ms] [ERROR] Unexpected token 'o', "[object ArrayBuffer]" is not valid JSON Error: Unexpected token 'o', "[object ArrayBuffer]" is not valid JSON
+    at http://127.0.0.1:9235/game.js:17027:103
+    at Object.success (http://127.0.0.1:9235/game.js:16997:20)
+    at http://127.0.0.1:9235/wx-polyfill.js:204:45 @ http://127.0.0.1:9235/:50
+[    6582ms] [ERROR] Unexpected token 'o', "[object ArrayBuffer]" is not valid JSON Error: Unexpected token 'o', "[object ArrayBuffer]" is not valid JSON
+    at http://127.0.0.1:9235/game.js:17027:103
+    at Object.success (http://127.0.0.1:9235/game.js:16997:20)
+    at http://127.0.0.1:9235/wx-polyfill.js:204:45 @ http://127.0.0.1:9235/:50
+[    6582ms] [ERROR] Error: Unexpected token 'o', "[object ArrayBuffer]" is not valid JSON
+    at http://127.0.0.1:9235/game.js:17027:103
+    at Object.success (http://127.0.0.1:9235/game.js:16997:20)
+    at http://127.0.0.1:9235/wx-polyfill.js:204:45 @ http://127.0.0.1:9235/:50

@@ -1,0 +1,14 @@
+- generic [active] [ref=e1]:
+  - button "隐藏日志" [ref=e4] [cursor=pointer]
+  - generic [ref=e5]:
+    - heading "启动诊断（暮光海岛 Web 研究环境）" [level=4] [ref=e6]
+    - generic [ref=e7]:
+      - generic [ref=e8]: 1/3 加载 wx 兼容层…
+      - generic [ref=e9]: "LOG [wx-polyfill] ready; modules: 0"
+      - generic [ref=e10]: 2/3 加载主包 game.js（2.46MB 引擎层）…
+      - generic [ref=e11]: LOG [object Object]
+      - generic [ref=e12]: "ERR [wx-polyfill] factory error in web-adapter.b8331.js TypeError: Cannot assign to read only property 'WebAssembly' of object '#<Window>'"
+      - generic [ref=e13]: "ERR [wx-polyfill] factory error in game.js TypeError: Cannot assign to read only property 'WebAssembly' of object '#<Window>'"
+      - generic [ref=e14]: "UNCAUGHT Uncaught TypeError: Cannot assign to read only property 'WebAssembly' of object '#<Window>' @ http://127.0.0.1:9235/wx-polyfill.js:59"
+      - generic [ref=e15]: 3/3 主包执行完毕，引擎启动中（观察下方日志）…
+      - generic [ref=e16]: wx.login 为模拟，账号服将返回 40029 —— 登录墙属预期

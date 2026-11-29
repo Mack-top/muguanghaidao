@@ -1,0 +1,265 @@
+
+tradeboat_02.png
+size: 870,870
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+boxulie1_1
+  rotate: false
+  xy: 661, 85
+  size: 89, 72
+  orig: 91, 73
+  offset: 1, 0
+  index: -1
+boxulie1_2
+  rotate: false
+  xy: 578, 31
+  size: 81, 91
+  orig: 82, 91
+  offset: 0, 0
+  index: -1
+boxulie1_3
+  rotate: false
+  xy: 492, 22
+  size: 84, 100
+  orig: 86, 102
+  offset: 1, 1
+  index: -1
+boxulie1_4
+  rotate: true
+  xy: 677, 159
+  size: 88, 112
+  orig: 90, 113
+  offset: 1, 1
+  index: -1
+boxulie1_5
+  rotate: false
+  xy: 527, 338
+  size: 88, 122
+  orig: 90, 124
+  offset: 1, 1
+  index: -1
+boxulie1_6
+  rotate: true
+  xy: 66, 16
+  size: 24, 46
+  orig: 26, 48
+  offset: 1, 1
+  index: -1
+boxulie2_1
+  rotate: true
+  xy: 752, 73
+  size: 84, 57
+  orig: 85, 58
+  offset: 1, 0
+  index: -1
+boxulie2_2
+  rotate: false
+  xy: 749, 16
+  size: 73, 55
+  orig: 74, 56
+  offset: 0, 0
+  index: -1
+boxulie2_3
+  rotate: false
+  xy: 661, 21
+  size: 86, 62
+  orig: 87, 62
+  offset: 1, 0
+  index: -1
+boxulie2_4
+  rotate: true
+  xy: 807, 301
+  size: 87, 61
+  orig: 88, 63
+  offset: 1, 1
+  index: -1
+boxulie2_5
+  rotate: true
+  xy: 807, 251
+  size: 48, 52
+  orig: 50, 54
+  offset: 1, 1
+  index: -1
+boxulie2_6
+  rotate: true
+  xy: 492, 127
+  size: 13, 19
+  orig: 15, 19
+  offset: 1, 0
+  index: -1
+cargo_chuan1
+  rotate: true
+  xy: 580, 471
+  size: 397, 58
+  orig: 397, 58
+  offset: 0, 0
+  index: -1
+cargo_chuan2
+  rotate: false
+  xy: 2, 666
+  size: 576, 202
+  orig: 576, 202
+  offset: 0, 0
+  index: -1
+cargo_lang1
+  rotate: false
+  xy: 2, 300
+  size: 523, 160
+  orig: 525, 161
+  offset: 1, 0
+  index: -1
+cargo_lang3
+  rotate: false
+  xy: 2, 142
+  size: 524, 156
+  orig: 524, 156
+  offset: 0, 0
+  index: -1
+cargo_pao1
+  rotate: false
+  xy: 617, 343
+  size: 47, 45
+  orig: 47, 46
+  offset: 0, 0
+  index: -1
+cargo_paopao1
+  rotate: true
+  xy: 114, 11
+  size: 29, 30
+  orig: 30, 30
+  offset: 0, 0
+  index: -1
+cargo_paopao2
+  rotate: true
+  xy: 826, 595
+  size: 44, 42
+  orig: 45, 43
+  offset: 1, 0
+  index: -1
+cargo_paopao3
+  rotate: false
+  xy: 826, 563
+  size: 32, 30
+  orig: 34, 31
+  offset: 1, 0
+  index: -1
+cargo_tingchuan2
+  rotate: false
+  xy: 2, 462
+  size: 576, 202
+  orig: 576, 203
+  offset: 0, 0
+  index: -1
+cargo_tingchuan3
+  rotate: true
+  xy: 2, 15
+  size: 25, 62
+  orig: 27, 62
+  offset: 0, 0
+  index: -1
+cargo_tingchuan4
+  rotate: true
+  xy: 826, 641
+  size: 66, 42
+  orig: 67, 42
+  offset: 0, 0
+  index: -1
+cargo_zidi
+  rotate: false
+  xy: 2, 42
+  size: 346, 98
+  orig: 348, 98
+  offset: 1, 0
+  index: -1
+langxulie1_1
+  rotate: false
+  xy: 528, 124
+  size: 109, 59
+  orig: 110, 60
+  offset: 1, 0
+  index: -1
+langxulie1_2
+  rotate: true
+  xy: 350, 11
+  size: 129, 140
+  orig: 130, 142
+  offset: 1, 1
+  index: -1
+langxulie1_3
+  rotate: false
+  xy: 677, 249
+  size: 128, 139
+  orig: 130, 140
+  offset: 1, 1
+  index: -1
+langxulie1_4
+  rotate: true
+  xy: 528, 185
+  size: 151, 147
+  orig: 152, 148
+  offset: 1, 1
+  index: -1
+langxulie1_5
+  rotate: false
+  xy: 640, 548
+  size: 184, 159
+  orig: 186, 161
+  offset: 1, 1
+  index: -1
+langxulie1_6
+  rotate: false
+  xy: 640, 709
+  size: 186, 159
+  orig: 187, 160
+  offset: 1, 1
+  index: -1
+langxulie1_7
+  rotate: false
+  xy: 640, 390
+  size: 183, 156
+  orig: 185, 158
+  offset: 1, 1
+  index: -1
+langxulie1_8
+  rotate: false
+  xy: 828, 737
+  size: 39, 131
+  orig: 40, 133
+  offset: 0, 1
+  index: -1
+langxulie2_1
+  rotate: false
+  xy: 828, 713
+  size: 37, 22
+  orig: 39, 24
+  offset: 1, 1
+  index: -1
+langxulie2_2
+  rotate: false
+  xy: 639, 161
+  size: 36, 22
+  orig: 38, 24
+  offset: 1, 1
+  index: -1
+langxulie2_3
+  rotate: false
+  xy: 617, 455
+  size: 21, 14
+  orig: 23, 16
+  offset: 1, 1
+  index: -1
+langxulie2_4
+  rotate: false
+  xy: 2, 2
+  size: 13, 11
+  orig: 15, 13
+  offset: 1, 1
+  index: -1
+langxulie2_5
+  rotate: true
+  xy: 860, 584
+  size: 9, 8
+  orig: 12, 10
+  offset: 1, 1
+  index: -1

@@ -1,0 +1,13 @@
+{
+  "id": "unk_6e0141dc41407aef",
+  "revision": 1,
+  "question": "resources bundle中3907个@f9941后缀跨bundle引用uuid的确切语义",
+  "severity": "low",
+  "domain": "general",
+  "status": "open",
+  "probes": [
+    "对照cocos-engine源码compress-uuid实现"
+  ],
+  "evidence_for": [],
+  "evidence_against": []
+}

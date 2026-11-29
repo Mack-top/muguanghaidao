@@ -1,0 +1,51 @@
+{
+  "id": "ev_be5f38da4703b49d5a6d6ff2c3ee7dcf476222cb225553122e862f3b336c2246",
+  "subject": {
+    "kind": "text",
+    "sha256": "606b9211b8cae83814c29ca46046aef3ba112cb026cb5301a5b923fcd9e06201",
+    "name": "prefab_setting_SettingPanel.json"
+  },
+  "operation": "core_target_triage",
+  "params": {
+    "path": "D:/Work/git_xiaoyouxi/暮光海岛/cdn/prefabs/prefab_setting_SettingPanel.json"
+  },
+  "result": {
+    "description": "A text file (notes, source code or settings)",
+    "kind": "text",
+    "next_steps": [
+      {
+        "tool": "core_text_read",
+        "why": "read it as text, a page at a time"
+      },
+      {
+        "tool": "native_bytes_find",
+        "why": "search it for a word or bytes"
+      }
+    ],
+    "plain_english": "prefab_setting_SettingPanel.json is a text file (a script, notes or settings).",
+    "recommended_toolsets": [
+      "core"
+    ],
+    "size": 19560
+  },
+  "summary": "prefab_setting_SettingPanel.json is a text file (a script, notes or settings).",
+  "confidence": "inferred",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "detected_by_content",
+      "message": "the kind is detected from the first bytes and, to break ties, the file name"
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [],
+  "links": []
+}

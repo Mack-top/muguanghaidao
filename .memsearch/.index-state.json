@@ -1,0 +1,18 @@
+{
+  "collection": "ms__41e9a27c",
+  "failed_files": [],
+  "indexed_chunks": 2,
+  "indexed_files": 1,
+  "last_completed_at": "2026-11-29T13:55:27.514111Z",
+  "last_started_at": "2026-11-29T13:55:11.935250Z",
+  "last_success_at": "2026-11-29T13:55:27.514111Z",
+  "milvus_uri": "C:\\Users\\Administrator/.memsearch/milvus.db",
+  "operation": "index",
+  "paths": [
+    "D:\\Work\\git_xiaoyouxi\\\u66ae\u5149\u6d77\u5c9b\\.memsearch\\memory"
+  ],
+  "schema_version": 1,
+  "status": "ok",
+  "total_files": 1,
+  "updated_at": "2026-11-29T13:55:27.514111Z"
+}

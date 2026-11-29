@@ -1,0 +1,69 @@
+
+jiesuo.png
+size: 339,339
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+biaoti1
+  rotate: false
+  xy: 2, 277
+  size: 291, 60
+  orig: 292, 60
+  offset: 0, 0
+  index: -1
+biaoti2
+  rotate: true
+  xy: 295, 161
+  size: 176, 42
+  orig: 176, 42
+  offset: 0, 0
+  index: -1
+icon
+  rotate: false
+  xy: 66, 53
+  size: 41, 54
+  orig: 41, 54
+  offset: 0, 0
+  index: -1
+icon2
+  rotate: true
+  xy: 2, 65
+  size: 42, 62
+  orig: 42, 62
+  offset: 0, 0
+  index: -1
+light2
+  rotate: false
+  xy: 2, 109
+  size: 166, 166
+  orig: 180, 180
+  offset: 7, 7
+  index: -1
+point
+  rotate: false
+  xy: 280, 267
+  size: 8, 8
+  orig: 52, 52
+  offset: 22, 22
+  index: -1
+point2
+  rotate: false
+  xy: 2, 23
+  size: 40, 40
+  orig: 52, 52
+  offset: 6, 6
+  index: -1
+tujian
+  rotate: false
+  xy: 170, 43
+  size: 152, 116
+  orig: 152, 116
+  offset: 0, 0
+  index: -1
+xx2
+  rotate: false
+  xy: 170, 167
+  size: 108, 108
+  orig: 118, 118
+  offset: 5, 5
+  index: -1

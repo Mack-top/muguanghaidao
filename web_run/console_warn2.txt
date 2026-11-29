@@ -1,0 +1,17 @@
+### Result
+Total messages: 106 (Errors: 1, Warnings: 6)
+Returning 7 messages for level "warning"
+
+[ERROR] Failed to load resource: the server responded with a status of 404 (not found: /favicon.ico) @ http://127.0.0.1:9235/favicon.ico:0
+[WARNING] Read json failed: path: wxfile://usr/gamecaches/cacheList.json message: Unexpected end of JSON input @ http://127.0.0.1:9235/:49
+[WARNING] [wx-polyfill] missing module: buffer -> buffer.js @ http://127.0.0.1:9235/:49
+[WARNING] [wx-polyfill] missing module: long -> long.js @ http://127.0.0.1:9235/:49
+[WARNING] [wx-polyfill] missing module: fs -> fs.js @ http://127.0.0.1:9235/:49
+[WARNING] [wx-polyfill] missing module: fs -> fs.js @ http://127.0.0.1:9235/:49
+[WARNING] [wx-polyfill] wx.login called — fake code (server will reject with 40029) @ http://127.0.0.1:9235/:49
+### Page
+- Page URL: http://127.0.0.1:9235/
+- Page Title: 暮光海岛 · Web 研究环境
+- Console: 1 errors, 6 warnings
+### Events
+- New console entries: .playwright-cli\console-2026-11-29T14-01-57-639Z.log#L5-L99

@@ -1,0 +1,4 @@
+### Error
+Invalid arguments for tool "browser_console_messages":
+✖ Invalid option: expected one of "error"|"warning"|"info"|"debug"
+  → at level

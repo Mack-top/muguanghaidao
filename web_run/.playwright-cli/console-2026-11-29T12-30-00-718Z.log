@@ -1,0 +1,10 @@
+[      64ms] [LOG] [wx-polyfill] ready; modules: 0 @ http://127.0.0.1:9235/:48
+[     197ms] [LOG] {platform: devtools, system: Windows, language: zh_CN, screenWidth: 1280, screenHeight: 720} @ http://127.0.0.1:9235/:48
+[     249ms] [ERROR] Failed to load resource: the server responded with a status of 404 (not found: /favicon.ico) @ http://127.0.0.1:9235/favicon.ico:0
+[     395ms] [WARNING] Read json failed: path: src/settings.f38d5.json message: Unexpected token 'o', "[object ArrayBuffer]" is not valid JSON @ http://127.0.0.1:9235/:49
+[     396ms] [ERROR] Error: Unexpected token 'o', "[object ArrayBuffer]" is not valid JSON
+    at Object.readJsonSync (http://127.0.0.1:9235/game.js:17037:104)
+    at http://127.0.0.1:9235/game.js:7954:25662
+    at new Promise (<anonymous>)
+    at e.init (http://127.0.0.1:9235/game.js:7954:25392)
+    at http://127.0.0.1:9235/game.js:7954:763092 @ http://127.0.0.1:9235/:50

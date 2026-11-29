@@ -1,0 +1,62 @@
+
+lacai_hudun.png
+size: 312,312
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+hudun_cha
+  rotate: false
+  xy: 166, 74
+  size: 64, 72
+  orig: 66, 75
+  offset: 1, 1
+  index: -1
+hudun_chadun
+  rotate: false
+  xy: 2, 166
+  size: 162, 144
+  orig: 170, 147
+  offset: 4, 1
+  index: -1
+hudun_da
+  rotate: true
+  xy: 166, 8
+  size: 64, 72
+  orig: 66, 75
+  offset: 1, 1
+  index: -1
+hudun_dadun
+  rotate: true
+  xy: 166, 148
+  size: 162, 144
+  orig: 170, 147
+  offset: 4, 1
+  index: -1
+hudun_fang
+  rotate: true
+  xy: 232, 82
+  size: 64, 72
+  orig: 66, 75
+  offset: 1, 1
+  index: -1
+hudun_fangdun
+  rotate: false
+  xy: 2, 20
+  size: 162, 144
+  orig: 170, 147
+  offset: 4, 1
+  index: -1
+hudun_guang1
+  rotate: false
+  xy: 240, 60
+  size: 12, 12
+  orig: 14, 14
+  offset: 1, 1
+  index: -1
+hudun_guang2
+  rotate: true
+  xy: 232, 74
+  size: 6, 7
+  orig: 8, 11
+  offset: 1, 2
+  index: -1

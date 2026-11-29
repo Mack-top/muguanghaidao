@@ -1,0 +1,27 @@
+
+wave_eff.png
+size: 440,440
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+guanghuan1
+  rotate: false
+  xy: 44, 236
+  size: 202, 202
+  orig: 210, 210
+  offset: 4, 4
+  index: -1
+guanghuan2
+  rotate: false
+  xy: 2, 2
+  size: 232, 232
+  orig: 240, 240
+  offset: 4, 4
+  index: -1
+point1c
+  rotate: false
+  xy: 2, 398
+  size: 40, 40
+  orig: 47, 46
+  offset: 4, 3
+  index: -1

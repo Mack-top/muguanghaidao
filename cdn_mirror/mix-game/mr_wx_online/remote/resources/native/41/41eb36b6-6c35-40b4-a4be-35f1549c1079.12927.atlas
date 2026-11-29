@@ -1,0 +1,41 @@
+
+radar.png
+size: 436,112
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+radar_renwudi
+  rotate: false
+  xy: 382, 2
+  size: 43, 19
+  orig: 45, 21
+  offset: 1, 1
+  index: -1
+radar_renwudiguang_a
+  rotate: false
+  xy: 276, 15
+  size: 106, 50
+  orig: 110, 52
+  offset: 2, 1
+  index: -1
+radar_renwudiguang_b
+  rotate: true
+  xy: 0, 0
+  size: 110, 276
+  orig: 110, 276
+  offset: 0, 0
+  index: -1
+redar_renwugaoguang
+  rotate: true
+  xy: 276, 65
+  size: 45, 157
+  orig: 48, 159
+  offset: 2, 1
+  index: -1
+xingxing
+  rotate: false
+  xy: 382, 21
+  size: 45, 44
+  orig: 50, 50
+  offset: 3, 3
+  index: -1

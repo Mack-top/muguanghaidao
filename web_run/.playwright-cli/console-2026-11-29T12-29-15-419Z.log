@@ -1,0 +1,13 @@
+[      64ms] [LOG] [wx-polyfill] ready; modules: 0 @ http://127.0.0.1:9235/:48
+[     202ms] [LOG] {platform: devtools, system: Windows, language: zh_CN, screenWidth: 1280, screenHeight: 720} @ http://127.0.0.1:9235/:48
+[     209ms] [ERROR] [wx-polyfill] factory error in game.js ReferenceError: canvas is not defined
+    at __initApp (http://127.0.0.1:9235/game.js:17157:3)
+    at http://127.0.0.1:9235/game.js:17234:3
+    at doRequire (http://127.0.0.1:9235/wx-polyfill.js:46:7)
+    at http://127.0.0.1:9235/game.js:17236:10 @ http://127.0.0.1:9235/:50
+[     212ms] ReferenceError: canvas is not defined
+    at __initApp (http://127.0.0.1:9235/game.js:17157:3)
+    at http://127.0.0.1:9235/game.js:17234:3
+    at doRequire (http://127.0.0.1:9235/wx-polyfill.js:46:7)
+    at http://127.0.0.1:9235/game.js:17236:10
+[     219ms] [ERROR] Failed to load resource: the server responded with a status of 404 (not found: /favicon.ico) @ http://127.0.0.1:9235/favicon.ico:0

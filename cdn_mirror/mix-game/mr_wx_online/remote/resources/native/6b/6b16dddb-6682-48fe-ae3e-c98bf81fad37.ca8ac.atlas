@@ -1,0 +1,118 @@
+
+mainscene_farm_01.png
+size: 668,668
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+mf01_lv1
+  rotate: false
+  xy: 2, 2
+  size: 240, 127
+  orig: 240, 127
+  offset: 0, 0
+  index: -1
+mf01_lv2
+  rotate: false
+  xy: 307, 363
+  size: 240, 127
+  orig: 240, 127
+  offset: 0, 0
+  index: -1
+mf01_lv3
+  rotate: false
+  xy: 286, 234
+  size: 240, 127
+  orig: 240, 127
+  offset: 0, 0
+  index: -1
+mf01_lv4
+  rotate: false
+  xy: 254, 105
+  size: 240, 127
+  orig: 240, 127
+  offset: 0, 0
+  index: -1
+mf01_lv5
+  rotate: true
+  xy: 528, 121
+  size: 240, 127
+  orig: 240, 127
+  offset: 0, 0
+  index: -1
+mf01_paizi
+  rotate: false
+  xy: 455, 16
+  size: 63, 87
+  orig: 63, 87
+  offset: 0, 0
+  index: -1
+mf01_zhangaia
+  rotate: false
+  xy: 2, 298
+  size: 282, 175
+  orig: 282, 175
+  offset: 0, 0
+  index: -1
+mf01_zhangaib
+  rotate: false
+  xy: 307, 492
+  size: 278, 173
+  orig: 278, 173
+  offset: 0, 0
+  index: -1
+mf01_zhangaic
+  rotate: false
+  xy: 2, 475
+  size: 303, 190
+  orig: 303, 190
+  offset: 0, 0
+  index: -1
+mf01_zhangaid
+  rotate: false
+  xy: 2, 131
+  size: 250, 165
+  orig: 250, 165
+  offset: 0, 0
+  index: -1
+xiaoshiyan_01
+  rotate: false
+  xy: 587, 517
+  size: 51, 51
+  orig: 54, 53
+  offset: 1, 1
+  index: -1
+xiaoshiyan_02
+  rotate: false
+  xy: 520, 75
+  size: 50, 44
+  orig: 53, 47
+  offset: 1, 1
+  index: -1
+xiaoshiyan_03
+  rotate: true
+  xy: 549, 369
+  size: 121, 114
+  orig: 123, 116
+  offset: 1, 1
+  index: -1
+xiaoshiyan_04
+  rotate: true
+  xy: 350, 6
+  size: 97, 103
+  orig: 99, 105
+  offset: 1, 1
+  index: -1
+xiaoshiyan_05
+  rotate: true
+  xy: 244, 6
+  size: 97, 104
+  orig: 100, 106
+  offset: 2, 1
+  index: -1
+xiaoshiyan_06
+  rotate: true
+  xy: 587, 570
+  size: 95, 71
+  orig: 97, 73
+  offset: 1, 1
+  index: -1

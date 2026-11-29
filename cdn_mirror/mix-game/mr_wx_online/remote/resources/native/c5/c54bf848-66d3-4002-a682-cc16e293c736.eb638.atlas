@@ -1,0 +1,76 @@
+
+mine_rockfall.png
+size: 904,904
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+rock_1
+  rotate: true
+  xy: 337, 44
+  size: 223, 240
+  orig: 225, 242
+  offset: 1, 1
+  index: -1
+rock_10
+  rotate: false
+  xy: 397, 538
+  size: 292, 361
+  orig: 296, 364
+  offset: 2, 1
+  index: -1
+rock_11
+  rotate: false
+  xy: 2, 534
+  size: 393, 365
+  orig: 395, 368
+  offset: 1, 2
+  index: -1
+rock_2
+  rotate: true
+  xy: 600, 282
+  size: 254, 227
+  orig: 256, 230
+  offset: 1, 2
+  index: -1
+rock_3
+  rotate: false
+  xy: 218, 71
+  size: 117, 120
+  orig: 119, 123
+  offset: 1, 2
+  index: -1
+rock_4
+  rotate: false
+  xy: 2, 2
+  size: 214, 189
+  orig: 216, 191
+  offset: 1, 1
+  index: -1
+rock_5
+  rotate: true
+  xy: 337, 269
+  size: 263, 261
+  orig: 265, 264
+  offset: 1, 2
+  index: -1
+rock_6
+  rotate: false
+  xy: 579, 27
+  size: 223, 240
+  orig: 225, 242
+  offset: 1, 1
+  index: -1
+rock_8
+  rotate: false
+  xy: 691, 747
+  size: 130, 152
+  orig: 134, 154
+  offset: 2, 1
+  index: -1
+rock_9
+  rotate: false
+  xy: 2, 193
+  size: 333, 339
+  orig: 335, 343
+  offset: 1, 2
+  index: -1

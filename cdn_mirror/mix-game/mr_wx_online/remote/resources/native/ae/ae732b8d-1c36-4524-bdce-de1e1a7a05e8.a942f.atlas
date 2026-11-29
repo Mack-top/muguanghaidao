@@ -1,0 +1,188 @@
+
+dailysign.png
+size: 729,729
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+butterfly1_body
+  rotate: false
+  xy: 506, 55
+  size: 75, 76
+  orig: 77, 79
+  offset: 1, 2
+  index: -1
+butterfly1_wing1
+  rotate: false
+  xy: 461, 140
+  size: 98, 112
+  orig: 100, 114
+  offset: 1, 1
+  index: -1
+butterfly1_wing2
+  rotate: true
+  xy: 573, 247
+  size: 117, 92
+  orig: 119, 95
+  offset: 1, 2
+  index: -1
+butterfly2_body
+  rotate: false
+  xy: 583, 55
+  size: 75, 76
+  orig: 77, 79
+  offset: 1, 2
+  index: -1
+butterfly2_wing1
+  rotate: false
+  xy: 561, 133
+  size: 98, 112
+  orig: 100, 114
+  offset: 1, 1
+  index: -1
+butterfly2_wing2
+  rotate: false
+  xy: 387, 33
+  size: 117, 92
+  orig: 119, 95
+  offset: 1, 2
+  index: -1
+guangqiu
+  rotate: false
+  xy: 461, 254
+  size: 110, 110
+  orig: 120, 120
+  offset: 5, 5
+  index: -1
+hua1_di
+  rotate: true
+  xy: 646, 368
+  size: 128, 72
+  orig: 128, 72
+  offset: 0, 0
+  index: -1
+hua1_huaban1
+  rotate: true
+  xy: 656, 498
+  size: 48, 54
+  orig: 48, 54
+  offset: 0, 0
+  index: -1
+hua1_huaban2
+  rotate: false
+  xy: 667, 271
+  size: 48, 42
+  orig: 49, 42
+  offset: 0, 0
+  index: -1
+hua1_huaban3
+  rotate: false
+  xy: 667, 315
+  size: 51, 51
+  orig: 51, 51
+  offset: 0, 0
+  index: -1
+hua3_di
+  rotate: false
+  xy: 257, 40
+  size: 128, 85
+  orig: 128, 85
+  offset: 0, 0
+  index: -1
+hua3_huaban1
+  rotate: false
+  xy: 656, 664
+  size: 63, 63
+  orig: 65, 63
+  offset: 0, 0
+  index: -1
+hua3_huaban2
+  rotate: false
+  xy: 656, 604
+  size: 61, 58
+  orig: 61, 58
+  offset: 0, 0
+  index: -1
+hua3_huaban3
+  rotate: false
+  xy: 656, 548
+  size: 61, 54
+  orig: 61, 54
+  offset: 0, 0
+  index: -1
+light1
+  rotate: true
+  xy: 2, 24
+  size: 94, 231
+  orig: 101, 269
+  offset: 3, 1
+  index: -1
+light2
+  rotate: false
+  xy: 646, 498
+  size: 8, 229
+  orig: 10, 263
+  offset: 1, 1
+  index: -1
+lvup_caidai1
+  rotate: false
+  xy: 661, 146
+  size: 31, 33
+  orig: 33, 35
+  offset: 1, 1
+  index: -1
+lvup_caidai2
+  rotate: false
+  xy: 661, 181
+  size: 31, 42
+  orig: 33, 44
+  offset: 1, 1
+  index: -1
+lvup_caidai3
+  rotate: false
+  xy: 694, 185
+  size: 33, 38
+  orig: 35, 40
+  offset: 1, 1
+  index: -1
+lvup_caidai4
+  rotate: false
+  xy: 694, 145
+  size: 33, 38
+  orig: 35, 40
+  offset: 1, 1
+  index: -1
+lvup_caidai5
+  rotate: true
+  xy: 506, 22
+  size: 31, 33
+  orig: 33, 35
+  offset: 1, 1
+  index: -1
+qiandao_mogu
+  rotate: false
+  xy: 257, 127
+  size: 202, 237
+  orig: 204, 239
+  offset: 1, 1
+  index: -1
+qiandao_muguang
+  rotate: false
+  xy: 2, 120
+  size: 253, 244
+  orig: 284, 273
+  offset: 13, 13
+  index: -1
+qiandao_mutou
+  rotate: false
+  xy: 2, 366
+  size: 642, 361
+  orig: 644, 363
+  offset: 1, 1
+  index: -1
+xingxing
+  rotate: false
+  xy: 667, 225
+  size: 45, 44
+  orig: 50, 50
+  offset: 3, 3
+  index: -1

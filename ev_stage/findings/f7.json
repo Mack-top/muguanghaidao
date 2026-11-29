@@ -1,0 +1,1 @@
+{"statement":"游戏引用官方插件MiniGameCommon v1.1.31（provider wxaed5ace05d92b218，isolatedContext隔离上下文）；插件141KB bundle封装wx.requestMidasPayment（米大师虚拟支付）、前后台切换(onShow/onHide)、网络状态、启动参数等能力","confidence":"observed","evidence_ids":["ev_d6e1177dda19d8209208328428d72d7c731c54271d7d1eb96145f5846beec3be","ev_cbf6aced8a235f1767bd82ac0437a91ae43545ac02a3e77892c8c1a924490fad"]}

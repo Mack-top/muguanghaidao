@@ -1,0 +1,2272 @@
+// Twilight Island (wx40672c6f884bb771) recovered protocol - namespace Server2Client
+// Generated from client bundle static analysis (script subpackage game.js, c68b8)
+syntax = "proto2";
+package Server2Client;
+
+  message ActivityConfig {
+    int32 activityId = 1;
+    int32 activityType = 2;
+    int32 endTime = 3;
+    repeated ActivityProgress activityConf = 4;
+  }
+
+  message ActivityProgress {
+    int32 conditionType = 1;
+    int32 conditionValue = 2;
+    repeated protocol.AwardInfo awardList = 3;
+  }
+
+  message ActivityStatusInfo {
+    int32 activityType = 1;
+    int32 activityId = 2;
+    int32 status = 3;
+    int64 startTime = 4;
+    int64 endTime = 5;
+    int32 gmLevelCondition = 6;
+    bool isOpen = 7;
+  }
+
+  message CultivatingMushroom {
+    string mushroomId = 1;
+    int64 maturityTime = 2;
+  }
+
+  message DeliverOrderInfo {
+    string orderId = 1;
+    repeated protocol.Item items = 2;
+    repeated protocol.MushroomInfo mushroomList = 3;
+  }
+
+  message EmBattledInfo {
+    int32 attr = 1;
+    int32 score = 2;
+    repeated protocol.MushroomPart partList = 3;
+  }
+
+  message EquipTopicBlockSlotsAck {
+    int32 code = 1;
+    int32 topicId = 3;
+  }
+
+  // OpCode=20006
+  message GameData {
+    int64 coin = 1;
+    int32 star = 2;
+    int32 mushroomCapacity = 3;
+    int32 coinAdLeftCount = 4;
+    int32 speedAdCount = 5;
+    int32 randMushroomAdCount = 6;
+    int32 freeExtractCount = 7;
+    int32 waterCoin = 8;
+    int32 recommendAdCountToday = 9;
+    int32 refreshOrderCountToday = 10;
+    int32 userLevel = 11;
+    int32 userExp = 12;
+    int32 diamond = 13;
+    int64 createTime = 14;
+    int32 beachLevel = 15;
+  }
+
+  message GetActivityStatusAck {
+    int32 code = 1;
+    repeated ActivityStatusInfo activityStatusInfo = 2;
+    int32 gmLevel = 3;
+  }
+
+  message GetUserActivityDataAck {
+    int32 code = 1;
+    repeated UserActivityInfo activityData = 2;
+  }
+
+  // OpCode=21021
+  message LS2C_AdCoinReward_Ack {
+    int32 ackCode = 1;
+    int64 coin = 2;
+    repeated protocol.AwardInfo rewardList = 3;
+  }
+
+  // OpCode=22034
+  message LS2C_AdoptMushroom_Ack {
+    int32 ackCode = 1;
+    protocol.MushroomInfo mushroomInfo = 2;
+  }
+
+  // OpCode=21077
+  message LS2C_ArrestMushroomThief_Ack {
+    int32 ackCode = 1;
+    int32 slotId = 2;
+    string mushroomId = 3;
+    repeated protocol.Item obtainList = 4;
+    int64 expulsionCdTime = 5;
+    int32 useItemId = 6;
+  }
+
+  // OpCode=22105
+  message LS2C_AssistDrawActivity_Ack {
+    int32 ackCode = 1;
+  }
+
+  // OpCode=21134
+  message LS2C_BeachAssist_Ack {
+    int32 ackCode = 1;
+    int32 AssistCount = 2;
+    string ownerId = 3;
+    int32 laneIndexId = 4;
+    string serialId = 5;
+  }
+
+  // OpCode=21135
+  message LS2C_BeachCancelAssist_Ack {
+    int32 ackCode = 1;
+    string ownerId = 2;
+    int32 laneIndexId = 3;
+    string serialId = 4;
+    string mushroomId = 5;
+  }
+
+  // OpCode=21136
+  message LS2C_BeachQuickChat_Ack {
+    int32 ackCode = 1;
+    string ownerId = 2;
+    int32 chatId = 3;
+  }
+
+  // OpCode=21105
+  message LS2C_C2LS_UpgradeBeach_Ack {
+    int32 ackCode = 1;
+    repeated protocol.Item consumeList = 2;
+    int32 beachLevel = 3;
+  }
+
+  // OpCode=22070
+  message LS2C_CancelFriendCultivationRequest_Ack {
+    int32 ackCode = 1;
+  }
+
+  // OpCode=22245
+  message LS2C_CancelMineAssist_Ack {
+    int32 ackCode = 1;
+    protocol.MineSceneInfo mineSceneInfo = 2;
+  }
+
+  // OpCode=22043
+  message LS2C_CancelRadarTask_Ack {
+    int32 ackCode = 1;
+    protocol.RadarInfo radarInfo = 2;
+    repeated protocol.RadarInfo radarInfoList = 3;
+    int32 remainingNum = 4;
+    bool isNewbie = 5;
+  }
+
+  // OpCode=21102
+  message LS2C_ChangeCamp_Ack {
+    int32 ackCode = 1;
+    string ownerId = 2;
+    int32 laneIndexId = 3;
+    repeated protocol.Item consumeList = 4;
+  }
+
+  // OpCode=22243
+  message LS2C_ChangeMineCamp_Ack {
+    int32 ackCode = 1;
+  }
+
+  // OpCode=22333
+  message LS2C_ChangeTerritoryWarCamp_Ack {
+    int32 ackCode = 1;
+    protocol.TerritoryWarSceneDelta sceneDelta = 2;
+    protocol.TerritoryWarPlayerState playerState = 3;
+    int64 periodId = 4;
+    repeated protocol.Item consumeList = 5;
+  }
+
+  // OpCode=21008
+  message LS2C_Change_Name_Ack {
+    int32 ackCode = 1;
+  }
+
+  // OpCode=21106
+  message LS2C_Cheer_Ack {
+    int32 ackCode = 1;
+    int32 CheerCount = 2;
+  }
+
+  // OpCode=22093
+  message LS2C_ClaimBattlePassReward_Ack {
+    int32 ackCode = 1;
+    repeated protocol.Item rewardList = 2;
+    repeated protocol.MushroomInfo mushroomList = 3;
+    protocol.BattlePassInfo battlePassInfo = 4;
+  }
+
+  // OpCode=22091
+  message LS2C_ClaimBattlePassTaskScore_Ack {
+    int32 ackCode = 1;
+    int32 addScore = 2;
+    protocol.BattlePassInfo battlePassInfo = 3;
+  }
+
+  // OpCode=22222
+  message LS2C_ClaimBeachGrowthFundReward_Ack {
+    int32 ackCode = 1;
+    repeated protocol.Item rewardList = 3;
+    repeated protocol.MushroomInfo mushroomList = 4;
+    protocol.BeachGrowthFundInfo beachGrowthFundInfo = 5;
+  }
+
+  // OpCode=22107
+  message LS2C_ClaimDrawActivityAssistReward_Ack {
+    int32 ackCode = 1;
+    repeated string claimedAssistIdList = 2;
+    repeated protocol.Item rewardList = 3;
+    repeated protocol.MushroomInfo mushroomList = 4;
+  }
+
+  // OpCode=22108
+  message LS2C_ClaimDrawActivityBattlePassReward_Ack {
+    int32 ackCode = 1;
+    repeated protocol.Item rewardList = 2;
+    repeated protocol.MushroomInfo mushroomList = 3;
+    protocol.DrawActivityInfo drawActivityInfo = 4;
+  }
+
+  // OpCode=22102
+  message LS2C_ClaimDrawActivityStageReward_Ack {
+    int32 ackCode = 1;
+    repeated protocol.Item rewardList = 2;
+    repeated protocol.MushroomInfo mushroomList = 3;
+    protocol.DrawActivityInfo drawActivityInfo = 4;
+  }
+
+  // OpCode=22103
+  message LS2C_ClaimDrawActivityTaskReward_Ack {
+    int32 ackCode = 1;
+    repeated protocol.Item rewardList = 2;
+    repeated protocol.MushroomInfo mushroomList = 3;
+    protocol.DrawActivityInfo drawActivityInfo = 4;
+    int32 addScore = 5;
+  }
+
+  // OpCode=22225
+  message LS2C_ClaimEntitlementReward_Ack {
+    int32 ackCode = 1;
+    int32 skuId = 2;
+    common.EntitlementInfo entitlementInfo = 3;
+    repeated protocol.Item obtainList = 4;
+  }
+
+  // OpCode=22086
+  message LS2C_ClaimExpeditionReward_Ack {
+    int32 ackCode = 1;
+    string expeditionId = 2;
+    repeated protocol.Item rewardList = 3;
+    protocol.ExpeditionInfo ownExpeditionInfo = 4;
+  }
+
+  // OpCode=22071
+  message LS2C_ClaimFriendCultivationReward_Ack {
+    int32 ackCode = 1;
+    repeated protocol.Item obtainItemList = 2;
+  }
+
+  // OpCode=22246
+  message LS2C_ClaimMineReward_Ack {
+    int32 ackCode = 1;
+    protocol.MineSceneInfo mineSceneInfo = 2;
+    repeated protocol.Item accumulateRewardList = 3;
+    repeated protocol.MushroomInfo mushroomList = 4;
+  }
+
+  // OpCode=21018
+  message LS2C_ClaimMushroomCodexReward_Ack {
+    int32 ackCode = 1;
+    int32 star = 3;
+    repeated protocol.Item rewardList = 4;
+  }
+
+  // OpCode=21019
+  message LS2C_ClaimMushroomCodexStarStageReward_Ack {
+    int32 ackCode = 1;
+    int32 lastClaimedStarStageId = 2;
+    repeated protocol.Item rewardList = 3;
+  }
+
+  // OpCode=22313
+  message LS2C_ClaimTerritoryWarTaskReward_Ack {
+    int32 ackCode = 1;
+    int64 periodId = 2;
+    protocol.TerritoryWarTaskListInfo taskListInfo = 3;
+    protocol.TerritoryWarTeamProgress teamProgress = 4;
+    repeated protocol.Item personalRewardList = 5;
+    repeated protocol.MushroomInfo personalMushroomList = 6;
+  }
+
+  // OpCode=21083
+  message LS2C_ClaimTradeShipReward_Ack {
+    int32 ackCode = 1;
+    protocol.TradeShipInfo tradeShipInfo = 2;
+    repeated protocol.Item obtainList = 3;
+    protocol.TradeShipActivityInfo activityInfo = 4;
+  }
+
+  // OpCode=22096
+  message LS2C_ClaimWeekTaskActivityReward_Ack {
+    int32 ackCode = 1;
+    repeated protocol.Item rewardList = 2;
+    repeated protocol.MushroomInfo mushroomList = 3;
+    protocol.WeekTaskActivityInfo weekTaskActivityInfo = 4;
+  }
+
+  // OpCode=21073
+  message LS2C_ClearMapItem_Finish_Ack {
+    int32 ackCode = 1;
+    protocol.MapItemDataMsg mapItem = 2;
+    repeated protocol.Item obtainList = 3;
+  }
+
+  // OpCode=21072
+  message LS2C_ClearMapItem_Start_Ack {
+    int32 ackCode = 1;
+    protocol.MapItemDataMsg mapItem = 2;
+    repeated protocol.Item consumeList = 3;
+  }
+
+  // OpCode=21074
+  message LS2C_ClearMapItem_WatchAd_Ack {
+    int32 ackCode = 1;
+    protocol.MapItemDataMsg mapItem = 2;
+    repeated protocol.Item obtainList = 3;
+  }
+
+  // OpCode=21037
+  message LS2C_CollectFarmCoin_Ack {
+    int32 ackCode = 1;
+    repeated protocol.AwardInfo rewardList = 2;
+    protocol.FarmlandInfo farmland = 3;
+  }
+
+  // OpCode=21055
+  message LS2C_CollectItem_Ack {
+    int32 ackCode = 1;
+    repeated protocol.Item obtainList = 2;
+  }
+
+  // OpCode=22025
+  message LS2C_CollectProductionBuilding_Ack {
+    int32 ackCode = 1;
+    common.ProductionBuildingInfo buildingInfo = 2;
+    repeated protocol.Item obtainList = 3;
+  }
+
+  // OpCode=21009
+  message LS2C_Collect_Mushroom_Ack {
+    int32 ackCode = 1;
+    string mushroomId = 2;
+    bool IsCollected = 3;
+  }
+
+  // OpCode=22085
+  message LS2C_CompleteExpeditionNow_Ack {
+    int32 ackCode = 1;
+    string expeditionId = 2;
+    repeated protocol.Item rewardList = 3;
+    protocol.ExpeditionInfo ownExpeditionInfo = 4;
+  }
+
+  // OpCode=22312
+  message LS2C_CompleteTerritoryWarTaskNow_Ack {
+    int32 ackCode = 1;
+    int64 periodId = 2;
+    protocol.TerritoryWarTaskListInfo taskListInfo = 3;
+    protocol.TerritoryWarTeamProgress teamProgress = 4;
+    repeated protocol.Item consumeList = 5;
+    repeated protocol.Item personalRewardList = 6;
+    repeated protocol.MushroomInfo personalMushroomList = 7;
+  }
+
+  // OpCode=21113
+  message LS2C_CreatePayOrder_Ack {
+    int32 code = 1;
+    OrderMsg order = 2;
+    bool bNeedRecharge = 3;
+    bool sandbox = 4;
+    int32 payChannel = 5;
+  }
+
+  // OpCode=22290
+  message LS2C_CreateTerritoryWarTeam_Ack {
+    int32 ackCode = 1;
+    int64 periodId = 2;
+    protocol.TerritoryWarTeamMembership membership = 3;
+    protocol.TerritoryWarTeamInfo teamInfo = 4;
+    repeated protocol.Item consumeList = 5;
+  }
+
+  // OpCode=21001
+  message LS2C_Cultivate_Ack {
+    int32 ackCode = 1;
+    protocol.MushroomInfo mushroom = 2;
+    repeated common.MushroomCultivateInfo cultivateInfos = 3;
+    repeated protocol.Item itemList = 4;
+    string debugLog = 5;
+    repeated protocol.Item obtainList = 6;
+    string parental1Uid = 7;
+    string parental2Uid = 8;
+    int32 cultivationResultType = 9;
+  }
+
+  message LS2C_DailyMatch_UseItem {
+    int32 ackCode = 1;
+    string matchData = 2;
+  }
+
+  // OpCode=21016
+  message LS2C_DecomposeMushroom_Ack {
+    int32 ackCode = 1;
+    repeated string mushroomIdList = 2;
+    repeated protocol.AwardInfo rewardList = 3;
+    repeated protocol.Item itemList = 4;
+  }
+
+  // OpCode=22294
+  message LS2C_DismissTerritoryWarTeam_Ack {
+    int32 ackCode = 1;
+    int64 periodId = 2;
+    protocol.TerritoryWarTeamMembership membership = 3;
+    string removedTeamId = 4;
+    repeated protocol.Item refundList = 5;
+  }
+
+  // OpCode=21062
+  message LS2C_DispatchMiner_Ack {
+    int32 ackCode = 1;
+    string uid = 2;
+    string mushroomId = 3;
+    int32 slotId = 4;
+  }
+
+  // OpCode=22101
+  message LS2C_DrawActivityDraw_Ack {
+    int32 ackCode = 1;
+    repeated protocol.DrawActivityDrawResult drawResultList = 2;
+    repeated protocol.Item consumeList = 3;
+    protocol.DrawActivityInfo drawActivityInfo = 4;
+  }
+
+  message LS2C_End_Game_Ack {
+    int32 ackCode = 1;
+    repeated protocol.StageData stageData = 2;
+  }
+
+  // OpCode=21041
+  message LS2C_EnemyList_Ack {
+    int32 ackCode = 1;
+    repeated protocol.ProductionBuildingStealTargetInfo productionBuildingStealList = 2;
+  }
+
+  // OpCode=22040
+  message LS2C_ExpandMapTileConfirm_Ack {
+    int32 ackCode = 1;
+    repeated common.MapTileInfo mapTileInfoList = 2;
+    repeated common.ProductionBuildingInfo buildingList = 3;
+    repeated protocol.Item obtainList = 5;
+  }
+
+  // OpCode=22039
+  message LS2C_ExpandMapTile_Ack {
+    int32 ackCode = 1;
+    repeated common.MapTileInfo mapTileInfoList = 2;
+    repeated protocol.Item consumeList = 3;
+  }
+
+  // OpCode=21015
+  message LS2C_ExpandMushroomCapacity_Ack {
+    int32 ackCode = 1;
+    repeated protocol.Item consumeList = 2;
+    common.PopulationLimitInfo populationLimitInfo = 4;
+  }
+
+  // OpCode=21092
+  message LS2C_ExtractedAwardAck {
+    int32 code = 1;
+    string mailId = 2;
+    repeated protocol.MushroomInfo mushroomList = 3;
+    repeated protocol.Item Item = 4;
+    protocol.RewardResultMsg rewardInfo = 5;
+  }
+
+  message LS2C_Farm_Gm_Ack {
+    int32 ackCode = 1;
+  }
+
+  // OpCode=22088
+  message LS2C_GetActivitySyncList_Ack {
+    int32 ackCode = 1;
+    repeated protocol.ActivitySyncInfo activityList = 2;
+  }
+
+  message LS2C_GetAdCode {
+    int32 code = 1;
+    string adCode = 2;
+  }
+
+  // OpCode=21124
+  message LS2C_GetAllMushroomUsageStatus_Ack {
+    int32 ackCode = 1;
+    repeated protocol.MushroomInfo mushroom = 2;
+  }
+
+  // OpCode=21126
+  message LS2C_GetAllShopInfo_Ack {
+    int32 ackCode = 1;
+    repeated common.ShopInfo shopInfoList = 2;
+  }
+
+  // OpCode=21075
+  message LS2C_GetAllUserReward_Ack {
+    int32 ackCode = 1;
+    repeated protocol.Item rewardList = 2;
+  }
+
+  // OpCode=22089
+  message LS2C_GetBattlePassInfo_Ack {
+    int32 ackCode = 1;
+    protocol.BattlePassInfo battlePassInfo = 2;
+  }
+
+  // OpCode=22221
+  message LS2C_GetBeachGrowthFundInfo_Ack {
+    int32 ackCode = 1;
+    protocol.BeachGrowthFundInfo beachGrowthFundInfo = 2;
+    repeated protocol.BeachGrowthFundInfo beachGrowthFundInfoList = 3;
+  }
+
+  // OpCode=21109
+  message LS2C_GetBeachRecommendedList_Ack {
+    int32 ackCode = 1;
+    repeated protocol.PlayerBaseData playerBaseDataList = 2;
+    repeated protocol.BeachExtraInfo beachExtraInfoList = 3;
+    repeated protocol.PlayerBaseData enemyPlayerBaseDataList = 4;
+    repeated protocol.BeachExtraInfo enemyBeachExtraInfoList = 5;
+    int64 lastRefreshTime = 6;
+  }
+
+  // OpCode=21042
+  message LS2C_GetBeachVisitLog_Ack {
+    int32 ackCode = 1;
+    repeated protocol.BeachVisitLog visitLogList = 2;
+  }
+
+  // OpCode=21000
+  message LS2C_GetCultivate_Cost_Ack {
+    int32 ackCode = 1;
+    repeated protocol.CultivateCost costList = 2;
+  }
+
+  // OpCode=22061
+  message LS2C_GetDispatchInfo_Ack {
+    int32 ackCode = 1;
+    int32 dispatchLevel = 2;
+    repeated protocol.DispatchInfo dispatchInfoList = 3;
+    int64 nextRefreshTime = 4;
+  }
+
+  // OpCode=22063
+  message LS2C_GetDispatchTaskAward_Ack {
+    int32 ackCode = 1;
+    repeated protocol.DispatchInfo dispatchInfoList = 2;
+    repeated protocol.Item obtainList = 3;
+    repeated protocol.Item consumeList = 4;
+    int32 dispatchLevel = 5;
+    int64 nextRefreshTime = 6;
+  }
+
+  // OpCode=22106
+  message LS2C_GetDrawActivityAssistList_Ack {
+    int32 ackCode = 1;
+    repeated protocol.DrawActivityAssistRecord assistRecordList = 2;
+    int32 todayReceivedAssistanceCount = 3;
+  }
+
+  // OpCode=22100
+  message LS2C_GetDrawActivityInfo_Ack {
+    int32 ackCode = 1;
+    protocol.DrawActivityInfo drawActivityInfo = 2;
+  }
+
+  // OpCode=22104
+  message LS2C_GetDrawActivityLuckyList_Ack {
+    int32 ackCode = 1;
+    repeated protocol.DrawActivityLuckyRecord luckyRecordList = 2;
+  }
+
+  // OpCode=22078
+  message LS2C_GetEntitlementList_Ack {
+    int32 ackCode = 1;
+    repeated common.EntitlementInfo entitlementList = 3;
+    common.PopulationLimitInfo populationLimitInfo = 4;
+  }
+
+  // OpCode=22083
+  message LS2C_GetExpeditionAssistList_Ack {
+    int32 ackCode = 1;
+    repeated protocol.ExpeditionAssistInfo assistList = 2;
+    int32 lockedOwnExpeditionCount = 3;
+    int32 assistCompleteCount = 4;
+  }
+
+  // OpCode=22079
+  message LS2C_GetExpeditionInfo_Ack {
+    int32 ackCode = 1;
+    protocol.ExpeditionInfo expeditionInfo = 2;
+    repeated protocol.ExpeditionAssistInfo assistList = 3;
+    int32 lockedOwnExpeditionCount = 4;
+    int32 assistCompleteCount = 5;
+  }
+
+  // OpCode=21035
+  message LS2C_GetFarmInfo_Ack {
+    int32 ackCode = 1;
+    protocol.FarmInfo info = 2;
+  }
+
+  // OpCode=22074
+  message LS2C_GetFriendCultivationHistoryList_Ack {
+    int32 ackCode = 1;
+    repeated common.FriendCultivationOrderInfo orderList = 2;
+    int32 pageNo = 3;
+    int32 pageSize = 4;
+    int32 totalCount = 5;
+    bool hasMore = 6;
+    string token = 7;
+  }
+
+  // OpCode=22067
+  message LS2C_GetFriendCultivationList_Ack {
+    int32 ackCode = 1;
+    repeated common.FriendCultivationOrderInfo senderOrderList = 2;
+    repeated common.FriendCultivationOrderInfo receiverOrderList = 3;
+    repeated common.FriendCultivationOrderInfo historyOrderList = 4;
+    int32 dailySendSuccessCount = 5;
+    int32 dailyReceiveCultivationCount = 6;
+  }
+
+  // OpCode=22073
+  message LS2C_GetFriendCultivationReceivedList_Ack {
+    int32 ackCode = 1;
+    repeated common.FriendCultivationOrderInfo orderList = 2;
+    int32 dailyReceiveCultivationCount = 3;
+  }
+
+  // OpCode=22072
+  message LS2C_GetFriendCultivationSentList_Ack {
+    int32 ackCode = 1;
+    repeated common.FriendCultivationOrderInfo orderList = 2;
+    int32 dailySendSuccessCount = 3;
+  }
+
+  // OpCode=22121
+  message LS2C_GetGameplayList_Ack {
+    int32 ackCode = 1;
+    repeated protocol.GameplayState gameplays = 2;
+  }
+
+  // OpCode=21118
+  message LS2C_GetGiftInfo_Ack {
+    int32 code = 1;
+    repeated common.GiftInfo claimableGiftList = 2;
+    repeated common.GiftInfo purchasableGiftList = 3;
+    repeated common.EntitlementInfo entitlementList = 4;
+    common.PopulationLimitInfo populationLimitInfo = 5;
+  }
+
+  // OpCode=21117
+  message LS2C_GetGiftSkuList_Ack {
+    int32 code = 1;
+    repeated common.ConfigGiftSku configGiftSku = 2;
+    repeated common.ConfigDaysGift configDaysGift = 3;
+    repeated common.ConfigDirectGift configDirectGift = 4;
+  }
+
+  // OpCode=22066
+  message LS2C_GetGroupQrcodeAuth_Ack {
+    int32 ackCode = 1;
+    string writeCode = 2;
+    int64 writeExpireTime = 3;
+    string readCode = 4;
+    int64 readExpireTime = 5;
+    string projectCode = 6;
+  }
+
+  // OpCode=21022
+  message LS2C_GetHomeInfo_Ack {
+    int32 ackCode = 1;
+    protocol.HomeInfo info = 2;
+  }
+
+  // OpCode=21058
+  message LS2C_GetItemList_Ack {
+    int32 ackCode = 1;
+    repeated protocol.Item items = 2;
+  }
+
+  // OpCode=21121
+  message LS2C_GetLevelReward_Ack {
+    int32 ackCode = 1;
+    repeated protocol.Item items = 2;
+    repeated protocol.FunctionUnlockInfo funcStageList = 3;
+  }
+
+  // OpCode=21096
+  message LS2C_GetMailListAck {
+    int32 code = 1;
+    repeated protocol.MailData mailList = 2;
+  }
+
+  // OpCode=21098
+  message LS2C_GetMailStateListAck {
+    int32 code = 1;
+    repeated MailStateData mailState = 2;
+  }
+
+  // OpCode=21071
+  message LS2C_GetMapItemInfo_Ack {
+    int32 ackCode = 1;
+    repeated protocol.MapItemDataMsg items = 2;
+  }
+
+  // OpCode=22038
+  message LS2C_GetMapTileList_Ack {
+    int32 ackCode = 1;
+    repeated common.MapTileInfo mapTileInfoList = 2;
+  }
+
+  // OpCode=21052
+  message LS2C_GetMineInfo_Ack {
+    int32 ackCode = 1;
+    protocol.MineInfo info = 2;
+  }
+
+  // OpCode=22241
+  message LS2C_GetMineSceneInfo_Ack {
+    int32 ackCode = 1;
+    protocol.MineSceneInfo mineSceneInfo = 2;
+  }
+
+  // OpCode=21076
+  message LS2C_GetMinerAward_Ack {
+    int32 ackCode = 1;
+    string mushroomId = 2;
+    repeated protocol.Item obtainList = 3;
+  }
+
+  // OpCode=21059
+  message LS2C_GetMinerList_Ack {
+    int32 ackCode = 1;
+    repeated protocol.MinerInfo minerList = 2;
+  }
+
+  // OpCode=21020
+  message LS2C_GetMushroomCodexInfo_Ack {
+    int32 ackCode = 1;
+    int32 star = 2;
+    repeated protocol.MushroomCodexInfo mushroomCodexInfoList = 3;
+  }
+
+  // OpCode=22047
+  message LS2C_GetMushroomCollectionAward_Ack {
+    int32 ackCode = 1;
+    common.MushroomCollectionInfo mushroomCollectionInfo = 2;
+    repeated protocol.Item obtainList = 3;
+  }
+
+  // OpCode=22046
+  message LS2C_GetMushroomCollectionInfo_Ack {
+    int32 ackCode = 1;
+    repeated common.MushroomCollectionInfo mushroomCollectionInfoList = 2;
+  }
+
+  // OpCode=22031
+  message LS2C_GetMushroomGachaInfo_Ack {
+    int32 ackCode = 1;
+    int32 houseLevel = 2;
+    repeated protocol.Item nextUpgradeConsumeItemList = 3;
+    int32 totalDrawCount = 4;
+    common.PopulationLimitInfo populationLimitInfo = 5;
+    int32 nextUpgradeRequiredUserProsperity = 6;
+    int32 nextUpgradeRequiredGachaCount = 7;
+    repeated common.GachaTypeConsumeInfo gachaTypeConsumeInfoList = 8;
+    int32 bottomProtectionPoolId = 9;
+    int32 currentBottomProtectionDrawCount = 10;
+  }
+
+  // OpCode=22041
+  message LS2C_GetMushroomGrowthLabInfo_Ack {
+    int32 ackCode = 1;
+    int32 labLevel = 2;
+    repeated protocol.Item nextUpgradeConsumeItemList = 3;
+  }
+
+  // OpCode=21027
+  message LS2C_GetMushroomInfo_Ack {
+    int32 ackCode = 1;
+    protocol.MushroomInfo mushroomInfo = 2;
+  }
+
+  // OpCode=21004
+  message LS2C_GetMushroomList_Ack {
+    int32 ackCode = 1;
+    repeated protocol.MushroomInfo mushroomList = 2;
+  }
+
+  // OpCode=22048
+  message LS2C_GetMushroomPopulationInfo_Ack {
+    int32 ackCode = 1;
+    repeated common.PopulationInfo populationInfoList = 2;
+    int32 currentPopulation = 3;
+  }
+
+  // OpCode=21133
+  message LS2C_GetMushroomPopulationLimitInfo_Ack {
+    int32 ackCode = 1;
+    common.PopulationLimitInfo populationLimitInfo = 2;
+  }
+
+  // OpCode=21061
+  message LS2C_GetOrderAward_Ack {
+    int32 ackCode = 1;
+    repeated protocol.Item obtainList = 2;
+    repeated protocol.Item consumeList = 3;
+    protocol.OrderInfo orderInfo = 4;
+  }
+
+  // OpCode=21100
+  message LS2C_GetOtherBeachInfo_Ack {
+    int32 ackCode = 1;
+    int64 freeRefreshTime = 2;
+    int32 itemRefreshCount = 3;
+    int32 adRefreshCount = 4;
+    repeated protocol.TugLane tugLane = 5;
+    int32 beachLevel = 6;
+    protocol.PlayerBaseData playerBaseInfo = 7;
+    bool isVisit = 8;
+    int32 CheerCount = 9;
+    protocol.OwlData owlData = 10;
+    repeated string deployedMushroomIdList = 11;
+    int32 populationLevel = 12;
+    int32 AssistCount = 13;
+    repeated protocol.BeachVisitorInfo visitorList = 14;
+  }
+
+  // OpCode=22016
+  message LS2C_GetOtherTradeShipInfo_Ack {
+    int32 ackCode = 1;
+    repeated protocol.TradeShipInfo tradeShipInfo = 2;
+    protocol.PlayerBaseData targetBaseData = 3;
+  }
+
+  // OpCode=22223
+  message LS2C_GetOutsideSDKTaskInfo_Ack {
+    int32 ackCode = 1;
+    repeated protocol.OutsideSDKTaskClaimInfo taskList = 2;
+  }
+
+  // OpCode=22224
+  message LS2C_GetOutsideSDKTaskReward_Ack {
+    int32 ackCode = 1;
+    int32 taskId = 2;
+    protocol.OutsideSDKTaskClaimInfo taskInfo = 3;
+    repeated protocol.Item obtainList = 4;
+  }
+
+  // OpCode=21111
+  message LS2C_GetPayConfig_Ack {
+    int32 code = 1;
+    string appId = 2;
+    string offerId = 3;
+    string payPublicKey = 4;
+    int32 gameType = 5;
+    int32 channel = 6;
+    int32 appPlatform = 7;
+    int32 osType = 8;
+  }
+
+  // OpCode=22022
+  message LS2C_GetProductionBuildingList_Ack {
+    int32 ackCode = 1;
+    repeated common.ProductionBuildingInfo buildingList = 2;
+  }
+
+  // OpCode=22053
+  message LS2C_GetProductionBuildingStealRecommendList_Ack {
+    int32 ackCode = 1;
+    repeated protocol.ProductionBuildingStealTargetInfo recommendList = 2;
+    int32 stealCount = 3;
+    int32 refreshCountLeft = 4;
+  }
+
+  // OpCode=22026
+  message LS2C_GetProductionBuilding_Ack {
+    int32 ackCode = 1;
+    common.ProductionBuildingInfo buildingInfo = 2;
+  }
+
+  // OpCode=22037
+  message LS2C_GetRadarAward_Ack {
+    int32 ackCode = 1;
+    protocol.RadarInfo radarInfo = 2;
+    repeated protocol.RadarInfo radarInfoList = 3;
+    repeated protocol.Item obtainList = 4;
+    repeated protocol.Item consumeList = 5;
+    int32 radarLevel = 6;
+    int32 remainingNum = 7;
+  }
+
+  // OpCode=22035
+  message LS2C_GetRadarInfo_Ack {
+    int32 ackCode = 1;
+    int32 radarLevel = 2;
+    repeated protocol.RadarInfo radarInfoList = 3;
+    int32 remainingNum = 4;
+    bool isNewbie = 5;
+  }
+
+  // OpCode=21047
+  message LS2C_GetRandomRewardMushroom_Ack {
+    int32 ackCode = 1;
+    protocol.MushroomInfo mushroom = 2;
+  }
+
+  // OpCode=22056
+  message LS2C_GetRankAward_Ack {
+    int32 ackCode = 1;
+    int64 timestamp = 2;
+    repeated protocol.Item obtainList = 3;
+    int32 rankType = 4;
+  }
+
+  // OpCode=22055
+  message LS2C_GetRankInfo_Ack {
+    int32 ackCode = 1;
+    repeated common.UserRankInfo userRankInfo = 2;
+    common.UserRankInfo selfInfo = 3;
+    int64 timestamp = 4;
+    int32 yesterdayRank = 5;
+    bool isYesterdayRankAward = 6;
+    int32 rankType = 7;
+    int32 pageNo = 8;
+    int32 pageSize = 9;
+    int32 totalCount = 10;
+    bool hasMore = 11;
+    string token = 12;
+  }
+
+  // OpCode=22057
+  message LS2C_GetRankMushroomDetail_Ack {
+    int32 ackCode = 1;
+    protocol.MushroomInfo mushroomInfo = 2;
+    int32 rank = 3;
+    int32 rankType = 4;
+    protocol.PlayerBaseData playerBaseData = 5;
+  }
+
+  // OpCode=22248
+  message LS2C_GetRedPointInfo_Ack {
+    int32 ackCode = 1;
+  }
+
+  // OpCode=22028
+  message LS2C_GetResidentOrderAward_Ack {
+    int32 ackCode = 1;
+    repeated protocol.Item obtainList = 2;
+    repeated protocol.Item consumeList = 3;
+    protocol.ResidentOrderInfo orderInfo = 4;
+  }
+
+  // OpCode=22027
+  message LS2C_GetResidentOrderInfo_Ack {
+    int32 ackCode = 1;
+    int32 level = 2;
+    repeated protocol.ResidentOrderInfo orderInfo = 3;
+  }
+
+  // OpCode=22014
+  message LS2C_GetServerTime_Ack {
+    int32 ackCode = 1;
+    int64 serverTime = 2;
+  }
+
+  // OpCode=21122
+  message LS2C_GetShopInfo_Ack {
+    int32 ackCode = 1;
+    repeated common.ShopInfo shopInfoList = 2;
+  }
+
+  // OpCode=21112
+  message LS2C_GetSkuList_Ack {
+    int32 code = 1;
+    repeated SkuInfo skus = 2;
+    bool canPay = 3;
+    bool alert = 4;
+  }
+
+  // OpCode=21049
+  message LS2C_GetSuitRank_Ack {
+    int32 ackCode = 1;
+    repeated protocol.SuitRankInfo rankInfo = 2;
+  }
+
+  // OpCode=21068
+  message LS2C_GetTaskList_Ack {
+    int32 ackCode = 1;
+    repeated protocol.TaskDataMsg taskList = 2;
+  }
+
+  // OpCode=21069
+  message LS2C_GetTaskReward_Ack {
+    int32 ackCode = 1;
+    int32 taskId = 2;
+    protocol.TaskDataMsg taskState = 3;
+    repeated protocol.FunctionUnlockInfo unlockFunctionList = 4;
+    repeated protocol.Item obtainList = 5;
+    repeated protocol.Item consumeList = 6;
+    repeated protocol.MushroomInfo mushroomList = 7;
+  }
+
+  // OpCode=22250
+  message LS2C_GetTerritoryWarInfo_Ack {
+    int32 ackCode = 1;
+    protocol.TerritoryWarInfo territoryWarInfo = 2;
+  }
+
+  // OpCode=22330
+  message LS2C_GetTerritoryWarMatchTeams_Ack {
+    int32 ackCode = 1;
+    protocol.TerritoryWarMatchTeamsInfo info = 2;
+  }
+
+  // OpCode=22331
+  message LS2C_GetTerritoryWarSceneInfo_Ack {
+    int32 ackCode = 1;
+    protocol.TerritoryWarSceneInfo info = 2;
+    protocol.TerritoryWarPlayerState playerState = 3;
+  }
+
+  // OpCode=22350
+  message LS2C_GetTerritoryWarSettlement_Ack {
+    int32 ackCode = 1;
+    protocol.TerritoryWarSettlementInfo settlementInfo = 2;
+  }
+
+  // OpCode=22315
+  message LS2C_GetTerritoryWarTaskContribution_Ack {
+    int32 ackCode = 1;
+    int64 periodId = 2;
+    protocol.TerritoryWarTeamProgress teamProgress = 3;
+  }
+
+  // OpCode=22310
+  message LS2C_GetTerritoryWarTaskInfo_Ack {
+    int32 ackCode = 1;
+    int64 periodId = 2;
+    protocol.TerritoryWarTaskListInfo taskListInfo = 3;
+    protocol.TerritoryWarTeamProgress teamProgress = 4;
+  }
+
+  // OpCode=22251
+  message LS2C_GetTerritoryWarTeamInfo_Ack {
+    int32 ackCode = 1;
+    int64 periodId = 2;
+    protocol.TerritoryWarTeamMembership membership = 3;
+    protocol.TerritoryWarTeamInfo teamInfo = 4;
+  }
+
+  // OpCode=22335
+  message LS2C_GetTerritoryWarTransportInfo_Ack {
+    int32 ackCode = 1;
+    protocol.TerritoryWarTransportInfo info = 2;
+    protocol.TerritoryWarPlayerState playerState = 3;
+  }
+
+  // OpCode=22252
+  message LS2C_GetTerritoryWarWarehouse_Ack {
+    int32 ackCode = 1;
+    protocol.TerritoryWarWarehouseInfo warehouseInfo = 2;
+  }
+
+  // OpCode=22051
+  message LS2C_GetTournamentInfo_Ack {
+    int32 ackCode = 1;
+    int32 tournamentId = 2;
+    repeated common.TournamentUserInfo tournamentUserInfoList = 3;
+    common.TournamentUserInfo selfInfo = 4;
+    int32 tournamentStatus = 5;
+    repeated common.TournamentTaskInfo tournamentTaskInfoList = 6;
+  }
+
+  // OpCode=22052
+  message LS2C_GetTournamentTaskAward_Ack {
+    int32 ackCode = 1;
+    int32 taskId = 2;
+    repeated protocol.Item obtainList = 3;
+  }
+
+  // OpCode=21080
+  message LS2C_GetTradeShipInfo_Ack {
+    int32 ackCode = 1;
+    repeated protocol.TradeShipInfo tradeShipInfo = 2;
+    protocol.TradeShipActivityInfo activityInfo = 3;
+    int32 dailyHelpRemaining = 4;
+    bool isDailyLimitEnabled = 5;
+  }
+
+  // OpCode=21104
+  message LS2C_GetTugLaneAward_Ack {
+    int32 ackCode = 1;
+    repeated protocol.Item itemList = 2;
+    protocol.RewardResultMsg rewardInfo = 3;
+  }
+
+  // OpCode=21079
+  message LS2C_GetVisitLogNew_Ack {
+    int32 ackCode = 1;
+    repeated protocol.VisitLog visitLogList = 2;
+  }
+
+  // OpCode=21031
+  message LS2C_GetVisitLog_Ack {
+    int32 ackCode = 1;
+    repeated protocol.HomeVisitLog visitLogList = 2;
+  }
+
+  // OpCode=22095
+  message LS2C_GetWeekTaskActivityInfo_Ack {
+    int32 ackCode = 1;
+    protocol.WeekTaskActivityInfo weekTaskActivityInfo = 2;
+  }
+
+  // OpCode=22015
+  message LS2C_Get_Upgrade_Cost_Ack {
+    int32 ackCode = 1;
+    int32 system = 2;
+    repeated protocol.Item itemList = 3;
+    int64 userProsperity = 4;
+    repeated protocol.BeachDepletionInfo beachDepletionInfoList = 5;
+  }
+
+  // OpCode=21119
+  message LS2C_GiftDeliver_Ack {
+    int32 code = 1;
+    int32 giftId = 2;
+    common.GiftInfo giftInfo = 3;
+    repeated protocol.Item obtainList = 4;
+    repeated protocol.MushroomInfo mushroomList = 5;
+  }
+
+  // OpCode=21005
+  message LS2C_HarvestMushroom_Ack {
+    int32 ackCode = 1;
+    protocol.MushroomInfo mushroom = 2;
+  }
+
+  // OpCode=21060
+  message LS2C_HelpFinishOrder_Ack {
+    int32 ackCode = 1;
+    string uid = 2;
+    int32 orderId = 3;
+    int32 index = 4;
+    repeated protocol.Item consumeList = 5;
+  }
+
+  // OpCode=22019
+  message LS2C_Item_Exchange_Ack {
+    int32 ackCode = 1;
+    repeated protocol.Item obtainList = 2;
+    repeated protocol.Item consumeList = 3;
+    int32 echo = 4;
+  }
+
+  // OpCode=22082
+  message LS2C_JoinExpedition_Ack {
+    int32 ackCode = 1;
+    protocol.ExpeditionAssistInfo expeditionInfo = 2;
+    int32 lockedOwnExpeditionCount = 3;
+    int32 assistCompleteCount = 4;
+  }
+
+  // OpCode=22291
+  message LS2C_JoinTerritoryWarTeam_Ack {
+    int32 ackCode = 1;
+    int64 periodId = 2;
+    protocol.TerritoryWarTeamMembership membership = 3;
+    protocol.TerritoryWarTeamInfo teamInfo = 4;
+  }
+
+  // OpCode=22087
+  message LS2C_KickExpeditionMember_Ack {
+    int32 ackCode = 1;
+    string expeditionId = 2;
+    string targetUid = 3;
+  }
+
+  // OpCode=22293
+  message LS2C_KickTerritoryWarMember_Ack {
+    int32 ackCode = 1;
+    int64 periodId = 2;
+    protocol.TerritoryWarTeamMembership membership = 3;
+    protocol.TerritoryWarTeamInfo teamInfo = 4;
+    string targetUid = 5;
+  }
+
+  // OpCode=21137
+  message LS2C_LeaveBeach_Ack {
+    int32 ackCode = 1;
+    string ownerId = 2;
+  }
+
+  // OpCode=21091
+  message LS2C_LeaveOtherMine_Ack {
+    int32 ackCode = 1;
+  }
+
+  // OpCode=22332
+  message LS2C_LeaveTerritoryWarScene_Ack {
+    int32 ackCode = 1;
+    int64 periodId = 2;
+    string ownerTeamId = 3;
+  }
+
+  // OpCode=22081
+  message LS2C_LockExpedition_Ack {
+    int32 ackCode = 1;
+    protocol.ExpeditionInfo expeditionInfo = 2;
+    int32 lockedOwnExpeditionCount = 4;
+  }
+
+  // OpCode=20000
+  message LS2C_LoginSuccess {
+    int32 ackCode = 1;
+    bool isOnlyNetRestore = 2;
+    string sessionId = 3;
+    int32 msgNo = 4;
+  }
+
+  // OpCode=20007
+  message LS2C_ManageSubscription_Ack {
+    int32 ackCode = 1;
+    int32 action = 2;
+    protocol.SubscriptionTarget target = 3;
+    int64 expireTs = 4;
+  }
+
+  // OpCode=21094
+  message LS2C_MarkDeletedAck {
+    int32 code = 1;
+    string mailId = 2;
+  }
+
+  // OpCode=21093
+  message LS2C_MarkReadAck {
+    int32 code = 1;
+    string mailId = 2;
+  }
+
+  // OpCode=21014
+  message LS2C_Match_History_Ack {
+    int32 ackCode = 1;
+    repeated MatchSettleInfo settleList = 2;
+  }
+
+  // OpCode=21011
+  message LS2C_Match_Info_Ack {
+    int32 ackCode = 1;
+    int32 dayTheme = 2;
+    int32 dayFreeCount = 3;
+    int32 dayAdCount = 4;
+    int64 refreshTime = 5;
+    repeated string mushroomIdList = 6;
+  }
+
+  // OpCode=22244
+  message LS2C_MineAssist_Ack {
+    int32 ackCode = 1;
+    int32 assistCount = 2;
+  }
+
+  // OpCode=22032
+  message LS2C_MushroomGachaDraw_Ack {
+    int32 ackCode = 1;
+    repeated protocol.MushroomInfo mushroomInfoList = 2;
+    repeated protocol.Item currentDrawConsumeItemList = 3;
+    int32 totalDrawCount = 4;
+    repeated common.GachaTypeConsumeInfo gachaTypeConsumeInfoList = 5;
+    repeated string bottomProtectionMushroomIdList = 6;
+    int32 bottomProtectionPoolId = 7;
+    int32 currentBottomProtectionDrawCount = 8;
+  }
+
+  // OpCode=22033
+  message LS2C_MushroomGachaLevelUp_Ack {
+    int32 ackCode = 1;
+    repeated protocol.Item currentUpgradeConsumeItemList = 2;
+    repeated protocol.Item nextUpgradeConsumeItemList = 3;
+    int32 houseLevel = 4;
+    common.PopulationLimitInfo populationLimitInfo = 5;
+    int32 nextUpgradeRequiredUserProsperity = 6;
+    int32 nextUpgradeRequiredGachaCount = 7;
+    repeated common.GachaTypeConsumeInfo gachaTypeConsumeInfoList = 8;
+  }
+
+  // OpCode=22042
+  message LS2C_MushroomGrowthLabLevelUp_Ack {
+    int32 ackCode = 1;
+    int32 labLevel = 2;
+    repeated protocol.Item nextUpgradeConsumeItemList = 3;
+    repeated protocol.Item currentUpgradeConsumeItemList = 4;
+  }
+
+  // OpCode=22020
+  message LS2C_MushroomLevelUp_Ack {
+    int32 ackCode = 1;
+    protocol.MushroomInfo mushroomInfo = 2;
+    repeated protocol.Item consumeList = 3;
+  }
+
+  // OpCode=22049
+  message LS2C_MushroomPopulationLevelUp_Ack {
+    int32 ackCode = 1;
+    common.PopulationInfo populationInfo = 2;
+    repeated protocol.Item currentUpgradeConsumeItemList = 3;
+    int32 currentPopulation = 4;
+  }
+
+  // OpCode=22021
+  message LS2C_MushroomReset_Ack {
+    int32 ackCode = 1;
+    protocol.MushroomInfo mushroomInfo = 2;
+    repeated protocol.Item consumeList = 3;
+    repeated protocol.Item obtainList = 4;
+  }
+
+  // OpCode=22023
+  message LS2C_MushroomUpDownProductionBuilding_Ack {
+    int32 ackCode = 1;
+    common.ProductionBuildingInfo buildingInfo = 2;
+  }
+
+  // OpCode=23001
+  message LS2C_NoticeCultivateFinish {
+    repeated string mushroomId = 1;
+  }
+
+  // OpCode=23010
+  message LS2C_NoticeRefreshOperation {
+    repeated protocol.MapItemDataMsg mapItemList = 1;
+  }
+
+  // OpCode=23004
+  message LS2C_NoticeSyncMushroomData {
+    protocol.MushroomInfo mushroom = 1;
+  }
+
+  // OpCode=21114
+  message LS2C_PayDeliver_Ack {
+    int32 code = 1;
+    OrderMsg order = 2;
+  }
+
+  // OpCode=21054
+  message LS2C_PlaceMushroomInMine_Ack {
+    int32 ackCode = 1;
+    protocol.MineSlotInfo slotInfo = 2;
+  }
+
+  // OpCode=21036
+  message LS2C_PlaceMushroomOnPlot_Ack {
+    int32 ackCode = 1;
+    protocol.FarmlandInfo farmland = 2;
+  }
+
+  // OpCode=21024
+  message LS2C_PlaceMushroom_Ack {
+    int32 ackCode = 1;
+  }
+
+  // OpCode=20001
+  message LS2C_PlayerInfo {
+    string name = 1;
+    string avatar = 2;
+    int32 adCode = 3;
+    int32 gender = 4;
+    string liteId = 5;
+    int32 guideId = 6;
+    bool isShowBeginnerTask = 7;
+    int32 status = 8;
+    string sign = 9;
+    GameData gameData = 10;
+    common.PopulationLimitInfo populationLimitInfo = 11;
+    repeated protocol.AuraInfo activeAuraInfoList = 12;
+    PlayerTrackData trackData = 13;
+    repeated common.EntitlementInfo entitlementList = 14;
+  }
+
+  // OpCode=20002
+  message LS2C_PlayerReadyAckInfo {
+    int32 ackCode = 1;
+    int64 serverTimeMs = 2;
+  }
+
+  // OpCode=21130
+  message LS2C_PopulationUpgrade_Ack {
+    int32 ackCode = 1;
+    repeated protocol.Item consumeList = 2;
+    int32 populationLevel = 3;
+    common.PopulationLimitInfo populationLimitInfo = 4;
+  }
+
+  // OpCode=22024
+  message LS2C_ProductionBuildingLevelUp_Ack {
+    int32 ackCode = 1;
+    common.ProductionBuildingInfo buildingInfo = 2;
+    repeated protocol.Item consumeList = 3;
+  }
+
+  // OpCode=21115
+  message LS2C_QueryPayNotDeliverOrder_Ack {
+    int32 code = 1;
+    repeated OrderMsg orders = 2;
+    repeated DeliverOrderInfo deliverOrders = 3;
+  }
+
+  // OpCode=22084
+  message LS2C_QuitExpeditionAssist_Ack {
+    int32 ackCode = 1;
+    string expeditionId = 2;
+    int32 lockedOwnExpeditionCount = 3;
+    int32 assistCompleteCount = 4;
+  }
+
+  // OpCode=22292
+  message LS2C_QuitTerritoryWarTeam_Ack {
+    int32 ackCode = 1;
+    int64 periodId = 2;
+    protocol.TerritoryWarTeamMembership membership = 3;
+    string removedTeamId = 4;
+  }
+
+  // OpCode=21051
+  message LS2C_RandomMushroomShow_Ack {
+    int32 ackCode = 1;
+    repeated protocol.MushroomInfo mushroomList = 2;
+    int32 type = 3;
+  }
+
+  // OpCode=21045
+  message LS2C_ReadFarmVisitLog_Ack {
+    int32 ackCode = 1;
+  }
+
+  // OpCode=21078
+  message LS2C_RecallArrestedMiner_Ack {
+    int32 ackCode = 1;
+    string mushroomId = 2;
+    repeated protocol.Item obtainList = 3;
+  }
+
+  // OpCode=21063
+  message LS2C_RecallMiner_Ack {
+    int32 ackCode = 1;
+    repeated protocol.Item obtainList = 2;
+    string uid = 3;
+    protocol.OtherSlotInfo slotOther = 4;
+  }
+
+  // OpCode=22092
+  message LS2C_RefreshBattlePassTask_Ack {
+    int32 ackCode = 1;
+    protocol.BattlePassInfo battlePassInfo = 2;
+    repeated protocol.Item consumeList = 3;
+  }
+
+  // OpCode=21110
+  message LS2C_RefreshBeachRecommendedList_Ack {
+    int32 ackCode = 1;
+    repeated protocol.PlayerBaseData playerBaseDataList = 2;
+    repeated protocol.BeachExtraInfo beachExtraInfoList = 3;
+    repeated protocol.PlayerBaseData enemyPlayerBaseDataList = 4;
+    repeated protocol.BeachExtraInfo enemyBeachExtraInfoList = 5;
+    int64 lastRefreshTime = 6;
+    repeated protocol.Item consumeList = 7;
+  }
+
+  // OpCode=22080
+  message LS2C_RefreshExpedition_Ack {
+    int32 ackCode = 1;
+    protocol.ExpeditionInfo expeditionInfo = 2;
+    repeated protocol.Item consumeList = 3;
+  }
+
+  // OpCode=21099
+  message LS2C_RefreshMapItemList_Ack {
+    int32 code = 1;
+    repeated protocol.MapItemDataMsg mapItemList = 2;
+  }
+
+  // OpCode=21057
+  message LS2C_RefreshOrder_Ack {
+    int32 ackCode = 1;
+    protocol.OrderInfo orderInfo = 2;
+  }
+
+  // OpCode=22054
+  message LS2C_RefreshProductionBuildingStealRecommendList_Ack {
+    int32 ackCode = 1;
+    repeated protocol.ProductionBuildingStealTargetInfo recommendList = 2;
+    int32 stealCount = 3;
+    int32 refreshCountLeft = 4;
+  }
+
+  // OpCode=22030
+  message LS2C_RefreshResidentOrder_Ack {
+    int32 ackCode = 1;
+    protocol.ResidentOrderInfo orderInfo = 2;
+  }
+
+  // OpCode=22311
+  message LS2C_RefreshTerritoryWarTask_Ack {
+    int32 ackCode = 1;
+    int64 periodId = 2;
+    protocol.TerritoryWarTaskListInfo taskListInfo = 3;
+    repeated protocol.Item consumeList = 4;
+  }
+
+  // OpCode=22295
+  message LS2C_RegisterTerritoryWarTeam_Ack {
+    int32 ackCode = 1;
+    int64 periodId = 2;
+    protocol.TerritoryWarTeamMembership membership = 3;
+    protocol.TerritoryWarTeamInfo teamInfo = 4;
+  }
+
+  // OpCode=22314
+  message LS2C_ResetTerritoryWarTasks_Ack {
+    int32 ackCode = 1;
+    int64 periodId = 2;
+    protocol.TerritoryWarTaskListInfo taskListInfo = 3;
+    repeated protocol.Item consumeList = 4;
+  }
+
+  // OpCode=22029
+  message LS2C_ResidentOrderLevelUp_Ack {
+    int32 ackCode = 1;
+    repeated protocol.ResidentOrderInfo orderInfo = 2;
+    repeated protocol.Item consumeList = 3;
+    int32 level = 4;
+  }
+
+  // OpCode=21012
+  message LS2C_Save_Embattled_Ack {
+    int32 ackCode = 1;
+  }
+
+  // OpCode=21107
+  message LS2C_SelectOwlOrder_Ack {
+    int32 ackCode = 1;
+    protocol.OwlData owlData = 2;
+    repeated protocol.Item consumeList = 3;
+  }
+
+  // OpCode=22068
+  message LS2C_SendFriendCultivationRequest_Ack {
+    int32 ackCode = 1;
+    string mushroomId = 2;
+  }
+
+  message LS2C_SetAdCodeAck {
+    int32 code = 1;
+    string adCode = 2;
+  }
+
+  message LS2C_SetAuthorize_Ack {
+    int32 ackCode = 1;
+    bool isAuthorized = 2;
+  }
+
+  // OpCode=22017
+  message LS2C_SetCargoHoldHelpStatus_Ack {
+    int32 ackCode = 1;
+    int32 shipId = 2;
+    int32 cargoHoldId = 3;
+    int32 dailyHelpRemaining = 4;
+  }
+
+  // OpCode=22010
+  message LS2C_SetGuideFinish_Ack {
+    int32 ackCode = 1;
+    int32 guideStageId = 2;
+  }
+
+  // OpCode=22008
+  message LS2C_SetGuide_Ack {
+    int32 ackCode = 1;
+    int32 currGuide = 2;
+  }
+
+  message LS2C_SetNewbieFinish_Ack {
+    int32 ackCode = 1;
+  }
+
+  // OpCode=20005
+  message LS2C_SetPlayerInfoAck {
+    int32 ackCode = 1;
+  }
+
+  message LS2C_SetUsedCollect_Ack {
+    int32 ackCode = 1;
+    int32 usedCollectId = 2;
+  }
+
+  message LS2C_SetUserInfo_Ack {
+    int32 ackCode = 1;
+  }
+
+  // OpCode=21123
+  message LS2C_ShopBuy_Ack {
+    int32 ackCode = 1;
+    repeated protocol.Item obtainList = 2;
+    repeated protocol.Item consumeList = 3;
+    repeated protocol.MushroomInfo mushroomList = 4;
+    int32 shopType = 5;
+    int32 tab = 6;
+    int32 goodsId = 7;
+    int32 showType = 8;
+    string showSpine = 9;
+    int32 count = 10;
+  }
+
+  // OpCode=22076
+  message LS2C_SignInInfo {
+    int32 ackCode = 1;
+    bool isTodaySigned = 2;
+    int32 dailySignedDays = 3;
+    int32 accumulateSignedDays = 4;
+  }
+
+  // OpCode=22077
+  message LS2C_SignIn_Ack {
+    int32 ackCode = 1;
+    repeated protocol.Item dailyRewardList = 2;
+    repeated protocol.Item accumulateRewardList = 3;
+    repeated protocol.MushroomInfo mushroomList = 4;
+  }
+
+  // OpCode=22064
+  message LS2C_SkipDispatchTask_Ack {
+    int32 ackCode = 1;
+    protocol.DispatchInfo dispatchInfo = 2;
+    repeated protocol.DispatchInfo dispatchInfoList = 3;
+    repeated protocol.Item consumeList = 4;
+  }
+
+  // OpCode=22045
+  message LS2C_SkipMapTileExpand_Ack {
+    int32 ackCode = 1;
+    repeated common.MapTileInfo mapTileInfoList = 2;
+    repeated protocol.Item consumeList = 3;
+  }
+
+  // OpCode=22044
+  message LS2C_SkipRadarTask_Ack {
+    int32 ackCode = 1;
+    protocol.RadarInfo radarInfo = 2;
+    repeated protocol.RadarInfo radarInfoList = 3;
+    repeated protocol.Item consumeList = 4;
+  }
+
+  // OpCode=21085
+  message LS2C_SkipTradeShip_Ack {
+    int32 ackCode = 1;
+    protocol.TradeShipInfo tradeShipInfo = 2;
+    repeated protocol.Item consumeList = 3;
+    int32 consumeType = 4;
+  }
+
+  // OpCode=21003
+  message LS2C_SpeedUp_Cultivate_Ad_Ack {
+    int32 ackCode = 1;
+  }
+
+  // OpCode=21002
+  message LS2C_SpeedUp_Cultivate_Cost_Ack {
+    int32 ackCode = 1;
+  }
+
+  // OpCode=22069
+  message LS2C_StartFriendCultivation_Ack {
+    int32 ackCode = 1;
+    protocol.MushroomInfo newMushroomInfo = 2;
+    repeated protocol.Item consumeItemList = 3;
+    repeated protocol.Item obtainItemList = 4;
+    string orderId = 5;
+    string selectMushroomId = 6;
+    int32 cultivationResultType = 7;
+  }
+
+  // OpCode=21082
+  message LS2C_StartTradeShip_Ack {
+    int32 ackCode = 1;
+    protocol.TradeShipInfo tradeShipInfo = 2;
+    bool isDailyLimitEnabled = 3;
+  }
+
+  // OpCode=21013
+  message LS2C_Start_Battle_Ack {
+    int32 ackCode = 1;
+    MatchSettleInfo result = 2;
+  }
+
+  message LS2C_Start_Game_Ack {
+    int32 ackCode = 1;
+    string gameToken = 2;
+  }
+
+  // OpCode=21030
+  message LS2C_StealCoins_Ack {
+    int32 ackCode = 1;
+    int32 event = 2;
+    int32 coin = 3;
+  }
+
+  // OpCode=21040
+  message LS2C_StealProductionBuilding_Ack {
+    int32 ackCode = 1;
+    int32 eventId = 2;
+    int32 count = 3;
+    int32 buildingId = 4;
+    int32 stealCount = 5;
+    int64 stealRecoverTs = 6;
+    common.ProductionBuildingInfo buildingInfo = 7;
+  }
+
+  // OpCode=22062
+  message LS2C_SubmitDispatchTask_Ack {
+    int32 ackCode = 1;
+    protocol.DispatchInfo dispatchInfo = 2;
+  }
+
+  // OpCode=22018
+  message LS2C_SubmitOtherTradeShipOrder_Ack {
+    int32 ackCode = 1;
+    string targetUid = 2;
+    int32 shipId = 3;
+    int32 cargoHoldId = 4;
+    repeated protocol.Item itemList = 5;
+    repeated protocol.Item obtainList = 6;
+  }
+
+  // OpCode=22036
+  message LS2C_SubmitRadarTask_Ack {
+    int32 ackCode = 1;
+    protocol.RadarInfo radarInfo = 2;
+  }
+
+  // OpCode=22351
+  message LS2C_SubmitTerritoryWarDistribution_Ack {
+    int32 ackCode = 1;
+    protocol.TerritoryWarSettlementInfo settlementInfo = 2;
+    int64 periodId = 3;
+  }
+
+  // OpCode=23014
+  message LS2C_SyncActiveAura {
+    repeated protocol.AuraInfo activeAuraInfoList = 1;
+  }
+
+  // OpCode=23013
+  message LS2C_SyncAwardAvailable {
+    int32 awardId = 1;
+  }
+
+  // OpCode=22094
+  message LS2C_SyncBattlePassTaskState {
+    protocol.BattlePassInfo battlePassInfo = 1;
+  }
+
+  // OpCode=21140
+  message LS2C_SyncBeachQuickChat {
+    string ownerId = 1;
+    string senderUid = 2;
+    int32 chatId = 3;
+    repeated protocol.BeachVisitorInfo upsertVisitorList = 4;
+    repeated string removeVisitorUidList = 5;
+  }
+
+  // OpCode=22120
+  message LS2C_SyncDrawActivityTaskState {
+    protocol.DrawActivityInfo drawActivityInfo = 1;
+  }
+
+  // OpCode=22090
+  message LS2C_SyncExpeditionInfo {
+    protocol.ExpeditionInfo expeditionInfo = 1;
+    repeated protocol.ExpeditionAssistInfo assistExpeditionInfo = 2;
+    int32 lockedOwnExpeditionCount = 3;
+    int32 assistCompleteCount = 4;
+    repeated protocol.ExpeditionAssistRemoveInfo removedAssistExpeditionInfo = 5;
+  }
+
+  // OpCode=23005
+  message LS2C_SyncFarmData {
+    protocol.FarmlandInfo farmland = 1;
+  }
+
+  // OpCode=22075
+  message LS2C_SyncFriendCultivationOrder_Ack {
+    repeated common.FriendCultivationOrderInfo orderInfo = 1;
+    bool showRedPoint = 2;
+  }
+
+  // OpCode=23002
+  message LS2C_SyncGameData {
+    int64 coin = 1;
+    int32 waterCoin = 2;
+    int32 level = 3;
+    int32 exp = 4;
+    int32 diamond = 5;
+    int32 prosperity = 6;
+  }
+
+  // OpCode=21120
+  message LS2C_SyncGiftInfo {
+    repeated common.GiftInfo claimableGiftList = 2;
+    repeated common.GiftInfo purchasableGiftList = 3;
+    repeated common.EntitlementInfo entitlementList = 4;
+    common.PopulationLimitInfo populationLimitInfo = 5;
+  }
+
+  // OpCode=23003
+  message LS2C_SyncHomeData {
+    protocol.HomeInfo info = 1;
+  }
+
+  // OpCode=23006
+  message LS2C_SyncMineData {
+    protocol.MineInfo info = 1;
+  }
+
+  // OpCode=22247
+  message LS2C_SyncMineMaterial {
+    repeated protocol.MineMaterial mineMaterial = 1;
+    string ownerId = 2;
+    int32 status = 3;
+    int64 serverTs = 5;
+  }
+
+  // OpCode=23007
+  message LS2C_SyncMineOrder {
+    repeated protocol.OrderInfo orderList = 1;
+  }
+
+  // OpCode=23008
+  message LS2C_SyncMineSlot {
+    repeated protocol.OtherSlotInfo slotListOther = 1;
+    int32 progress = 2;
+    int32 maxProgress = 3;
+  }
+
+  // OpCode=22400
+  message LS2C_SyncRedPoint {
+    int32 ackCode = 1;
+  }
+
+  // OpCode=21103
+  message LS2C_SyncRefreshBeach_Ack {
+    int32 ackCode = 1;
+    string ownerId = 2;
+    repeated protocol.TugLane tugLane = 3;
+    repeated protocol.Item consumeList = 4;
+    int64 freeRefreshTime = 5;
+    int32 itemRefreshCount = 6;
+    int32 adRefreshCount = 7;
+  }
+
+  // OpCode=23009
+  message LS2C_SyncTaskState {
+    repeated protocol.TaskDataMsg taskList = 1;
+  }
+
+  // OpCode=26082
+  message LS2C_SyncTerritoryWarMatchTeams {
+    protocol.TerritoryWarMatchTeamsInfo info = 1;
+  }
+
+  // OpCode=26083
+  message LS2C_SyncTerritoryWarMaterialReward {
+    int64 periodId = 1;
+    string ownerTeamId = 2;
+    protocol.TerritoryWarMaterialCompletion completion = 3;
+    repeated protocol.Item rewardList = 4;
+    int32 itemRewardOwner = 5;
+  }
+
+  // OpCode=26002
+  message LS2C_SyncTerritoryWarPlayerState {
+    protocol.TerritoryWarPlayerState playerState = 1;
+  }
+
+  // OpCode=26080
+  message LS2C_SyncTerritoryWarScene {
+    protocol.TerritoryWarSceneDelta delta = 1;
+  }
+
+  // OpCode=26060
+  message LS2C_SyncTerritoryWarTaskInfo {
+    int64 periodId = 1;
+    string teamId = 2;
+    protocol.TerritoryWarTaskListInfo taskListInfo = 3;
+    protocol.TerritoryWarTeamProgress teamProgress = 4;
+  }
+
+  // OpCode=26001
+  message LS2C_SyncTerritoryWarTeam {
+    int64 periodId = 1;
+    protocol.TerritoryWarTeamMembership membership = 2;
+    protocol.TerritoryWarTeamInfo teamInfo = 3;
+    string removedTeamId = 4;
+    int32 reason = 5;
+    string targetUid = 6;
+    repeated protocol.Item refundList = 7;
+  }
+
+  // OpCode=26081
+  message LS2C_SyncTerritoryWarTransportInfo {
+    protocol.TerritoryWarTransportInfo info = 1;
+  }
+
+  // OpCode=23012
+  message LS2C_SyncTransportBeanInfo {
+    repeated protocol.TugLane tugLane = 1;
+    int32 plunderCount = 2;
+    repeated protocol.TugLane assistTugLane = 3;
+    repeated protocol.TugLane mineAssistTugLane = 4;
+  }
+
+  // OpCode=23011
+  message LS2C_SyncTugLane {
+    repeated protocol.TugLane tugLane = 1;
+  }
+
+  // OpCode=22097
+  message LS2C_SyncWeekTaskActivityTaskState {
+    protocol.WeekTaskActivityInfo weekTaskActivityInfo = 1;
+  }
+
+  // OpCode=26000
+  message LS2C_TerritoryWarDataChanged {
+    int64 periodId = 1;
+    string teamId = 2;
+    repeated protocol.TerritoryWarDataChange changes = 3;
+  }
+
+  // OpCode=21081
+  message LS2C_TradeShipOrder_Ack {
+    int32 ackCode = 1;
+    protocol.TradeShipInfo tradeShipInfo = 2;
+    repeated protocol.Item consumeList = 4;
+    repeated protocol.Item experienceList = 5;
+  }
+
+  // OpCode=21101
+  message LS2C_TransportBeanInfo_Ack {
+    int32 ackCode = 1;
+    repeated protocol.TugLane tugLane = 2;
+    int32 plunderCount = 3;
+    repeated protocol.TugLane assistTugLane = 4;
+    repeated protocol.TugLane mineAssistTugLane = 5;
+  }
+
+  // OpCode=21066
+  message LS2C_UnlockFarmArea_Ack {
+    int32 ackCode = 1;
+    int32 areaId = 2;
+    repeated protocol.Item consumeList = 3;
+  }
+
+  // OpCode=21038
+  message LS2C_UnlockFarmland_Ack {
+    int32 ackCode = 1;
+    int32 costCoin = 2;
+    protocol.FarmlandInfo farmland = 3;
+  }
+
+  // OpCode=21026
+  message LS2C_UnlockHomeSlot_Ack {
+    int32 ackCode = 1;
+    int32 costCoin = 2;
+  }
+
+  // OpCode=22242
+  message LS2C_UnlockMine_Ack {
+    int32 ackCode = 1;
+    protocol.MineSceneInfo mineSceneInfo = 2;
+  }
+
+  // OpCode=21084
+  message LS2C_UnlockTradeShip_Ack {
+    int32 ackCode = 1;
+    protocol.TradeShipInfo tradeShipInfo = 2;
+    repeated protocol.Item obtainList = 3;
+    protocol.TradeShipActivityInfo activityInfo = 4;
+  }
+
+  // OpCode=21007
+  message LS2C_UpRarity_Ad_Ack {
+    int32 ackCode = 1;
+    int32 upRarity = 2;
+  }
+
+  // OpCode=21006
+  message LS2C_UpRarity_Cost_Ack {
+    int32 ackCode = 1;
+    int32 upRarity = 2;
+  }
+
+  // OpCode=21131
+  message LS2C_UpdateDeployedMushroomList_Ack {
+    int32 ackCode = 1;
+    repeated string deployedMushroomIdList = 2;
+  }
+
+  // OpCode=22013
+  message LS2C_UpdateFuncStage_Ack {
+    int32 ackCode = 1;
+    int32 funcUnlockStageId = 2;
+  }
+
+  // OpCode=21065
+  message LS2C_UpdateOrderHelp_Ack {
+    int32 ackCode = 1;
+    int32 orderId = 2;
+    bool isHelp = 3;
+    int32 index = 4;
+  }
+
+  // OpCode=20003
+  message LS2C_UpdatePlayerBaseInfoAck {
+    int32 ackCode = 1;
+  }
+
+  // OpCode=21023
+  message LS2C_UpgradeBuilding_Ack {
+    int32 ackCode = 1;
+  }
+
+  // OpCode=21067
+  message LS2C_UpgradeFarmland_Ack {
+    int32 ackCode = 1;
+    protocol.FarmlandInfo farmland = 2;
+  }
+
+  // OpCode=21053
+  message LS2C_UpgradeMine_Ack {
+    int32 ackCode = 1;
+    repeated protocol.Item obtainList = 2;
+    repeated protocol.Item consumeList = 3;
+  }
+
+  // OpCode=21108
+  message LS2C_UseBeachItem_Ack {
+    int32 ackCode = 1;
+    int32 itemType = 2;
+    repeated protocol.Item consumeList = 3;
+  }
+
+  // OpCode=21070
+  message LS2C_UseItem_Ack {
+    int32 ackCode = 1;
+    repeated protocol.Item consumeList = 2;
+  }
+
+  // OpCode=21125
+  message LS2C_UseItem_AddCultivateTimes_Ack {
+    int32 ackCode = 1;
+    common.MushroomCultivateInfo cultivateInfo = 2;
+    repeated protocol.Item consumeList = 3;
+  }
+
+  // OpCode=21132
+  message LS2C_UsePlunderReduceItem_Ack {
+    int32 ackCode = 1;
+    repeated protocol.Item consumeList = 2;
+    int32 plunderCount = 3;
+  }
+
+  // OpCode=21127
+  message LS2C_UseProductionBuildingItem_Ack {
+    int32 ackCode = 1;
+    repeated protocol.Item consumeList = 2;
+    common.ProductionBuildingInfo buildingInfo = 3;
+  }
+
+  // OpCode=21048
+  message LS2C_UseRandomBuff_Ack {
+    int32 ackCode = 1;
+    protocol.BufferInfo buffInfo = 2;
+    repeated CultivatingMushroom mushroomList = 3;
+  }
+
+  // OpCode=22201
+  message LS2C_UseRedeemCode_Ack {
+    int32 ackCode = 1;
+    int32 serviceErrorCode = 2;
+    repeated protocol.Item rewardList = 3;
+    repeated protocol.MushroomInfo mushroomList = 4;
+  }
+
+  // OpCode=22334
+  message LS2C_UseTerritoryWarItem_Ack {
+    int32 ackCode = 1;
+    protocol.TerritoryWarSceneDelta sceneDelta = 2;
+    protocol.TerritoryWarPlayerState playerState = 3;
+    repeated protocol.Item consumeList = 4;
+    int64 periodId = 5;
+  }
+
+  // OpCode=21010
+  message LS2C_Use_Buff_Ack {
+    int32 ackCode = 1;
+    protocol.BufferInfo buffInfo = 2;
+    repeated CultivatingMushroom mushroomList = 3;
+  }
+
+  // OpCode=22005
+  message LS2C_UserBaseInfo_Ack {
+    int32 ackCode = 1;
+    protocol.UserInfo userInfo = 2;
+    repeated protocol.CharacterData characterData = 3;
+  }
+
+  // OpCode=22249
+  message LS2C_ViewRedPointInfo_Ack {
+    int32 ackCode = 1;
+  }
+
+  // OpCode=21056
+  message LS2C_VisitMine_Ack {
+    int32 ackCode = 1;
+    protocol.MineStateMsg mineState = 2;
+  }
+
+  // OpCode=21039
+  message LS2C_Visit_Ack {
+    int32 ackCode = 1;
+    protocol.PlayerBaseData playerInfo = 2;
+    string functionIds = 3;
+    string mapTileInfoIds = 4;
+    repeated common.ProductionBuildingInfo buildingList = 5;
+    int32 stealCount = 6;
+    int64 stealRecoverTs = 7;
+  }
+
+  // OpCode=22050
+  message LS2C_Visit_ProductionBuilding_Ack {
+    int32 ackCode = 1;
+    common.ProductionBuildingInfo buildingInfo = 2;
+  }
+
+  // OpCode=21050
+  message LS2C_WaterCoinExchange_Ack {
+    int32 ackCode = 1;
+    int32 costCoin = 2;
+    repeated protocol.AwardInfo rewardList = 3;
+    repeated protocol.MushroomInfo mushroomList = 4;
+    repeated protocol.Item item = 5;
+  }
+
+  message MailStateData {
+    string mailId = 1;
+    bool haveRead = 2;
+  }
+
+  message MatchSettleInfo {
+    int32 theme = 1;
+    string rivalName = 2;
+    string rivalAvatarUrl = 3;
+    repeated EmBattledInfo emBattledInfo = 4;
+    repeated EmBattledInfo rivalEmBattledInfo = 5;
+  }
+
+  message OrderMsg {
+    string orderId = 1;
+    int32 state = 2;
+    int32 skuId = 3;
+    int32 price = 4;
+    int32 buyQuantity = 5;
+    int64 createTime = 6;
+    string params = 7;
+    string desc = 8;
+    string appId = 9;
+    string offerId = 10;
+    string payPublicKey = 11;
+    string qrCodeImage = 12;
+    int64 expireTime = 13;
+    string signature = 14;
+    string thirdOrderId = 15;
+    string thirdOrderInfo = 16;
+  }
+
+  message PlayerTrackData {
+    string playerGroupKey = 1;
+    int32 playerGroupNo = 2;
+  }
+
+  message ReqEquipBlockSlotAck {
+    int32 code = 1;
+  }
+
+  message ResetBlockSlotAck {
+    int32 code = 1;
+    int32 topicId = 3;
+  }
+
+  message SkuInfo {
+    int32 skuId = 1;
+    int32 skuType = 2;
+    int32 interval = 3;
+    int32 price = 4;
+    int32 oldPrice = 5;
+    int32 dropId = 6;
+    string desc = 7;
+    bool active = 8;
+    int32 boughtTimes = 9;
+    int32 limit = 10;
+    int32 exDropId = 11;
+    int32 limitType = 12;
+    repeated protocol.Item items = 13;
+    repeated protocol.Item exItems = 14;
+  }
+
+  message UnlockBlockListNewAck {
+    int32 code = 1;
+    repeated protocol.BlockData blockList = 2;
+  }
+
+  message UserActivityInfo {
+    int32 activityIndex = 1;
+    int32 progress = 2;
+    int32 awardProgress = 3;
+    int32 refreshMark = 4;
+    int32 indexEndTime = 5;
+    ActivityConfig activityConfig = 6;
+    int64 realStartTime = 7;
+  }
+
+  message UserBlockSlotsAck {
+    int32 code = 1;
+    int32 topicId = 3;
+  }
+
+  message UserUnlockBlockListAck {
+    int32 code = 1;
+    repeated protocol.BlockData blockList = 2;
+  }

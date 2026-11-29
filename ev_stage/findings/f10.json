@@ -1,0 +1,1 @@
+{"statement":"支付双通道：官方插件封装wx.requestMidasPayment（微信米大师虚拟支付）；同时存在QrCodePayPanel二维码支付面板（资源shop_qrcode_bg_wx_pay微信支付二维码背景），推测用于iOS端虚拟支付受限场景或特定礼包；另遗留TestPayPanel测试面板","confidence":"derived","evidence_ids":["ev_d6e1177dda19d8209208328428d72d7c731c54271d7d1eb96145f5846beec3be","ev_98d7e9fce6597531da3fbaf8cdac8d310a39012952150aadd297733f5b56353f"]}

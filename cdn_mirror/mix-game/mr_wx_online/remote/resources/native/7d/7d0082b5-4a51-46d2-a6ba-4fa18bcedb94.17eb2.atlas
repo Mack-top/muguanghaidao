@@ -1,0 +1,27 @@
+
+check_light.png
+size: 341,163
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+point
+  rotate: false
+  xy: 315, 137
+  size: 24, 24
+  orig: 28, 29
+  offset: 2, 3
+  index: -1
+xx
+  rotate: false
+  xy: 164, 11
+  size: 149, 150
+  orig: 158, 158
+  offset: 5, 4
+  index: -1
+y2
+  rotate: false
+  xy: 2, 2
+  size: 160, 159
+  orig: 170, 171
+  offset: 5, 6
+  index: -1

@@ -1,0 +1,69 @@
+
+explore_reroll.png
+size: 960,619
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+guangdian
+  rotate: false
+  xy: 918, 256
+  size: 41, 41
+  orig: 47, 46
+  offset: 3, 2
+  index: -1
+light1
+  rotate: true
+  xy: 1, 310
+  size: 308, 320
+  orig: 310, 322
+  offset: 1, 1
+  index: -1
+re_bai
+  rotate: true
+  xy: 643, 156
+  size: 56, 246
+  orig: 58, 248
+  offset: 1, 1
+  index: -1
+re_bai2
+  rotate: true
+  xy: 643, 213
+  size: 84, 274
+  orig: 94, 284
+  offset: 5, 5
+  index: -1
+re_changjing1
+  rotate: true
+  xy: 322, 310
+  size: 308, 320
+  orig: 310, 322
+  offset: 1, 1
+  index: -1
+re_changjing2
+  rotate: false
+  xy: 643, 298
+  size: 308, 320
+  orig: 310, 322
+  offset: 1, 1
+  index: -1
+re_changjing3
+  rotate: true
+  xy: 1, 1
+  size: 308, 320
+  orig: 310, 322
+  offset: 1, 1
+  index: -1
+re_changjing4
+  rotate: true
+  xy: 322, 1
+  size: 308, 320
+  orig: 310, 322
+  offset: 1, 1
+  index: -1
+xing
+  rotate: true
+  xy: 643, 63
+  size: 92, 95
+  orig: 99, 102
+  offset: 4, 3
+  index: -1

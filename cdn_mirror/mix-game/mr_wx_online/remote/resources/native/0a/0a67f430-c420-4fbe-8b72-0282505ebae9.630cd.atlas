@@ -1,0 +1,62 @@
+
+zhuanchang.png
+size: 1848,1848
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+a1
+  rotate: true
+  xy: 892, 1067
+  size: 779, 805
+  orig: 781, 807
+  offset: 1, 1
+  index: -1
+a2
+  rotate: false
+  xy: 2, 1041
+  size: 888, 805
+  orig: 890, 807
+  offset: 1, 1
+  index: -1
+a4
+  rotate: true
+  xy: 892, 455
+  size: 610, 884
+  orig: 612, 886
+  offset: 1, 1
+  index: -1
+b1
+  rotate: false
+  xy: 2, 399
+  size: 840, 640
+  orig: 842, 644
+  offset: 1, 3
+  index: -1
+b2
+  rotate: false
+  xy: 844, 2
+  size: 537, 451
+  orig: 539, 454
+  offset: 1, 2
+  index: -1
+c
+  rotate: true
+  xy: 1383, 37
+  size: 416, 260
+  orig: 416, 260
+  offset: 0, 0
+  index: -1
+light
+  rotate: true
+  xy: 2, 26
+  size: 371, 572
+  orig: 383, 685
+  offset: 12, 64
+  index: -1
+white
+  rotate: false
+  xy: 1699, 1843
+  size: 3, 3
+  orig: 3, 3
+  offset: 0, 0
+  index: -1

@@ -1,0 +1,14 @@
+[      51ms] [LOG] [wx-polyfill] ready; modules: 0 @ http://127.0.0.1:9235/:48
+[     176ms] [LOG] {platform: devtools, system: Windows, language: zh_CN, screenWidth: 1280, screenHeight: 720} @ http://127.0.0.1:9235/:48
+[     334ms] [ERROR] Failed to load resource: the server responded with a status of 404 (not found: /favicon.ico) @ http://127.0.0.1:9235/favicon.ico:0
+[     378ms] [WARNING] Read json failed: path: wxfile://usr/gamecaches/cacheList.json message: Unexpected end of JSON input @ http://127.0.0.1:9235/:49
+[     382ms] [ERROR] TypeError: Cannot read properties of undefined (reading 'instantiate')
+    at http://127.0.0.1:9235/game.js:7954:782637
+    at async Promise.all (index 0) @ http://127.0.0.1:9235/:50
+[     383ms] [ERROR] [Spine]: Spine wasm load failed: TypeError: Cannot read properties of undefined (reading 'instantiate') @ http://127.0.0.1:9235/:50
+[     489ms] [LOG] [label-plus] load materials success. @ http://127.0.0.1:9235/:48
+[     545ms] [TIMEEND] LoadScene db://assets/scene/main.scene: 54.655029296875 ms @ http://127.0.0.1:9235/game.js:7953
+[     810ms] [LOG] [wx-polyfill] subpackage evaluated OK, System registered: 0 @ http://127.0.0.1:9235/:48
+[     952ms] TypeError: o.copyFile is not a function
+    at copyFile (http://127.0.0.1:9235/game.js:16961:13)
+    at Object._cache (http://127.0.0.1:9235/game.js:10192:265)

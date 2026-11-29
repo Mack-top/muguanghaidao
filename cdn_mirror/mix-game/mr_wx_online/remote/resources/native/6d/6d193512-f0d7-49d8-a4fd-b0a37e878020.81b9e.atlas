@@ -1,0 +1,265 @@
+
+beach.png
+size: 1524,1524
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+bo1_1
+  rotate: false
+  xy: 867, 70
+  size: 32, 22
+  orig: 34, 24
+  offset: 1, 1
+  index: -1
+bo1_2
+  rotate: false
+  xy: 1321, 897
+  size: 30, 19
+  orig: 32, 21
+  offset: 1, 1
+  index: -1
+bo1_3
+  rotate: false
+  xy: 232, 2
+  size: 24, 17
+  orig: 26, 19
+  offset: 1, 1
+  index: -1
+bo1_4
+  rotate: true
+  xy: 1510, 1281
+  size: 18, 12
+  orig: 20, 15
+  offset: 1, 2
+  index: -1
+bo1_5
+  rotate: false
+  xy: 1378, 2
+  size: 9, 8
+  orig: 11, 10
+  offset: 1, 1
+  index: -1
+bo2_1
+  rotate: true
+  xy: 1179, 34
+  size: 331, 58
+  orig: 334, 61
+  offset: 1, 2
+  index: -1
+bo2_2
+  rotate: false
+  xy: 334, 24
+  size: 330, 68
+  orig: 332, 70
+  offset: 1, 1
+  index: -1
+bo2_3
+  rotate: false
+  xy: 2, 21
+  size: 330, 71
+  orig: 332, 73
+  offset: 1, 1
+  index: -1
+bo2_4
+  rotate: false
+  xy: 1093, 367
+  size: 331, 69
+  orig: 333, 71
+  offset: 1, 1
+  index: -1
+bo2_5
+  rotate: true
+  xy: 1111, 36
+  size: 329, 66
+  orig: 333, 68
+  offset: 2, 1
+  index: -1
+bo2_6
+  rotate: false
+  xy: 666, 27
+  size: 199, 65
+  orig: 201, 67
+  offset: 1, 1
+  index: -1
+bo2_7
+  rotate: false
+  xy: 1111, 25
+  size: 45, 9
+  orig: 47, 11
+  offset: 1, 1
+  index: -1
+bo3_1
+  rotate: false
+  xy: 1449, 632
+  size: 42, 253
+  orig: 45, 256
+  offset: 1, 1
+  index: -1
+bo3_2
+  rotate: false
+  xy: 1449, 392
+  size: 36, 238
+  orig: 38, 239
+  offset: 1, 0
+  index: -1
+bo3_3
+  rotate: false
+  xy: 1345, 5
+  size: 31, 214
+  orig: 33, 216
+  offset: 1, 1
+  index: -1
+bo3_4
+  rotate: false
+  xy: 1378, 12
+  size: 26, 207
+  orig: 28, 209
+  offset: 1, 1
+  index: -1
+bo3_5
+  rotate: true
+  xy: 666, 2
+  size: 23, 189
+  orig: 25, 189
+  offset: 1, 0
+  index: -1
+bo3_6
+  rotate: true
+  xy: 334, 2
+  size: 20, 139
+  orig: 22, 141
+  offset: 1, 1
+  index: -1
+bo3_7
+  rotate: true
+  xy: 475, 4
+  size: 18, 123
+  orig: 20, 125
+  offset: 1, 1
+  index: -1
+bo4_1
+  rotate: false
+  xy: 1493, 631
+  size: 29, 254
+  orig: 31, 257
+  offset: 1, 1
+  index: -1
+bo4_2
+  rotate: false
+  xy: 1487, 382
+  size: 32, 247
+  orig: 35, 247
+  offset: 2, 0
+  index: -1
+bo4_3
+  rotate: false
+  xy: 1406, 21
+  size: 26, 234
+  orig: 29, 236
+  offset: 2, 1
+  index: -1
+bo4_4
+  rotate: false
+  xy: 1434, 26
+  size: 19, 229
+  orig: 21, 231
+  offset: 1, 1
+  index: -1
+bo4_5
+  rotate: true
+  xy: 2, 4
+  size: 15, 228
+  orig: 17, 228
+  offset: 1, 0
+  index: -1
+bo4_6
+  rotate: false
+  xy: 1510, 1301
+  size: 10, 221
+  orig: 12, 221
+  offset: 1, 0
+  index: -1
+dibo_1
+  rotate: true
+  xy: 1389, 1026
+  size: 496, 119
+  orig: 499, 121
+  offset: 1, 1
+  index: -1
+dibo_2
+  rotate: false
+  xy: 1093, 438
+  size: 354, 381
+  orig: 357, 383
+  offset: 1, 1
+  index: -1
+dibo_3
+  rotate: false
+  xy: 1093, 821
+  size: 114, 701
+  orig: 116, 703
+  offset: 1, 1
+  index: -1
+dibo_4
+  rotate: false
+  xy: 901, 17
+  size: 208, 343
+  orig: 212, 344
+  offset: 2, 1
+  index: -1
+dibo_5
+  rotate: true
+  xy: 1209, 918
+  size: 604, 178
+  orig: 607, 180
+  offset: 2, 1
+  index: -1
+dibo_6
+  rotate: false
+  xy: 901, 362
+  size: 190, 1160
+  orig: 192, 1163
+  offset: 1, 1
+  index: -1
+shatan_shatan
+  rotate: false
+  xy: 2, 94
+  size: 897, 1428
+  orig: 899, 1430
+  offset: 0, 2
+  index: -1
+shatan_shitou
+  rotate: true
+  xy: 1426, 257
+  size: 123, 96
+  orig: 125, 98
+  offset: 1, 1
+  index: -1
+shugan
+  rotate: true
+  xy: 1209, 850
+  size: 66, 110
+  orig: 68, 112
+  offset: 1, 1
+  index: -1
+shuye1a
+  rotate: true
+  xy: 1239, 51
+  size: 168, 104
+  orig: 168, 104
+  offset: 0, 0
+  index: -1
+shuye2a
+  rotate: false
+  xy: 1239, 221
+  size: 160, 144
+  orig: 160, 145
+  offset: 0, 1
+  index: -1
+shuye3a
+  rotate: true
+  xy: 1389, 887
+  size: 137, 126
+  orig: 137, 127
+  offset: 0, 1
+  index: -1

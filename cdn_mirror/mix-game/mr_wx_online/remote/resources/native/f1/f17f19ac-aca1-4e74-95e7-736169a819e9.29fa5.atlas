@@ -1,0 +1,27 @@
+
+collect.png
+size: 289,289
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+guang2
+  rotate: false
+  xy: 2, 110
+  size: 178, 177
+  orig: 188, 188
+  offset: 5, 6
+  index: -1
+point1
+  rotate: false
+  xy: 182, 139
+  size: 41, 41
+  orig: 47, 46
+  offset: 3, 2
+  index: -1
+white4
+  rotate: false
+  xy: 182, 182
+  size: 105, 105
+  orig: 105, 105
+  offset: 0, 0
+  index: -1

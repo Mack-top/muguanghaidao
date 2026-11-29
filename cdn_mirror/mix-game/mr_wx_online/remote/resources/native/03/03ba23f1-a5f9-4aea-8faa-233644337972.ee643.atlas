@@ -1,0 +1,48 @@
+
+sceneswap.png
+size: 1312,1312
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+sceneswap_cloud1
+  rotate: false
+  xy: 2, 409
+  size: 534, 336
+  orig: 536, 339
+  offset: 1, 1
+  index: -1
+sceneswap_cloud2
+  rotate: false
+  xy: 635, 315
+  size: 503, 445
+  orig: 505, 448
+  offset: 1, 1
+  index: -1
+sceneswap_cloud3
+  rotate: false
+  xy: 2, 2
+  size: 503, 311
+  orig: 505, 313
+  offset: 1, 1
+  index: -1
+sceneswap_cloud4
+  rotate: false
+  xy: 507, 14
+  size: 465, 299
+  orig: 469, 301
+  offset: 1, 1
+  index: -1
+sceneswap_cloud5
+  rotate: true
+  xy: 635, 762
+  size: 548, 554
+  orig: 555, 558
+  offset: 1, 3
+  index: -1
+sceneswap_cloud6
+  rotate: false
+  xy: 2, 747
+  size: 631, 563
+  orig: 633, 565
+  offset: 1, 1
+  index: -1

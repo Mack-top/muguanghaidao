@@ -1,0 +1,48 @@
+
+smoke.png
+size: 227,227
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+xiaoshiyan_01
+  rotate: false
+  xy: 174, 69
+  size: 51, 51
+  orig: 54, 53
+  offset: 1, 1
+  index: -1
+xiaoshiyan_02
+  rotate: false
+  xy: 174, 23
+  size: 50, 44
+  orig: 53, 47
+  offset: 1, 1
+  index: -1
+xiaoshiyan_03
+  rotate: false
+  xy: 2, 111
+  size: 121, 114
+  orig: 123, 116
+  offset: 1, 1
+  index: -1
+xiaoshiyan_04
+  rotate: false
+  xy: 125, 122
+  size: 97, 103
+  orig: 99, 105
+  offset: 1, 1
+  index: -1
+xiaoshiyan_05
+  rotate: false
+  xy: 2, 5
+  size: 97, 104
+  orig: 100, 106
+  offset: 2, 1
+  index: -1
+xiaoshiyan_06
+  rotate: true
+  xy: 101, 14
+  size: 95, 71
+  orig: 97, 73
+  offset: 1, 1
+  index: -1

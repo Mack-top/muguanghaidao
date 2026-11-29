@@ -1,0 +1,34 @@
+
+dig_light.png
+size: 301,301
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+rock1
+  rotate: false
+  xy: 2, 268
+  size: 34, 31
+  orig: 37, 33
+  offset: 1, 1
+  index: -1
+rock2
+  rotate: false
+  xy: 38, 255
+  size: 49, 44
+  orig: 52, 46
+  offset: 2, 1
+  index: -1
+smoke
+  rotate: false
+  xy: 89, 233
+  size: 74, 66
+  orig: 74, 67
+  offset: 0, 1
+  index: -1
+wakuanghuan
+  rotate: false
+  xy: 2, 2
+  size: 229, 229
+  orig: 229, 229
+  offset: 0, 0
+  index: -1

@@ -1,0 +1,328 @@
+
+mainscene_harbour_01.png
+size: 621,621
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+bowen1_1
+  rotate: false
+  xy: 602, 181
+  size: 15, 15
+  orig: 16, 16
+  offset: 0, 0
+  index: -1
+bowen1_2
+  rotate: true
+  xy: 549, 41
+  size: 12, 16
+  orig: 14, 16
+  offset: 1, 0
+  index: -1
+bowen1_3
+  rotate: false
+  xy: 597, 111
+  size: 9, 14
+  orig: 9, 14
+  offset: 0, 0
+  index: -1
+bowen1_4
+  rotate: true
+  xy: 562, 128
+  size: 7, 14
+  orig: 7, 14
+  offset: 0, 0
+  index: -1
+bowen1_5
+  rotate: false
+  xy: 613, 462
+  size: 5, 9
+  orig: 6, 9
+  offset: 1, 0
+  index: -1
+bowen1_6
+  rotate: false
+  xy: 613, 433
+  size: 5, 6
+  orig: 6, 6
+  offset: 1, 0
+  index: -1
+bowen2_1
+  rotate: true
+  xy: 602, 198
+  size: 19, 15
+  orig: 20, 15
+  offset: 1, 0
+  index: -1
+bowen2_2
+  rotate: true
+  xy: 594, 37
+  size: 16, 12
+  orig: 18, 14
+  offset: 1, 1
+  index: -1
+bowen2_3
+  rotate: true
+  xy: 602, 219
+  size: 52, 17
+  orig: 53, 17
+  offset: 1, 0
+  index: -1
+bowen2_4
+  rotate: true
+  xy: 602, 273
+  size: 55, 17
+  orig: 55, 18
+  offset: 0, 0
+  index: -1
+bowen2_5
+  rotate: true
+  xy: 602, 330
+  size: 57, 17
+  orig: 57, 18
+  offset: 0, 0
+  index: -1
+bowen3_1
+  rotate: true
+  xy: 613, 580
+  size: 15, 6
+  orig: 15, 6
+  offset: 0, 0
+  index: -1
+bowen3_2
+  rotate: true
+  xy: 613, 487
+  size: 16, 5
+  orig: 16, 6
+  offset: 0, 0
+  index: -1
+bowen3_3
+  rotate: true
+  xy: 613, 451
+  size: 9, 5
+  orig: 10, 5
+  offset: 1, 0
+  index: -1
+bowen3_4
+  rotate: true
+  xy: 613, 392
+  size: 6, 4
+  orig: 6, 4
+  offset: 0, 0
+  index: -1
+bowen4_1
+  rotate: true
+  xy: 549, 127
+  size: 8, 11
+  orig: 9, 13
+  offset: 0, 1
+  index: -1
+bowen4_2
+  rotate: false
+  xy: 613, 566
+  size: 6, 12
+  orig: 7, 12
+  offset: 0, 0
+  index: -1
+bowen4_3
+  rotate: false
+  xy: 613, 552
+  size: 6, 12
+  orig: 8, 12
+  offset: 1, 0
+  index: -1
+bowen4_4
+  rotate: false
+  xy: 613, 441
+  size: 5, 8
+  orig: 6, 9
+  offset: 0, 0
+  index: -1
+bowen5_1
+  rotate: false
+  xy: 580, 12
+  size: 24, 9
+  orig: 24, 11
+  offset: 0, 1
+  index: -1
+bowen5_2
+  rotate: false
+  xy: 592, 26
+  size: 24, 9
+  orig: 26, 10
+  offset: 1, 0
+  index: -1
+bowen5_3
+  rotate: true
+  xy: 613, 597
+  size: 22, 6
+  orig: 23, 7
+  offset: 0, 0
+  index: -1
+bowen5_4
+  rotate: true
+  xy: 613, 505
+  size: 20, 5
+  orig: 20, 6
+  offset: 0, 0
+  index: -1
+bowen5_5
+  rotate: true
+  xy: 613, 409
+  size: 15, 4
+  orig: 17, 6
+  offset: 2, 1
+  index: -1
+bowen6_1
+  rotate: true
+  xy: 602, 154
+  size: 25, 13
+  orig: 26, 13
+  offset: 1, 0
+  index: -1
+bowen6_2
+  rotate: true
+  xy: 602, 127
+  size: 25, 12
+  orig: 26, 12
+  offset: 0, 0
+  index: -1
+bowen6_3
+  rotate: false
+  xy: 567, 42
+  size: 25, 11
+  orig: 26, 11
+  offset: 1, 0
+  index: -1
+bowen6_4
+  rotate: true
+  xy: 567, 16
+  size: 24, 11
+  orig: 25, 12
+  offset: 1, 0
+  index: -1
+bowen6_5
+  rotate: true
+  xy: 549, 18
+  size: 21, 10
+  orig: 22, 10
+  offset: 1, 0
+  index: -1
+bowen6_6
+  rotate: false
+  xy: 613, 426
+  size: 5, 5
+  orig: 5, 5
+  offset: 0, 0
+  index: -1
+bowen7_1
+  rotate: true
+  xy: 580, 23
+  size: 17, 10
+  orig: 17, 10
+  offset: 0, 0
+  index: -1
+bowen7_2
+  rotate: true
+  xy: 606, 9
+  size: 15, 9
+  orig: 17, 10
+  offset: 1, 1
+  index: -1
+bowen7_3
+  rotate: true
+  xy: 613, 473
+  size: 12, 5
+  orig: 13, 6
+  offset: 0, 0
+  index: -1
+bowen7_4
+  rotate: true
+  xy: 613, 538
+  size: 12, 6
+  orig: 14, 6
+  offset: 1, 0
+  index: -1
+bowen7_5
+  rotate: true
+  xy: 613, 527
+  size: 9, 6
+  orig: 10, 6
+  offset: 0, 0
+  index: -1
+bowen7_6
+  rotate: true
+  xy: 613, 400
+  size: 7, 4
+  orig: 8, 5
+  offset: 1, 0
+  index: -1
+gangkou_po_ding
+  rotate: true
+  xy: 438, 389
+  size: 230, 173
+  orig: 230, 173
+  offset: 0, 0
+  index: -1
+gangkou_po_dizuo1
+  rotate: false
+  xy: 2, 129
+  size: 428, 232
+  orig: 428, 233
+  offset: 0, 0
+  index: -1
+gangkou_po_qizi
+  rotate: false
+  xy: 549, 55
+  size: 46, 70
+  orig: 46, 70
+  offset: 0, 0
+  index: -1
+gangkou_xin_deng
+  rotate: false
+  xy: 2, 16
+  size: 113, 111
+  orig: 113, 111
+  offset: 0, 0
+  index: -1
+gangkou_xin_dengguang2
+  rotate: false
+  xy: 432, 20
+  size: 115, 115
+  orig: 125, 125
+  offset: 5, 5
+  index: -1
+gangkou_xin_ding
+  rotate: true
+  xy: 438, 137
+  size: 250, 162
+  orig: 250, 162
+  offset: 0, 0
+  index: -1
+gangkou_xin_dizuo1
+  rotate: false
+  xy: 2, 363
+  size: 434, 256
+  orig: 434, 256
+  offset: 0, 0
+  index: -1
+gangkou_xin_ganzi
+  rotate: false
+  xy: 197, 84
+  size: 90, 43
+  orig: 90, 43
+  offset: 0, 0
+  index: -1
+gangkou_xin_qizi
+  rotate: true
+  xy: 117, 50
+  size: 77, 78
+  orig: 77, 78
+  offset: 0, 0
+  index: -1
+huode_xian
+  rotate: true
+  xy: 289, 104
+  size: 23, 79
+  orig: 26, 82
+  offset: 1, 3
+  index: -1

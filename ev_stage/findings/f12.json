@@ -1,0 +1,1 @@
+{"statement":"script分包(V1MMWX加密,8216379B,sha256 96b9a444...d88)按主包同法解密成功:18字节头,fileCount=2,内含config.c68b8.json与game.js(8216003B,全部游戏业务逻辑)","confidence":"observed","evidence_ids":["ev_110eb1f9ee2f7da14d72ca67da09532ef3425038c404df8caabc6e404dc7340f","ev_d553f14573c75537d6fe015e6fd329de47af880f8906e8216d486cf2378ce7b1"]}

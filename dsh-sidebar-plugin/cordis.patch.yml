@@ -1,0 +1,3 @@
+- insert:
+    - id: sidebar-entry-plugin
+      name: '@local/sidebar-entry-plugin'

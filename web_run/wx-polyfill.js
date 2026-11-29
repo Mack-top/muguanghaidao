@@ -1,0 +1,607 @@
+/* wx polyfill for Cocos wechatgame build running in a browser.
+ * Only implements the surface the engine + game bundle actually touch.
+ * This is a local research harness: login returns a fake code on purpose,
+ * so the game is expected to stop at the server-authoritative login wall.
+ */
+(function (global) {
+  'use strict';
+
+  // ---------- 演示诊断：抓未处理异常，定位静默失败 ----------
+  try {
+    global.addEventListener('error', function (e) {
+      console.log('[wx-polyfill][ONERROR]', e && e.message, e && e.filename, e && e.lineno);
+    });
+    global.addEventListener('unhandledrejection', function (e) {
+      var r = e && e.reason;
+      console.log('[wx-polyfill][REJECTION]', r && (r.stack || r.message || r));
+    });
+  } catch (e) {}
+
+  // ---------- protect native WebAssembly ----------
+  // Emscripten bundles in wechatgame builds declare a local `WebAssembly`
+  // that leaks to global scope and breaks other wasm modules. Freeze it.
+  if (!global.__nativeWebAssembly) global.__nativeWebAssembly = global.WebAssembly;
+  var _wasm = global.__nativeWebAssembly;
+  try {
+    Object.defineProperty(global, 'WebAssembly', {
+      configurable: false,
+      get: function () { return _wasm; },
+      set: function (v) {
+        // Ignore writes from Emscripten bundles; keep the native WebAssembly.
+        if (v && typeof v.instantiate === 'function') _wasm = v;
+      }
+    });
+  } catch (e) { console.warn('[wx-polyfill] could not guard WebAssembly:', e.message); }
+
+  // ---------- WXWebAssembly shim ----------
+  // wechatgame adapter does: CCWebAssembly = WebAssembly = WXWebAssembly.
+  // WXWebAssembly is a WeChat-only API that instantiates a wasm from a FILE PATH.
+  // In the browser CCWebAssembly would be undefined -> ND() throws
+  // "Cannot read properties of undefined (reading 'instantiate')", Spine wasm
+  // init never completes and R1.SkeletonInstance is never assigned.
+  // Provide a shim: path strings are fetched and handed to native WebAssembly;
+  // ArrayBuffers/Modules pass straight through.
+  var nativeWasm = global.__nativeWebAssembly;
+  var WXWebAssembly = {
+    instantiate: function (src, imports) {
+      if (typeof src === 'string') {
+        var url = src.charAt(0) === '/' ? src : ('cocos-js/' + src.replace(/^cocos-js\//, ''));
+        return fetch(url).then(function (r) {
+          if (!r.ok) throw new Error('wasm fetch ' + r.status + ': ' + url);
+          return r.arrayBuffer();
+        }).then(function (buf) {
+          return nativeWasm.instantiate(buf, imports);
+        });
+      }
+      return nativeWasm.instantiate(src, imports);
+    }
+  };
+  // Expose native methods (Module, Memory, instantiateStreaming, etc.) too.
+  Object.keys(nativeWasm || {}).forEach(function (k) {
+    if (!(k in WXWebAssembly)) {
+      try { WXWebAssembly[k] = nativeWasm[k]; } catch (e) {}
+    }
+  });
+  global.WXWebAssembly = WXWebAssembly;
+
+  // ---------- module system (WeChat injects define/require) ----------
+  var modules = {};
+  var cache = {};
+  function normalize(id) {
+    id = String(id);
+    if (id.charAt(0) === '.') id = id.replace(/^(\.\/|\.\.\/)+/, '');
+    if (!/\.js$/.test(id)) id += '.js';
+    return id;
+  }
+  global.define = function (id, factory) {
+    modules[normalize(id)] = factory;
+  };
+  global.__modules = modules;
+  function doRequire(id) {
+    var key = normalize(id);
+    if (cache[key]) return cache[key].exports;
+    var factory = modules[key];
+    if (!factory) {
+      // last-resort: unique suffix match (bundle-internal relative paths)
+      var hits = Object.keys(modules).filter(function (k) {
+        return k === key || k.slice(-key.length) === key || key.slice(-k.length) === k;
+      });
+      if (hits.length === 1) key = hits[0];
+      else {
+        var base = key.replace(/^.*\//, '');
+        hits = Object.keys(modules).filter(function (k) { return k.replace(/^.*\//, '') === base; });
+        if (hits.length) key = hits[0];
+      }
+      factory = modules[key];
+    }
+    if (!factory) {
+      console.warn('[wx-polyfill] missing module:', id, '->', key);
+      return {};
+    }
+    var mod = { exports: {} };
+    cache[key] = mod;
+    try {
+      factory(doRequire, mod, mod.exports);
+    } catch (e) {
+      console.error('[wx-polyfill] factory error in', key, e);
+      throw e;
+    }
+    return mod.exports;
+  }
+  global.require = doRequire;
+  global.__wxRequire = doRequire;
+  global.GameGlobal = global;
+  global.getApp = function () { return {}; };
+  global.__isAdapterInjected = true;
+
+  // ---------- canvas ----------
+  var mainCanvas = null;
+  function ensureCanvas() {
+    if (mainCanvas) return mainCanvas;
+    mainCanvas = document.getElementById('gameCanvas');
+    if (!mainCanvas) {
+      mainCanvas = document.createElement('canvas');
+      mainCanvas.id = 'gameCanvas';
+      document.body.appendChild(mainCanvas);
+    }
+    return mainCanvas;
+  }
+  global.screencanvas = ensureCanvas();
+  global.canvas = global.screencanvas;
+
+  // ---------- system info ----------
+  function sysInfo() {
+    var c = ensureCanvas();
+    var w = global.innerWidth || 750;
+    var h = global.innerHeight || 1334;
+    return {
+      platform: 'devtools', system: 'Windows', language: 'zh_CN',
+      screenWidth: w, screenHeight: h, windowWidth: w, windowHeight: h,
+      pixelRatio: global.devicePixelRatio || 1,
+      devicePixelRatio: global.devicePixelRatio || 1,
+      safeArea: { top: 0, bottom: h, left: 0, right: w, height: h, width: w },
+      brand: 'devtools', model: 'web', version: '8.0.0',
+      SDKVersion: '3.18.1', hostName: 'WeChat', benchmarkLevel: 10,
+      batteryLevel: 100, wifiSignalStrength: -50,
+      appName: '暮光海岛-Web研究环境', appVersion: '1.0.0'
+    };
+  }
+
+  // ---------- storage ----------
+  var store = {};
+  try {
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      store[k] = localStorage.getItem(k);
+    }
+  } catch (e) {}
+  function saveStore() {
+    try { localStorage.setItem('__twilight_webstore', JSON.stringify(store)); } catch (e) {}
+  }
+
+  // ---------- network ----------
+  var DEMO_MODE = true;   // 离线演示模式：拦截登录，注入模拟会话，用于 Web 功能验收
+  function httpRequest(opts) {
+    opts = opts || {};
+    var url = opts.url || '';
+    var method = (opts.method || 'GET').toUpperCase();
+    var task = { abort: function () { if (xhr) xhr.abort(); } };
+    var xhr = null;
+
+    // ===== 离线演示：平台登录（游戏账号服）注入模拟会话 =====
+    if (DEMO_MODE && /\/api\/client\/login/.test(url)) {
+      console.log('[wx-polyfill][DEMO] 拦截平台登录 /api/client/login -> 注入游戏会话');
+      var mockGame = {
+        err_code: 0, errmsg: '',
+        data: {
+          user: { uid: 100001, openId: 'mock_openid_100001', nickName: '验收账号', avatar: '' },
+          token: 'mock_game_token_100001', expireMs: 86400000
+        }
+      };
+      setTimeout(function () {
+        var r2 = { statusCode: 200, data: mockGame, header: {}, errMsg: 'request:ok' };
+        opts.success && opts.success(r2);
+        opts.complete && opts.complete(r2);
+      }, 80);
+      return task;
+    }
+
+    // ===== 离线演示：登录接口直接返回模拟会话 =====
+    if (DEMO_MODE && /\/wx\/authorized/.test(url)) {
+      console.log('[wx-polyfill][DEMO] 拦截登录请求 -> 注入模拟会话');
+      var mockLogin = {
+        error_code: 0, error_message: '',
+        data: {
+          authInfo: {
+            uid: 100001, is_new: 0, is_reactive_user: 0, platform: 'wx',
+            ad_open: false, openId: 'mock_openid_100001',
+            access_token: 'mock_access_token_100001', username: '验收账号',
+            is_bind_phone: 1
+          },
+          payInfo: {}, videoInfo: {}
+        }
+      };
+      setTimeout(function () {
+        var res = { statusCode: 200, data: mockLogin, header: {}, errMsg: 'request:ok' };
+        opts.success && opts.success(res);
+        opts.complete && opts.complete(res);
+      }, 100);
+      return task;
+    }
+    setTimeout(function () {
+      try {
+        xhr = new XMLHttpRequest();
+        xhr.open(method, url, true);
+        xhr.timeout = opts.timeout || 30000;
+        var headers = opts.header || opts.headers || {};
+        Object.keys(headers).forEach(function (h) {
+          try { xhr.setRequestHeader(h, headers[h]); } catch (e) {}
+        });
+        if (opts.dataType === 'json' || (opts.data && typeof opts.data === 'object')) {
+          try { xhr.setRequestHeader('Content-Type', 'application/json'); } catch (e) {}
+        }
+        xhr.onreadystatechange = function () {
+          if (xhr.readyState !== 4) return;
+          var data = xhr.responseText;
+          try { data = JSON.parse(data); } catch (e) {}
+          var res = { statusCode: xhr.status, data: data, header: {}, errMsg: 'request:ok' };
+          try {
+            xhr.getAllResponseHeaders().split(/\r?\n/).forEach(function (line) {
+              var p = line.split(':'); if (p.length > 1) res.header[p[0].trim().toLowerCase()] = p.slice(1).join(':').trim();
+            });
+          } catch (e) {}
+          if (xhr.status >= 200 && xhr.status < 300) opts.success && opts.success(res);
+          else opts.fail && opts.fail({ errMsg: 'request:fail status ' + xhr.status });
+          opts.complete && opts.complete(res);
+        };
+        xhr.onerror = function () {
+          var err = { errMsg: 'request:fail' };
+          opts.fail && opts.fail(err); opts.complete && opts.complete(err);
+        };
+        xhr.ontimeout = function () {
+          var err = { errMsg: 'request:timeout' };
+          opts.fail && opts.fail(err); opts.complete && opts.complete(err);
+        };
+        var body = opts.data;
+        if (body && typeof body === 'object') body = JSON.stringify(body);
+        xhr.send(body || null);
+      } catch (e) {
+        opts.fail && opts.fail({ errMsg: String(e) });
+      }
+    }, 0);
+    return task;
+  }
+
+  function wsConnect(opts) {
+    var url = opts.url;
+    console.log('[wx-polyfill][WS] connect ->', url);
+    var protocols = opts.protocols || opts.protocol;
+    var sock;
+    try { sock = protocols ? new WebSocket(url, protocols) : new WebSocket(url); }
+    catch (e) { console.log('[wx-polyfill][WS] create failed', String(e)); opts.fail && opts.fail({ errMsg: String(e) }); return { send: noop, close: noop, onOpen: noop, onMessage: noop, onClose: noop, onError: noop }; }
+    sock.binaryType = 'arraybuffer';
+    var cbsO = [], cbsM = [], cbsC = [], cbsE = [];
+    var task = {
+      send: function (d) { console.log('[wx-polyfill][WS] send', typeof d, d && (d.byteLength || d.length)); try { sock.send(d); } catch (e) { console.log('[wx-polyfill][WS] send err', String(e)); } },
+      close: function (c, r) { try { sock.close(c, r); } catch (e) {} },
+      onOpen: function (cb) { cbsO.push(cb); },
+      onMessage: function (cb) { cbsM.push(cb); },
+      onClose: function (cb) { cbsC.push(cb); },
+      onError: function (cb) { cbsE.push(cb); },
+      get readyState() { return sock.readyState; }
+    };
+    function fire(list, arg) { list.forEach(function (f) { try { f(arg); } catch (e) { console.log('[wx-polyfill][WS] cb err', String(e)); } }); }
+    sock.onopen = function () { console.log('[wx-polyfill][WS] OPEN'); opts.success && opts.success({ errMsg: 'connectSocket:ok' }); fire(cbsO, {}); };
+    sock.onmessage = function (e) { var d = e.data; console.log('[wx-polyfill][WS] recv', typeof d, d && (d.byteLength || d.length)); opts.onMessage && opts.onMessage({ data: d }); fire(cbsM, { data: d }); };
+    sock.onerror = function () { console.log('[wx-polyfill][WS] ERROR'); opts.fail && opts.fail({ errMsg: 'connectSocket:fail' }); fire(cbsE, {}); };
+    sock.onclose = function (e) { console.log('[wx-polyfill][WS] CLOSE', e.code, e.reason); opts.onClose && opts.onClose({ code: e.code, reason: e.reason }); fire(cbsC, { code: e.code, reason: e.reason }); };
+    return task;
+  }
+
+  // ---------- subpackage loader ----------
+  // In the browser all bundles are already on disk; loading a subpackage
+  // means fetching its game.js and executing it in this same JS context.
+  var loadedSubpkgs = {};
+  function loadSubpackage(opts) {
+    var name = opts.name || opts.subpackage || 'script';
+    var url = 'subpackages/' + name + '/game.js';
+    if (loadedSubpkgs[name]) { opts.success && opts.success({}); return; }
+    fetch(url).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status + ' for ' + url);
+      return r.text();
+    }).then(function (code) {
+      try {
+        (0, eval)(code);
+        // WeChat runs the subpackage game.js entry at load time, which executes
+        // the define() factory containing all System.register() calls. Calling
+        // require() here runs that factory so the modules land in SystemJS's
+        // registry before the engine calls loadBundle() -> System.import().
+        try {
+          doRequire('subpackages/' + name + '/game.js');
+        } catch (e) {
+          // The entry may self-require or throw on game bootstrap; registrations
+          // still happen at factory execution, so treat as non-fatal.
+          console.warn('[wx-polyfill] subpackage entry factory threw (non-fatal):', e && e.message || e);
+        }
+        loadedSubpkgs[name] = true;
+        var reg = (global.System && (global.System.registerRegistry || global.System.registry)) || {};
+        console.log('[wx-polyfill] subpackage evaluated OK, System modules registered:', Object.keys(reg).length);
+        opts.success && opts.success({});
+      } catch (e) {
+        console.error('[wx-polyfill] subpackage eval ERROR:', e && e.stack || e);
+        opts.fail && opts.fail({ errMsg: String(e) });
+      }
+    }).catch(function (e) {
+      console.error('[wx-polyfill] loadSubpackage failed:', e && e.stack || e);
+      opts.fail && opts.fail({ errMsg: String(e) });
+    });
+  }
+
+  // ---------- file system (used by engine-adapter) ----------
+  // Persistent paths (wxfile://usr/...) live in a memory map so no fake CORS URL is hit.
+  var vfs = {};
+  function isVirtualPath(p) { return /^(wxfile|wxfs|http:\/\/usr|https:\/\/usr):\/\//.test(String(p)); }
+  function vfsRead(path, encoding) {
+    var v = vfs[path];
+    if (v === undefined) return encoding ? '' : new ArrayBuffer(0);
+    return encoding ? v : strToArrayBuffer(v);
+  }
+  function strToArrayBuffer(s) {
+    var b = new Uint8Array(s.length);
+    for (var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i) & 0xff;
+    return b.buffer;
+  }
+  function strFromArrayBuffer(buf) {
+    var u = new Uint8Array(buf), out = '';
+    for (var i = 0; i < u.length; i++) out += String.fromCharCode(u[i]);
+    return out;
+  }
+  var fs = {
+    access: function (o) { o && o.success && o.success(); },
+    readFile: function (o) {
+      var p = o.filePath, enc = o.encoding;
+      if (isVirtualPath(p)) { o.success && o.success({ data: vfsRead(p, enc === 'utf8' || enc === 'utf-8') }); return; }
+      fetch(p).then(function (r) { return (enc === 'utf8' || enc === 'utf-8') ? r.text() : r.arrayBuffer(); })
+        .then(function (d) { o.success && o.success({ data: d }); })
+        .catch(function (e) { o.fail && o.fail({ errMsg: String(e) }); });
+    },
+    readFileSync: function (path, encoding) {
+      var wantText = (encoding === 'utf8' || encoding === 'utf-8');
+      if (isVirtualPath(path)) return vfsRead(path, wantText);
+      if (wantText || !encoding) {
+        var text = syncFetch(path);
+        return text === null ? '' : text;
+      }
+      var buf = syncFetch(path, 'arraybuffer');
+      return buf === null ? new ArrayBuffer(0) : buf;
+    },
+    copyFile: function (o) {
+      if (o && isVirtualPath(o.destPath)) vfs[o.destPath] = vfs[o.srcPath] !== undefined ? vfs[o.srcPath] : '';
+      o && o.success && o.success();
+    },
+    writeFile: function (o) { if (isVirtualPath(o.filePath)) vfs[o.filePath] = String(o.data || ''); o && o.success && o.success(); },
+    writeFileSync: function (p, data) { if (isVirtualPath(p)) vfs[p] = String(data || ''); },
+    saveFile: function (o) { o && o.success && o.success({ savedFilePath: o.tempFilePath }); },
+    getSavedFileList: function (o) { o && o.success && o.success({ fileList: [] }); },
+    mkdir: function (o) { o && o.success && o.success(); },
+    mkdirSync: function () {},
+    readdir: function (o) { o && o.success && o.success({ files: Object.keys(vfs) }); },
+    stat: function (o) { o && o.success && o.success({ stats: { size: 0 } }); },
+    unlink: function (o) { o && o.success && o.success(); }
+  };
+
+  // ---------- assemble wx ----------
+  var noop = function () {};
+  var successNoop = function (o) { o && o.success && o.success({}); };
+  var wx = {
+    env: { USER_DATA_PATH: 'wxfile://usr', SDKVersion: '3.18.1' },
+    getSystemInfoSync: sysInfo,
+    getSystemInfo: function (o) { o && o.success && o.success(sysInfo()); },
+    getAppBaseInfo: sysInfo,
+    getDeviceInfo: sysInfo,
+    getWindowInfo: sysInfo,
+    getEnterOptionsSync: function () { return { scene: 1001, query: {}, referrerInfo: {}, apiCategory: 'game' }; },
+    getLaunchOptionsSync: function () { return { scene: 1001, query: {}, referrerInfo: {}, path: '' }; },
+    getAccountInfoSync: function () { return { miniProgram: { appId: 'wx40672c6f884bb771', envVersion: 'develop' } }; },
+
+    createCanvas: ensureCanvas,
+    createImage: function () { return new Image(); },
+    createInnerAudioContext: function () {
+      var a = new Audio();
+      return {
+        src: '', autoplay: false, loop: false, volume: 1, duration: 0, currentTime: 0, paused: true,
+        play: function () { return a.play(); }, pause: function () { a.pause(); },
+        stop: function () { a.pause(); a.currentTime = 0; },
+        destroy: function () { a.pause(); },
+        onCanplay: function (cb) { a.addEventListener('canplay', cb); },
+        onError: function (cb) { a.addEventListener('error', cb); },
+        onEnded: function (cb) { a.addEventListener('ended', cb); },
+        onPlay: noop, onPause: noop, onStop: noop, onTimeUpdate: noop,
+        offCanplay: noop, offError: noop, offEnded: noop
+      };
+    },
+
+    getStorageSync: function (k) { return store[k] !== undefined ? store[k] : ''; },
+    setStorageSync: function (k, v) { store[k] = v; saveStore(); },
+    removeStorageSync: function (k) { delete store[k]; saveStore(); },
+    clearStorageSync: function () { store = {}; saveStore(); },
+    getStorageInfoSync: function () { return { keys: Object.keys(store), currentSize: 0, limitSize: 10240 }; },
+    getStorage: function (o) { o && o.success && o.success({ data: store[o.key] }); },
+    setStorage: function (o) { wx.setStorageSync(o.key, o.data); o && o.success && o.success(); },
+
+    request: httpRequest,
+    connectSocket: wsConnect,
+    downloadFile: function (o) {
+      var progressCbs = [];
+      var req = httpRequest({ url: o.url, success: function (res) {
+        o.success && o.success({ tempFilePath: o.url, statusCode: res.statusCode, data: res.data });
+      }, fail: o.fail, complete: o.complete });
+      req.onProgressUpdate = function (cb) { if (cb) progressCbs.push(cb); return req; };
+      req.offProgressUpdate = function (cb) {
+        if (!cb) progressCbs.length = 0;
+        else { var i = progressCbs.indexOf(cb); if (i >= 0) progressCbs.splice(i, 1); }
+      };
+      return req;
+    },
+    uploadFile: function (o) { o && o.success && o.success({ data: '{}', statusCode: 200 }); },
+    saveFile: function (o) {
+      if (o && o.filePath && isVirtualPath(o.filePath)) vfs[o.filePath] = vfs[o.tempFilePath] || '';
+      o && o.success && o.success({ savedFilePath: o.filePath || o.tempFilePath });
+    },
+    copyFile: function (o) {
+      if (o && isVirtualPath(o.destPath)) vfs[o.destPath] = vfs[o.srcPath] !== undefined ? vfs[o.srcPath] : '';
+      o && o.success && o.success();
+    },
+    getFileSystemManager: function () { return fs; },
+    loadSubpackage: loadSubpackage,
+
+    // Lifecycle / input: forward DOM events so engine input works
+    onShow: function (cb) { global.addEventListener('focus', cb); },
+    offShow: noop,
+    onHide: function (cb) { global.addEventListener('blur', cb); },
+    offHide: noop,
+    onAppShow: function (cb) { global.addEventListener('focus', cb); },
+    onAppHide: function (cb) { global.addEventListener('blur', cb); },
+    onTouchStart: noop, onTouchMove: noop, onTouchEnd: noop, onTouchCancel: noop,
+    offTouchStart: noop, offTouchMove: noop, offTouchEnd: noop, offTouchCancel: noop,
+    onMouseDown: noop, onMouseMove: noop, onMouseUp: noop, onWheel: noop,
+    offMouseDown: noop, offMouseMove: noop, offMouseUp: noop, offWheel: noop,
+    onKeyDown: noop, onKeyUp: noop, offKeyDown: noop, offKeyUp: noop,
+    onAccelerometerChange: noop, offAccelerometerChange: noop,
+    startAccelerometer: successNoop, stopAccelerometer: successNoop,
+    onDeviceOrientationChange: noop, offDeviceOrientationChange: noop,
+    onNetworkStatusChange: function (cb) { cb && cb({ isConnected: true, networkType: 'wifi' }); },
+    getNetworkType: function (o) { o && o.success && o.success({ networkType: 'wifi' }); },
+
+    // Social / ads / payment stubs — login is intentionally fake.
+    login: function (o) {
+      console.warn('[wx-polyfill] wx.login called — fake code (server will reject with 40029)');
+      o && o.success && o.success({ code: 'WEB_RESEARCH_FAKE_CODE', errMsg: 'login:ok' });
+    },
+    checkSession: successNoop,
+    getUserInfo: function (o) { o && o.success && o.success({ userInfo: { nickName: 'WebResearcher', avatarUrl: '' } }); },
+    getUserProfile: function (o) { o && o.success && o.success({ userInfo: { nickName: 'WebResearcher', avatarUrl: '' } }); },
+    authorize: successNoop,
+    requirePrivacyAuthorize: successNoop,
+    getSetting: function (o) { o && o.success && o.success({ authSetting: {} }); },
+    openSetting: successNoop,
+    showModal: function (o) { console.log('[wx.showModal]', o && o.title, o && o.content); o && o.success && o.success({ confirm: false, cancel: true }); },
+    showToast: function (o) { console.log('[wx.showToast]', o && o.title); o && o.success && o.success(); },
+    hideLoading: noop, showLoading: successNoop,
+    vibrateShort: noop, vibrateLong: noop,
+    setClipboardData: successNoop, getClipboardData: function (o) { o && o.success && o.success({ data: '' }); },
+    previewImage: successNoop, saveImageToPhotosAlbum: successNoop,
+    shareAppMessage: noop, onShareAppMessage: noop, offShareAppMessage: noop,
+    showShareMenu: successNoop, shareMessageToFriend: successNoop,
+    onShareMessageToFriend: noop, offShareMessageToFriend: noop,
+    onShareTimeline: noop, offShareTimeline: noop,
+    onAddToFavorites: noop, offAddToFavorites: noop,
+    getUpdateManager: function () { return { onCheckForUpdate: noop, onUpdateReady: noop, onUpdateFailed: noop, applyUpdate: noop }; },
+    getLogManager: function () { return { log: noop, info: noop, warn: noop, error: noop, debug: noop }; },
+    getRealtimeLogManager: function () { return { info: noop, warn: noop, error: noop, debug: noop, setFilterMsg: noop, addFilterMsg: noop }; },
+    createRewardedVideoAd: function () {
+      return { load: function () { return Promise.resolve(); }, show: function () { return Promise.resolve({ isEnded: true }); },
+        onLoad: noop, offLoad: noop, onPlay: noop, offPlay: noop,
+        onClose: noop, offClose: noop, onError: noop, offError: noop, destroy: noop };
+    },
+    createBannerAd: function () { return { show: noop, hide: noop, destroy: noop, onLoad: noop, offLoad: noop, onError: noop, offError: noop }; },
+    checkIsSupportMidasPayment: function (o) { o && o.success && o.success({ support: false }); },
+    requestMidasPayment: function (o) { console.warn('[wx-polyfill] midas payment stubbed'); o && o.fail && o.fail({ errMsg: 'requestMidasPayment:fail web' }); },
+    getOpenDataContext: function () { return { postMessage: noop }; },
+    getSharedCanvas: ensureCanvas,
+    createGameClubButton: function () { return { show: noop, hide: noop, destroy: noop, style: {} }; },
+    getGameClubData: successNoop,
+    navigateToMiniProgram: successNoop,
+    openCustomerServiceConversation: successNoop,
+    requestSubscribeMessage: successNoop,
+    getPhoneNumber: function (o) { o && o.fail && o.fail({ errMsg: 'getPhoneNumber:fail web' }); },
+    mmdInitSDK: noop, mmdAd: noop, mmdEvent: noop, mmdPay: noop,
+    openPage: noop, restartMiniProgram: noop,
+    getDirectAdStatusSync: function () { return { status: 0 }; },
+    onDirectAdStatusChange: noop, offDirectAdStatusChange: noop,
+    getGameRecorder: function () { return { start: noop, stop: noop, getGameRecorderShareButton: function () { return { show: noop, hide: noop }; } }; },
+    operateGameRecorderVideo: successNoop,
+    createGameRecorderShareButton: function () { return { show: noop, hide: noop, style: {} }; },
+    createUserInfoButton: function () { return { show: noop, hide: noop, destroy: noop, onTap: noop, style: {} }; },
+    chooseMedia: successNoop,
+    onInteractiveStorageModified: noop, offInteractiveStorageModified: noop,
+    onKeyboardInput: noop, offKeyboardInput: noop,
+    onKeyboardConfirm: noop, offKeyboardConfirm: noop,
+    onKeyboardComplete: noop, offKeyboardComplete: noop,
+    hideKeyboard: noop, showKeyboard: noop, updateKeyboard: noop,
+    getMenuButtonBoundingClientRect: function () { return { top: 0, left: 0, width: 80, height: 32, bottom: 32, right: 80 }; }
+  };
+  wx.onKeyboardInput = noop;
+
+  // Catch-all: any wx API not explicitly implemented becomes a safe noop
+  // that still fires success callbacks, so the engine never hard-crashes.
+  function tolerant(target) {
+    return new Proxy(target, {
+      get: function (obj, prop) {
+        if (prop in obj) return obj[prop];
+        if (typeof prop === 'symbol') return undefined;
+        return function (a, b, c) {
+          var cb = null;
+          if (a && typeof a.success === 'function') cb = a.success;
+          else if (typeof c === 'function') cb = c;
+          else if (typeof b === 'function') cb = b;
+          if (cb) { try { cb({}); } catch (e) {} }
+          return undefined;
+        };
+      }
+    });
+  }
+  global.wx = tolerant(wx);
+
+  // ---------- window.fsUtils (consumed by engine-adapter) ----------
+  function syncFetch(path, responseType) {
+    // Synchronous XHR is required because the Cocos engine calls read*Sync.
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', path, false);
+    if (responseType) xhr.responseType = responseType;
+    try { xhr.send(null); } catch (e) { return null; }
+    if (xhr.status >= 200 && xhr.status < 300 || xhr.status === 0) {
+      return responseType === 'arraybuffer' ? xhr.response : xhr.responseText;
+    }
+    return null;
+  }
+
+  global.fsUtils = tolerant({
+    fs: fs,
+    readFileSync: function (path, encoding) {
+      var wantText = (encoding === 'utf8' || encoding === 'utf-8');
+      if (isVirtualPath(path)) return vfsRead(path, wantText);
+      if (wantText || !encoding) {
+        var text = syncFetch(path);
+        return text === null ? '' : text;
+      }
+      var buf = syncFetch(path, 'arraybuffer');
+      return buf === null ? new ArrayBuffer(0) : buf;
+    },
+    readJsonSync: function (path) {
+      var text = isVirtualPath(path) ? vfsRead(path, true) : syncFetch(path);
+      if (text === null || text === '') return isVirtualPath(path) ? {} : new Error('readJsonSync failed: ' + path);
+      try { return JSON.parse(text); } catch (e) { return e; }
+    },
+    makeDirSync: function () {},
+    writeFileSync: function () {},
+    // engine-adapter destructures copyFile(srcPath, destPath, callback)
+    copyFile: function (src, dest, cb) {
+      if (isVirtualPath(dest)) vfs[dest] = vfs[src] !== undefined ? vfs[src] : '';
+      if (typeof cb === 'function') cb(null);
+      return true;
+    },
+    deleteFile: function (o) { o && o.success && o.success(); },
+    rmdirSync: function () {},
+    unzip: function (o) { o && o.success && o.success(); },
+    isOutOfStorage: function () { return false; },
+    // engine-adapter: downloadFile(url, destPath, headers, callback)
+    downloadFile: function (url, dest, headers, cb) {
+      if (typeof dest === 'function') { cb = dest; dest = null; }
+      else if (typeof headers === 'function') { cb = headers; headers = null; }
+      fetch(url).then(function (r) { return r.arrayBuffer(); })
+        .then(function (b) {
+          if (dest && isVirtualPath(dest)) vfs[dest] = strFromArrayBuffer(b);
+          cb && cb(null, b);
+        }).catch(function (e) { cb && cb(e); });
+    },
+    readText: function (path, cb) {
+      fetch(path).then(function (r) { return r.text(); })
+        .then(function (t) { cb && cb(null, t); }).catch(function (e) { cb && cb(e); });
+    },
+    readArrayBuffer: function (path, cb) {
+      fetch(path).then(function (r) { return r.arrayBuffer(); })
+        .then(function (b) { cb && cb(null, b); }).catch(function (e) { cb && cb(e); });
+    },
+    readJson: function (path, cb) {
+      fetch(path).then(function (r) { return r.json(); })
+        .then(function (j) { cb && cb(null, j); }).catch(function (e) { cb && cb(e); });
+    },
+    loadSubpackage: function (name, cb) { loadSubpackage({ name: name, success: function () { cb && cb(null); }, fail: function (e) { cb && cb(e); } }); },
+    getUserDataPath: function () { return 'wxfile://usr'; },
+    exists: function (path) { return true; },
+    writeFile: function (path, data, cb) { cb && cb(null); }
+  });
+
+  console.log('[wx-polyfill] ready; modules:', Object.keys(modules).length);
+})(window);

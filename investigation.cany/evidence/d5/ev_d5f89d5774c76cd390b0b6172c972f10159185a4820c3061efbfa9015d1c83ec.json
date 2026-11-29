@@ -1,0 +1,51 @@
+{
+  "id": "ev_d5f89d5774c76cd390b0b6172c972f10159185a4820c3061efbfa9015d1c83ec",
+  "subject": {
+    "kind": "unknown",
+    "sha256": "474a7dbae942cf144897624120d6325d086f7f2df3a368c0de8ed572019237da",
+    "name": "main_decrypted.wxapkg"
+  },
+  "operation": "core_target_triage",
+  "params": {
+    "path": "D:/Work/git_xiaoyouxi/暮光海岛/ev_stage/main_decrypted.wxapkg"
+  },
+  "result": {
+    "description": "A file we don't recognise yet",
+    "kind": "unknown",
+    "next_steps": [
+      {
+        "tool": "native_bytes_show",
+        "why": "look at the raw bytes"
+      },
+      {
+        "tool": "core_target_open",
+        "why": "reopen with format=raw-binary if it is machine code"
+      }
+    ],
+    "plain_english": "main_decrypted.wxapkg isn't a format we recognise yet.",
+    "recommended_toolsets": [
+      "core"
+    ],
+    "size": 3218493
+  },
+  "summary": "main_decrypted.wxapkg isn't a format we recognise yet.",
+  "confidence": "inferred",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "detected_by_content",
+      "message": "the kind is detected from the first bytes and, to break ties, the file name"
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [],
+  "links": []
+}

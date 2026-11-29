@@ -1,0 +1,1 @@
+{"statement":"解密后为新版wxapkg格式（18字节头：0xBE+ver=0+idxLen=3914+bodyLen=3214565+0xED+fileCount=53），条目[nameLen][name][offset][size]全部自洽，末条目offset+size==总长3218493，53个成员全部提取成功","confidence":"observed","evidence_ids":["ev_d5f89d5774c76cd390b0b6172c972f10159185a4820c3061efbfa9015d1c83ec"]}

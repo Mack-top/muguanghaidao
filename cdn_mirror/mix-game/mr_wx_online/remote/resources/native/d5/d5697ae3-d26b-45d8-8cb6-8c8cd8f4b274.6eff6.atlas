@@ -1,0 +1,104 @@
+
+breedbufficon.png
+size: 588,588
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+bgguang
+  rotate: false
+  xy: 2, 85
+  size: 210, 209
+  orig: 216, 217
+  offset: 3, 4
+  index: -1
+bgguangxian
+  rotate: false
+  xy: 2, 296
+  size: 94, 287
+  orig: 100, 295
+  offset: 3, 1
+  index: -1
+icon0
+  rotate: true
+  xy: 534, 450
+  size: 133, 31
+  orig: 135, 33
+  offset: 1, 1
+  index: -1
+icon1
+  rotate: true
+  xy: 346, 176
+  size: 234, 112
+  orig: 236, 114
+  offset: 1, 1
+  index: -1
+icon2
+  rotate: false
+  xy: 534, 420
+  size: 29, 28
+  orig: 29, 28
+  offset: 0, 0
+  index: -1
+mogu_shenti
+  rotate: false
+  xy: 319, 412
+  size: 213, 171
+  orig: 213, 171
+  offset: 0, 0
+  index: -1
+mogu_shentidi
+  rotate: false
+  xy: 98, 405
+  size: 219, 178
+  orig: 219, 178
+  offset: 0, 0
+  index: -1
+mogu_tou
+  rotate: true
+  xy: 460, 179
+  size: 231, 122
+  orig: 233, 124
+  offset: 1, 1
+  index: -1
+mogu_toudi
+  rotate: true
+  xy: 214, 162
+  size: 241, 130
+  orig: 243, 132
+  offset: 1, 1
+  index: -1
+mogu_yan1
+  rotate: true
+  xy: 181, 323
+  size: 80, 27
+  orig: 83, 29
+  offset: 1, 1
+  index: -1
+mogu_yan2
+  rotate: false
+  xy: 98, 376
+  size: 81, 27
+  orig: 83, 29
+  offset: 1, 1
+  index: -1
+mogu_youbi
+  rotate: true
+  xy: 387, 3
+  size: 171, 174
+  orig: 171, 174
+  offset: 0, 0
+  index: -1
+mogu_zui
+  rotate: false
+  xy: 98, 336
+  size: 69, 38
+  orig: 71, 40
+  offset: 1, 1
+  index: -1
+mogu_zuobi
+  rotate: false
+  xy: 214, 2
+  size: 171, 158
+  orig: 171, 158
+  offset: 0, 0
+  index: -1

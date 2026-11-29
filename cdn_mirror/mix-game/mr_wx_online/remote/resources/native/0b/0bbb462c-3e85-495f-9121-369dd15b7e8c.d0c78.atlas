@@ -1,0 +1,181 @@
+
+breakdown.png
+size: 386,262
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+dd1
+  rotate: false
+  xy: 125, 103
+  size: 18, 18
+  orig: 22, 22
+  offset: 2, 2
+  index: -1
+dd2
+  rotate: false
+  xy: 125, 83
+  size: 18, 18
+  orig: 22, 22
+  offset: 2, 2
+  index: -1
+dd3
+  rotate: false
+  xy: 125, 63
+  size: 18, 18
+  orig: 22, 22
+  offset: 2, 2
+  index: -1
+dd4
+  rotate: false
+  xy: 124, 12
+  size: 18, 18
+  orig: 22, 22
+  offset: 2, 2
+  index: -1
+dd5
+  rotate: false
+  xy: 324, 156
+  size: 18, 18
+  orig: 22, 22
+  offset: 2, 2
+  index: -1
+guang1
+  rotate: false
+  xy: 2, 147
+  size: 148, 113
+  orig: 148, 113
+  offset: 0, 0
+  index: -1
+guang2
+  rotate: false
+  xy: 152, 102
+  size: 106, 158
+  orig: 106, 158
+  offset: 0, 0
+  index: -1
+guangquan
+  rotate: false
+  xy: 2, 75
+  size: 121, 70
+  orig: 125, 74
+  offset: 2, 2
+  index: -1
+guangshu1
+  rotate: false
+  xy: 296, 50
+  size: 51, 56
+  orig: 54, 62
+  offset: 2, 0
+  index: -1
+guangshu2
+  rotate: true
+  xy: 296, 16
+  size: 32, 38
+  orig: 35, 42
+  offset: 0, 0
+  index: -1
+guangshu3
+  rotate: false
+  xy: 336, 17
+  size: 33, 31
+  orig: 34, 34
+  offset: 0, 0
+  index: -1
+guangshu4
+  rotate: true
+  xy: 338, 119
+  size: 35, 46
+  orig: 38, 52
+  offset: 3, 0
+  index: -1
+guangshu5
+  rotate: false
+  xy: 260, 108
+  size: 76, 44
+  orig: 77, 50
+  offset: 0, 0
+  index: -1
+jin
+  rotate: false
+  xy: 145, 16
+  size: 149, 84
+  orig: 149, 84
+  offset: 0, 0
+  index: -1
+jin1
+  rotate: false
+  xy: 2, 17
+  size: 109, 56
+  orig: 109, 58
+  offset: 0, 2
+  index: -1
+jin2
+  rotate: true
+  xy: 260, 154
+  size: 106, 62
+  orig: 106, 62
+  offset: 0, 0
+  index: -1
+jindu_light
+  rotate: true
+  xy: 349, 58
+  size: 59, 27
+  orig: 59, 27
+  offset: 0, 0
+  index: -1
+jindu_liudong
+  rotate: false
+  xy: 324, 176
+  size: 55, 84
+  orig: 55, 84
+  offset: 0, 0
+  index: -1
+line1
+  rotate: true
+  xy: 2, 3
+  size: 12, 59
+  orig: 14, 65
+  offset: 1, 3
+  index: -1
+line2
+  rotate: true
+  xy: 63, 3
+  size: 12, 59
+  orig: 14, 65
+  offset: 1, 3
+  index: -1
+line3
+  rotate: true
+  xy: 144, 2
+  size: 12, 59
+  orig: 14, 65
+  offset: 1, 3
+  index: -1
+line4
+  rotate: true
+  xy: 205, 2
+  size: 12, 59
+  orig: 14, 65
+  offset: 1, 3
+  index: -1
+line5
+  rotate: true
+  xy: 266, 2
+  size: 12, 59
+  orig: 14, 65
+  offset: 1, 3
+  index: -1
+pop
+  rotate: false
+  xy: 125, 123
+  size: 22, 22
+  orig: 22, 22
+  offset: 0, 0
+  index: -1
+white
+  rotate: false
+  xy: 113, 32
+  size: 29, 29
+  orig: 29, 29
+  offset: 0, 0
+  index: -1

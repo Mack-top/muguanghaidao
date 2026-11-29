@@ -1,0 +1,118 @@
+
+camp_lvup.png
+size: 384,516
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+chenggong2
+  rotate: true
+  xy: 309, 123
+  size: 389, 71
+  orig: 391, 73
+  offset: 1, 1
+  index: -1
+guangdian
+  rotate: false
+  xy: 320, 80
+  size: 41, 41
+  orig: 47, 46
+  offset: 3, 2
+  index: -1
+heitiao
+  rotate: true
+  xy: 2, 109
+  size: 403, 54
+  orig: 403, 54
+  offset: 0, 0
+  index: -1
+light
+  rotate: false
+  xy: 2, 3
+  size: 105, 104
+  orig: 114, 114
+  offset: 4, 4
+  index: -1
+lvup_baoguang
+  rotate: true
+  xy: 58, 182
+  size: 330, 249
+  orig: 358, 279
+  offset: 14, 15
+  index: -1
+lvup_caidai1
+  rotate: true
+  xy: 149, 12
+  size: 31, 33
+  orig: 33, 35
+  offset: 1, 1
+  index: -1
+lvup_caidai2
+  rotate: false
+  xy: 287, 7
+  size: 31, 42
+  orig: 33, 44
+  offset: 1, 1
+  index: -1
+lvup_caidai3
+  rotate: true
+  xy: 320, 2
+  size: 33, 38
+  orig: 35, 40
+  offset: 1, 1
+  index: -1
+lvup_caidai4
+  rotate: true
+  xy: 109, 10
+  size: 33, 38
+  orig: 35, 40
+  offset: 1, 1
+  index: -1
+lvup_caidai5
+  rotate: true
+  xy: 184, 12
+  size: 31, 33
+  orig: 33, 35
+  offset: 1, 1
+  index: -1
+lvup_xiaoxingxing3
+  rotate: false
+  xy: 247, 12
+  size: 38, 37
+  orig: 40, 40
+  offset: 1, 1
+  index: -1
+point1b
+  rotate: false
+  xy: 320, 37
+  size: 41, 41
+  orig: 47, 46
+  offset: 3, 2
+  index: -1
+white2
+  rotate: true
+  xy: 247, 51
+  size: 70, 71
+  orig: 72, 73
+  offset: 1, 1
+  index: -1
+xingxing
+  rotate: false
+  xy: 247, 136
+  size: 45, 44
+  orig: 50, 50
+  offset: 3, 3
+  index: -1
+xx
+  rotate: false
+  xy: 109, 45
+  size: 136, 135
+  orig: 148, 147
+  offset: 6, 6
+  index: -1
+zi3
+  rotate: false
+  xy: 58, 135
+  size: 45, 45
+  orig: 47, 47
+  offset: 1, 1
+  index: -1

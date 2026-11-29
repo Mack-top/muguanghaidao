@@ -1,0 +1,34 @@
+
+check.png
+size: 332,188
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+kuang
+  rotate: false
+  xy: 2, 131
+  size: 328, 55
+  orig: 330, 55
+  offset: 1, 0
+  index: -1
+point
+  rotate: false
+  xy: 253, 110
+  size: 18, 19
+  orig: 22, 23
+  offset: 2, 2
+  index: -1
+xx
+  rotate: false
+  xy: 132, 11
+  size: 119, 118
+  orig: 126, 126
+  offset: 4, 4
+  index: -1
+y2
+  rotate: false
+  xy: 2, 2
+  size: 128, 127
+  orig: 136, 137
+  offset: 4, 5
+  index: -1

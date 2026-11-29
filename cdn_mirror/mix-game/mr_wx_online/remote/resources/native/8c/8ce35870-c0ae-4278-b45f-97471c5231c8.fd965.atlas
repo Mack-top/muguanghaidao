@@ -1,0 +1,48 @@
+
+farmitem.png
+size: 250,250
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+guang
+  rotate: true
+  xy: 2, 5
+  size: 105, 120
+  orig: 131, 141
+  offset: 13, 5
+  index: -1
+l
+  rotate: false
+  xy: 230, 30
+  size: 9, 218
+  orig: 13, 229
+  offset: 2, 5
+  index: -1
+light
+  rotate: true
+  xy: 124, 5
+  size: 105, 104
+  orig: 114, 114
+  offset: 4, 4
+  index: -1
+point1
+  rotate: false
+  xy: 140, 207
+  size: 41, 41
+  orig: 47, 46
+  offset: 3, 2
+  index: -1
+star04
+  rotate: false
+  xy: 230, 2
+  size: 16, 26
+  orig: 26, 26
+  offset: 5, 0
+  index: -1
+white2
+  rotate: false
+  xy: 2, 112
+  size: 136, 136
+  orig: 136, 136
+  offset: 0, 0
+  index: -1

@@ -1,0 +1,41 @@
+
+rope_01.png
+size: 588,588
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+lacai_shengzi4
+  rotate: true
+  xy: 55, 398
+  size: 185, 55
+  orig: 190, 67
+  offset: 4, 12
+  index: -1
+shengzi3
+  rotate: false
+  xy: 2, 122
+  size: 51, 461
+  orig: 159, 489
+  offset: 65, 0
+  index: -1
+xiaoshiyan_01
+  rotate: true
+  xy: 55, 249
+  size: 50, 44
+  orig: 53, 47
+  offset: 1, 1
+  index: -1
+xiaoshiyan_02
+  rotate: true
+  xy: 55, 301
+  size: 95, 71
+  orig: 97, 73
+  offset: 1, 1
+  index: -1
+xiaoshiyan_03
+  rotate: false
+  xy: 2, 2
+  size: 111, 118
+  orig: 111, 118
+  offset: 0, 0
+  index: -1

@@ -1,0 +1,160 @@
+
+fatbird.png
+size: 666,666
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+feiniao_chibang1
+  rotate: true
+  xy: 200, 308
+  size: 158, 184
+  orig: 158, 184
+  offset: 0, 0
+  index: -1
+feiniao_chibang2
+  rotate: true
+  xy: 386, 360
+  size: 106, 179
+  orig: 106, 180
+  offset: 0, 1
+  index: -1
+feiniao_daizi1
+  rotate: false
+  xy: 2, 274
+  size: 196, 390
+  orig: 196, 390
+  offset: 0, 0
+  index: -1
+feiniao_daizi2
+  rotate: true
+  xy: 200, 468
+  size: 196, 385
+  orig: 196, 385
+  offset: 0, 0
+  index: -1
+feiniao_daiziguang
+  rotate: false
+  xy: 266, 6
+  size: 300, 300
+  orig: 306, 306
+  offset: 3, 3
+  index: -1
+feiniao_hanzhu1
+  rotate: false
+  xy: 110, 7
+  size: 12, 12
+  orig: 14, 14
+  offset: 1, 1
+  index: -1
+feiniao_hanzhu2
+  rotate: true
+  xy: 91, 3
+  size: 16, 17
+  orig: 18, 19
+  offset: 1, 1
+  index: -1
+feiniao_hanzhu3
+  rotate: false
+  xy: 72, 2
+  size: 17, 17
+  orig: 19, 18
+  offset: 1, 1
+  index: -1
+feiniao_hanzhu5
+  rotate: false
+  xy: 476, 312
+  size: 50, 46
+  orig: 52, 48
+  offset: 1, 1
+  index: -1
+feiniao_mao1
+  rotate: true
+  xy: 386, 311
+  size: 47, 88
+  orig: 47, 88
+  offset: 0, 0
+  index: -1
+feiniao_mao2
+  rotate: true
+  xy: 2, 3
+  size: 16, 46
+  orig: 16, 46
+  offset: 0, 0
+  index: -1
+feiniao_mao3
+  rotate: false
+  xy: 568, 205
+  size: 58, 111
+  orig: 58, 112
+  offset: 0, 1
+  index: -1
+feiniao_mao4
+  rotate: true
+  xy: 587, 470
+  size: 78, 38
+  orig: 78, 38
+  offset: 0, 0
+  index: -1
+feiniao_shenti
+  rotate: false
+  xy: 2, 21
+  size: 262, 251
+  orig: 268, 251
+  offset: 0, 0
+  index: -1
+feiniao_toumao
+  rotate: false
+  xy: 567, 318
+  size: 75, 52
+  orig: 75, 52
+  offset: 0, 0
+  index: -1
+feiniao_wei
+  rotate: true
+  xy: 587, 550
+  size: 114, 76
+  orig: 114, 76
+  offset: 0, 0
+  index: -1
+feiniao_xiong1
+  rotate: false
+  xy: 567, 372
+  size: 82, 94
+  orig: 82, 94
+  offset: 0, 0
+  index: -1
+feiniao_yan1
+  rotate: true
+  xy: 236, 278
+  size: 28, 16
+  orig: 31, 19
+  offset: 1, 2
+  index: -1
+feiniao_yan2
+  rotate: true
+  xy: 200, 275
+  size: 31, 34
+  orig: 33, 36
+  offset: 1, 1
+  index: -1
+feiniao_zhuazi
+  rotate: false
+  xy: 568, 159
+  size: 44, 44
+  orig: 46, 46
+  offset: 1, 1
+  index: -1
+feiniao_zui1
+  rotate: true
+  xy: 528, 321
+  size: 37, 30
+  orig: 39, 32
+  offset: 1, 1
+  index: -1
+feiniao_zui2
+  rotate: true
+  xy: 50, 2
+  size: 17, 20
+  orig: 19, 22
+  offset: 1, 1
+  index: -1

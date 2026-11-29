@@ -1,0 +1,41 @@
+
+order.png
+size: 386,386
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+page1a
+  rotate: false
+  xy: 2, 182
+  size: 178, 202
+  orig: 178, 202
+  offset: 0, 0
+  index: -1
+page2a
+  rotate: false
+  xy: 182, 182
+  size: 178, 202
+  orig: 178, 202
+  offset: 0, 0
+  index: -1
+page3a
+  rotate: true
+  xy: 2, 2
+  size: 178, 202
+  orig: 178, 202
+  offset: 0, 0
+  index: -1
+page_a
+  rotate: true
+  xy: 206, 29
+  size: 71, 117
+  orig: 73, 117
+  offset: 0, 0
+  index: -1
+page_b
+  rotate: false
+  xy: 206, 102
+  size: 137, 78
+  orig: 146, 87
+  offset: 4, 6
+  index: -1

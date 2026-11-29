@@ -1,0 +1,13 @@
+{
+  "id": "unk_41842f450e1ecd0a",
+  "revision": 1,
+  "question": "script分包(c68b8)完整内容（全部游戏玩法代码）",
+  "severity": "high",
+  "domain": "general",
+  "status": "open",
+  "probes": [
+    "微信客户端打开游戏进入主场景后从radium缓存提取新wxapkg，解密方法同本调查"
+  ],
+  "evidence_for": [],
+  "evidence_against": []
+}

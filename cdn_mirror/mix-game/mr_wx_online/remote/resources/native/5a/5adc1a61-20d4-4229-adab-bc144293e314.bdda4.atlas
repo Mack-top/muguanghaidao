@@ -1,0 +1,132 @@
+
+breed_multiple.png
+size: 472,472
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+guangqiu
+  rotate: false
+  xy: 2, 238
+  size: 132, 132
+  orig: 142, 142
+  offset: 5, 5
+  index: -1
+mxiaomogushen1
+  rotate: false
+  xy: 2, 2
+  size: 67, 65
+  orig: 69, 66
+  offset: 1, 1
+  index: -1
+mxiaomogushen2
+  rotate: false
+  xy: 308, 405
+  size: 67, 65
+  orig: 69, 66
+  offset: 1, 1
+  index: -1
+mxiaomogushen3
+  rotate: true
+  xy: 377, 403
+  size: 67, 65
+  orig: 69, 66
+  offset: 1, 1
+  index: -1
+mxiaomogushen4
+  rotate: true
+  xy: 308, 336
+  size: 67, 65
+  orig: 69, 66
+  offset: 1, 1
+  index: -1
+mxiaomogushen5
+  rotate: false
+  xy: 375, 336
+  size: 67, 65
+  orig: 69, 66
+  offset: 1, 1
+  index: -1
+mxiaomogushen6
+  rotate: true
+  xy: 405, 267
+  size: 67, 65
+  orig: 69, 66
+  offset: 1, 1
+  index: -1
+mxiaomogutou1
+  rotate: false
+  xy: 2, 372
+  size: 167, 98
+  orig: 169, 100
+  offset: 1, 1
+  index: -1
+mxiaomogutou2
+  rotate: false
+  xy: 136, 234
+  size: 167, 98
+  orig: 169, 100
+  offset: 1, 1
+  index: -1
+mxiaomogutou3
+  rotate: true
+  xy: 2, 69
+  size: 167, 98
+  orig: 169, 100
+  offset: 1, 1
+  index: -1
+mxiaomogutou4
+  rotate: true
+  xy: 305, 165
+  size: 167, 98
+  orig: 169, 100
+  offset: 1, 1
+  index: -1
+mxiaomogutou5
+  rotate: true
+  xy: 102, 65
+  size: 167, 98
+  orig: 169, 100
+  offset: 1, 1
+  index: -1
+mxiaomogutou6
+  rotate: true
+  xy: 202, 65
+  size: 167, 98
+  orig: 169, 100
+  offset: 1, 1
+  index: -1
+point1b
+  rotate: false
+  xy: 71, 22
+  size: 41, 41
+  orig: 47, 46
+  offset: 3, 2
+  index: -1
+shadow
+  rotate: false
+  xy: 114, 24
+  size: 61, 39
+  orig: 67, 45
+  offset: 3, 3
+  index: -1
+xiaomogushen0
+  rotate: true
+  xy: 405, 198
+  size: 67, 65
+  orig: 69, 66
+  offset: 1, 1
+  index: -1
+xiaomogutou0
+  rotate: false
+  xy: 302, 65
+  size: 167, 98
+  orig: 169, 100
+  offset: 1, 1
+  index: -1
+xx2
+  rotate: true
+  xy: 171, 334
+  size: 136, 135
+  orig: 148, 147
+  offset: 6, 6
+  index: -1

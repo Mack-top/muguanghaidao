@@ -1,0 +1,13 @@
+
+ok.png
+size: 48,48
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+ok
+  rotate: false
+  xy: 2, 4
+  size: 44, 42
+  orig: 44, 42
+  offset: 0, 0
+  index: -1

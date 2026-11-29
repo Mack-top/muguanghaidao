@@ -1,0 +1,27 @@
+
+F_upgrade.png
+size: 351,351
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+light
+  rotate: false
+  xy: 45, 245
+  size: 105, 104
+  orig: 114, 114
+  offset: 4, 4
+  index: -1
+point1
+  rotate: false
+  xy: 2, 308
+  size: 41, 41
+  orig: 47, 46
+  offset: 3, 2
+  index: -1
+wakuanghuan
+  rotate: false
+  xy: 2, 2
+  size: 241, 241
+  orig: 243, 243
+  offset: 1, 1
+  index: -1

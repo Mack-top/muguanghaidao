@@ -1,0 +1,1388 @@
+// Twilight Island (wx40672c6f884bb771) recovered protocol - namespace Client2Server
+// Generated from client bundle static analysis (script subpackage game.js, c68b8)
+syntax = "proto2";
+package Client2Server;
+
+  // OpCode=11021
+  message C2LS_AdCoinReward {
+    int32 operationType = 1;
+  }
+
+  // OpCode=12034
+  message C2LS_AdoptMushroom {
+    string mushroomId = 1;
+  }
+
+  // OpCode=11077
+  message C2LS_ArrestMushroomThief {
+    int32 slotId = 1;
+    string mushroomId = 2;
+    int32 useItemId = 3;
+  }
+
+  // OpCode=12105
+  message C2LS_AssistDrawActivity {
+    int32 activityId = 1;
+    string targetPlayerId = 2;
+  }
+
+  // OpCode=11134
+  message C2LS_BeachAssist {
+    string ownerId = 1;
+    string targetUId = 2;
+    string serialId = 3;
+    string mushroomId = 4;
+  }
+
+  // OpCode=11135
+  message C2LS_BeachCancelAssist {
+    string ownerId = 1;
+    string targetUId = 2;
+    string serialId = 3;
+    string mushroomId = 4;
+  }
+
+  // OpCode=11136
+  message C2LS_BeachQuickChat {
+    string ownerId = 1;
+    int32 chatId = 2;
+  }
+
+  // OpCode=12070
+  message C2LS_CancelFriendCultivationRequest {
+    string orderId = 1;
+  }
+
+  // OpCode=12245
+  message C2LS_CancelMineAssist {
+    string ownerId = 1;
+    string serialId = 2;
+    string mushroomId = 3;
+  }
+
+  // OpCode=11102
+  message C2LS_ChangeCamp {
+    string ownerId = 1;
+    int32 laneIndexId = 2;
+    repeated string mushroomIds = 3;
+    int32 itemId = 4;
+    int32 itemCount = 5;
+    string serialId = 6;
+    string targetUId = 7;
+  }
+
+  // OpCode=12243
+  message C2LS_ChangeMineCamp {
+    int32 materialId = 1;
+    repeated string mushroomIds = 2;
+  }
+
+  // OpCode=12333
+  message C2LS_ChangeTerritoryWarCamp {
+    int64 periodId = 1;
+    string ownerTeamId = 2;
+    string materialInstanceId = 3;
+    repeated string mushroomIds = 4;
+    int32 powerCardCount = 5;
+    int32 speedCardCount = 6;
+  }
+
+  // OpCode=11008
+  message C2LS_Change_Name {
+    string mushroomId = 1;
+    string newName = 2;
+  }
+
+  // OpCode=11106
+  message C2LS_Cheer {
+    string ownerId = 1;
+    string cheerUId = 2;
+    string serialId = 3;
+  }
+
+  // OpCode=12093
+  message C2LS_ClaimBattlePassReward {
+    int32 activityId = 1;
+  }
+
+  // OpCode=12091
+  message C2LS_ClaimBattlePassTaskScore {
+    int32 activityId = 1;
+  }
+
+  // OpCode=12222
+  message C2LS_ClaimBeachGrowthFundReward {
+    int32 fundId = 1;
+  }
+
+  // OpCode=12107
+  message C2LS_ClaimDrawActivityAssistReward {
+    int32 activityId = 1;
+    repeated string assistIdList = 2;
+    bool claimAll = 3;
+  }
+
+  // OpCode=12108
+  message C2LS_ClaimDrawActivityBattlePassReward {
+    int32 activityId = 1;
+  }
+
+  // OpCode=12102
+  message C2LS_ClaimDrawActivityStageReward {
+    int32 activityId = 1;
+    int32 stageId = 2;
+  }
+
+  // OpCode=12103
+  message C2LS_ClaimDrawActivityTaskReward {
+    int32 activityId = 1;
+    int32 taskId = 2;
+  }
+
+  // OpCode=12225
+  message C2LS_ClaimEntitlementReward {
+    int32 skuId = 1;
+  }
+
+  // OpCode=12086
+  message C2LS_ClaimExpeditionReward {
+    string expeditionId = 1;
+  }
+
+  // OpCode=12071
+  message C2LS_ClaimFriendCultivationReward {
+    string orderId = 1;
+  }
+
+  // OpCode=12246
+  message C2LS_ClaimMineReward {
+  }
+
+  // OpCode=11018
+  message C2LS_ClaimMushroomCodexReward {
+  }
+
+  // OpCode=11019
+  message C2LS_ClaimMushroomCodexStarStageReward {
+  }
+
+  // OpCode=12313
+  message C2LS_ClaimTerritoryWarTaskReward {
+    int64 periodId = 1;
+    string taskInstanceId = 2;
+  }
+
+  // OpCode=11083
+  message C2LS_ClaimTradeShipReward {
+    int32 shipId = 1;
+  }
+
+  // OpCode=12095
+  message C2LS_ClaimWeekTaskActivityReward {
+    int32 activityId = 1;
+    int32 taskId = 2;
+  }
+
+  // OpCode=11073
+  message C2LS_ClearMapItem_Finish {
+    string mapItemUid = 1;
+  }
+
+  // OpCode=11072
+  message C2LS_ClearMapItem_Start {
+    string mapItemUid = 1;
+    string mushroomId = 2;
+  }
+
+  // OpCode=11074
+  message C2LS_ClearMapItem_WatchAd {
+    string mapItemUid = 1;
+    int32 operationType = 2;
+  }
+
+  // OpCode=11037
+  message C2LS_CollectFarmCoin {
+    int32 farmlandId = 1;
+  }
+
+  // OpCode=11055
+  message C2LS_CollectItem {
+  }
+
+  // OpCode=12025
+  message C2LS_CollectProductionBuilding {
+    int32 buildingId = 1;
+  }
+
+  // OpCode=11009
+  message C2LS_Collect_Mushroom {
+    string mushroomId = 1;
+  }
+
+  // OpCode=12085
+  message C2LS_CompleteExpeditionNow {
+    string expeditionId = 1;
+  }
+
+  // OpCode=12312
+  message C2LS_CompleteTerritoryWarTaskNow {
+    int64 periodId = 1;
+    string taskInstanceId = 2;
+  }
+
+  // OpCode=11125
+  message C2LS_ConsumeItemAddCultivateCount {
+    string MushroomId = 1;
+  }
+
+  // OpCode=11113
+  message C2LS_CreatePayOrder {
+    int32 platform = 1;
+    int32 osType = 2;
+    int32 skuId = 3;
+    string params = 4;
+    int32 appPlatform = 5;
+    string appVersion = 6;
+    string engineVersion = 7;
+    string userIp = 8;
+    string token = 9;
+    int32 channel = 10;
+  }
+
+  // OpCode=12290
+  message C2LS_CreateTerritoryWarTeam {
+    int64 periodId = 1;
+  }
+
+  // OpCode=11001
+  message C2LS_Cultivate {
+    string parental1Uid = 1;
+    string parental2Uid = 2;
+  }
+
+  // OpCode=11016
+  message C2LS_DecomposeMushroom {
+    repeated string mushroomIdList = 1;
+  }
+
+  // OpCode=12294
+  message C2LS_DismissTerritoryWarTeam {
+    int64 periodId = 1;
+    string teamId = 2;
+  }
+
+  // OpCode=11062
+  message C2LS_DispatchMiner {
+    int32 slotId = 1;
+    string mushroomId = 2;
+    string uid = 3;
+  }
+
+  // OpCode=12101
+  message C2LS_DrawActivityDraw {
+    int32 activityId = 1;
+    int32 drawCount = 2;
+  }
+
+  // OpCode=12007
+  message C2LS_End_Game {
+    string matchToken = 1;
+    int32 stageId = 2;
+  }
+
+  // OpCode=11041
+  message C2LS_EnemyList {
+  }
+
+  // OpCode=12039
+  message C2LS_ExpandMapTile {
+    int32 tileId = 1;
+    string mushroomId = 2;
+  }
+
+  // OpCode=12040
+  message C2LS_ExpandMapTileConfirm {
+    int32 tileId = 1;
+  }
+
+  // OpCode=11015
+  message C2LS_ExpandMushroomCapacity {
+  }
+
+  // OpCode=11092
+  message C2LS_ExtractedAward {
+    string mailId = 1;
+    bool isNewReward = 2;
+  }
+
+  // OpCode=11034
+  message C2LS_Farm_Gm {
+  }
+
+  // OpCode=12088
+  message C2LS_GetActivitySyncList {
+  }
+
+  // OpCode=12004
+  message C2LS_GetAdCode {
+  }
+
+  // OpCode=11124
+  message C2LS_GetAllMushroomUsageStatus {
+  }
+
+  // OpCode=11126
+  message C2LS_GetAllShopInfo {
+  }
+
+  // OpCode=11075
+  message C2LS_GetAllUserReward {
+  }
+
+  // OpCode=12089
+  message C2LS_GetBattlePassInfo {
+    int32 activityId = 1;
+  }
+
+  // OpCode=12221
+  message C2LS_GetBeachGrowthFundInfo {
+  }
+
+  // OpCode=11109
+  message C2LS_GetBeachRecommendedList {
+  }
+
+  // OpCode=11042
+  message C2LS_GetBeachVisitLog {
+    bool isAllRead = 1;
+  }
+
+  // OpCode=12043
+  message C2LS_GetCancelRadarTask {
+    int32 radarId = 1;
+  }
+
+  // OpCode=11000
+  message C2LS_GetCultivateCost {
+  }
+
+  // OpCode=12061
+  message C2LS_GetDispatchInfo {
+  }
+
+  // OpCode=12063
+  message C2LS_GetDispatchTaskAward {
+    string dispatchId = 1;
+  }
+
+  // OpCode=12106
+  message C2LS_GetDrawActivityAssistList {
+    int32 activityId = 1;
+  }
+
+  // OpCode=12100
+  message C2LS_GetDrawActivityInfo {
+    int32 activityId = 1;
+  }
+
+  // OpCode=12104
+  message C2LS_GetDrawActivityLuckyList {
+    int32 activityId = 1;
+  }
+
+  // OpCode=12078
+  message C2LS_GetEntitlementList {
+  }
+
+  // OpCode=12083
+  message C2LS_GetExpeditionAssistList {
+  }
+
+  // OpCode=12079
+  message C2LS_GetExpeditionInfo {
+  }
+
+  // OpCode=11035
+  message C2LS_GetFarmInfo {
+  }
+
+  // OpCode=12074
+  message C2LS_GetFriendCultivationHistoryList {
+    int32 pageNo = 1;
+    int32 pageSize = 2;
+    string token = 3;
+  }
+
+  // OpCode=12067
+  message C2LS_GetFriendCultivationList {
+  }
+
+  // OpCode=12073
+  message C2LS_GetFriendCultivationReceivedList {
+  }
+
+  // OpCode=12072
+  message C2LS_GetFriendCultivationSentList {
+  }
+
+  // OpCode=12121
+  message C2LS_GetGameplayList {
+  }
+
+  // OpCode=11118
+  message C2LS_GetGiftInfo {
+  }
+
+  // OpCode=11117
+  message C2LS_GetGiftSkuList {
+  }
+
+  // OpCode=12066
+  message C2LS_GetGroupQrcodeAuth {
+    int32 ownerType = 1;
+    string ownerId = 2;
+    string actionId = 3;
+    string desc = 4;
+    int32 recommendScore = 5;
+  }
+
+  // OpCode=11022
+  message C2LS_GetHomeInfo {
+  }
+
+  // OpCode=11058
+  message C2LS_GetItemList {
+  }
+
+  // OpCode=11121
+  message C2LS_GetLevelReward {
+    int32 level = 1;
+  }
+
+  // OpCode=11096
+  message C2LS_GetMailList {
+  }
+
+  // OpCode=11098
+  message C2LS_GetMailStateList {
+  }
+
+  // OpCode=11071
+  message C2LS_GetMapItemInfo {
+  }
+
+  // OpCode=12038
+  message C2LS_GetMapTileList {
+  }
+
+  // OpCode=11052
+  message C2LS_GetMineInfo {
+  }
+
+  // OpCode=12241
+  message C2LS_GetMineSceneInfo {
+    string ownerId = 1;
+  }
+
+  // OpCode=11076
+  message C2LS_GetMinerAward {
+    string mushroomId = 1;
+    string uid = 2;
+  }
+
+  // OpCode=11059
+  message C2LS_GetMinerList {
+  }
+
+  // OpCode=11020
+  message C2LS_GetMushroomCodexInfo {
+  }
+
+  // OpCode=12047
+  message C2LS_GetMushroomCollectionAward {
+    int32 mushroomConfigId = 1;
+  }
+
+  // OpCode=12046
+  message C2LS_GetMushroomCollectionInfo {
+  }
+
+  // OpCode=12031
+  message C2LS_GetMushroomGachaInfo {
+  }
+
+  // OpCode=12041
+  message C2LS_GetMushroomGrowthLabInfo {
+  }
+
+  // OpCode=11027
+  message C2LS_GetMushroomInfo {
+    string mushroomId = 1;
+  }
+
+  // OpCode=11004
+  message C2LS_GetMushroomList {
+  }
+
+  // OpCode=12048
+  message C2LS_GetMushroomPopulationInfo {
+  }
+
+  // OpCode=11133
+  message C2LS_GetMushroomPopulationLimitInfo {
+  }
+
+  // OpCode=11061
+  message C2LS_GetOrderAward {
+    int32 orderId = 1;
+    int32 index = 2;
+  }
+
+  // OpCode=11100
+  message C2LS_GetOtherBeachInfo {
+    string fromUId = 1;
+    string toUId = 2;
+    bool isVisit = 3;
+    string serialId = 4;
+    string targetUId = 5;
+  }
+
+  // OpCode=12016
+  message C2LS_GetOtherTradeShipInfo {
+    string targetUid = 1;
+  }
+
+  // OpCode=12223
+  message C2LS_GetOutsideSDKTaskInfo {
+  }
+
+  // OpCode=12224
+  message C2LS_GetOutsideSDKTaskReward {
+    int32 taskId = 1;
+  }
+
+  // OpCode=11111
+  message C2LS_GetPayConfig {
+    int32 platform = 1;
+    int32 osType = 2;
+    int32 appPlatform = 3;
+    string userIp = 4;
+    int32 channel = 5;
+  }
+
+  // OpCode=12026
+  message C2LS_GetProductionBuilding {
+    int32 buildingId = 1;
+  }
+
+  // OpCode=12022
+  message C2LS_GetProductionBuildingList {
+  }
+
+  // OpCode=12053
+  message C2LS_GetProductionBuildingStealRecommendList {
+  }
+
+  // OpCode=12035
+  message C2LS_GetRadarInfo {
+  }
+
+  // OpCode=12037
+  message C2LS_GetRadarTaskAward {
+    int32 radarId = 1;
+  }
+
+  // OpCode=11047
+  message C2LS_GetRandomRewardMushroom {
+    int32 operationType = 1;
+  }
+
+  // OpCode=12056
+  message C2LS_GetRankAward {
+    int32 rankType = 1;
+    int64 timestamp = 2;
+  }
+
+  // OpCode=12055
+  message C2LS_GetRankInfo {
+    int32 rankType = 1;
+    int64 timestamp = 2;
+    int32 pageNo = 3;
+    int32 pageSize = 4;
+    string token = 5;
+  }
+
+  // OpCode=12057
+  message C2LS_GetRankMushroomDetail {
+    int32 rankType = 1;
+    int64 timestamp = 2;
+    string mushroomId = 3;
+  }
+
+  // OpCode=12247
+  message C2LS_GetRedPointInfo {
+  }
+
+  // OpCode=12028
+  message C2LS_GetResidentOrderAward {
+    int32 orderId = 1;
+    int32 index = 2;
+  }
+
+  // OpCode=12027
+  message C2LS_GetResidentOrderInfo {
+  }
+
+  // OpCode=12014
+  message C2LS_GetServerTime {
+  }
+
+  // OpCode=11122
+  message C2LS_GetShopInfo {
+    int32 shopType = 1;
+    int32 tab = 2;
+  }
+
+  // OpCode=11112
+  message C2LS_GetSkuList {
+    int32 osType = 1;
+    int32 appPlat = 2;
+  }
+
+  // OpCode=11049
+  message C2LS_GetSuitRank {
+  }
+
+  // OpCode=11068
+  message C2LS_GetTaskList {
+  }
+
+  // OpCode=11069
+  message C2LS_GetTaskReward {
+    int32 taskId = 1;
+  }
+
+  // OpCode=12250
+  message C2LS_GetTerritoryWarInfo {
+  }
+
+  // OpCode=12330
+  message C2LS_GetTerritoryWarMatchTeams {
+    int64 periodId = 1;
+  }
+
+  // OpCode=12331
+  message C2LS_GetTerritoryWarSceneInfo {
+    int64 periodId = 1;
+    string ownerTeamId = 2;
+  }
+
+  // OpCode=12350
+  message C2LS_GetTerritoryWarSettlement {
+    int64 periodId = 1;
+  }
+
+  // OpCode=12315
+  message C2LS_GetTerritoryWarTaskContribution {
+    int64 periodId = 1;
+  }
+
+  // OpCode=12310
+  message C2LS_GetTerritoryWarTaskInfo {
+    int64 periodId = 1;
+  }
+
+  // OpCode=12251
+  message C2LS_GetTerritoryWarTeamInfo {
+    int64 periodId = 1;
+    string teamId = 2;
+  }
+
+  // OpCode=12335
+  message C2LS_GetTerritoryWarTransportInfo {
+    int64 periodId = 1;
+  }
+
+  // OpCode=12252
+  message C2LS_GetTerritoryWarWarehouse {
+    int64 periodId = 1;
+  }
+
+  // OpCode=12051
+  message C2LS_GetTournamentInfo {
+  }
+
+  // OpCode=12052
+  message C2LS_GetTournamentTaskAward {
+    int32 taskId = 1;
+  }
+
+  // OpCode=11080
+  message C2LS_GetTradeShipInfo {
+  }
+
+  // OpCode=11104
+  message C2LS_GetTugLaneAward {
+    bool isNewReward = 1;
+  }
+
+  // OpCode=11031
+  message C2LS_GetVisitLog {
+  }
+
+  // OpCode=11079
+  message C2LS_GetVisitLogNew {
+    bool isAllRead = 1;
+  }
+
+  // OpCode=12094
+  message C2LS_GetWeekTaskActivityInfo {
+    int32 activityId = 1;
+  }
+
+  // OpCode=12015
+  message C2LS_Get_Upgrade_Cost {
+    int32 system = 1;
+  }
+
+  // OpCode=11119
+  message C2LS_GiftDeliver {
+    int32 giftSkuId = 1;
+  }
+
+  // OpCode=11005
+  message C2LS_HarvestMushroom {
+    string mushroomId = 1;
+  }
+
+  // OpCode=11060
+  message C2LS_HelpFinishOrder {
+    string uid = 1;
+    int32 orderId = 2;
+    int32 index = 3;
+  }
+
+  // OpCode=12019
+  message C2LS_Item_Exchange {
+    int32 itemId = 1;
+    int32 count = 2;
+    int32 echo = 3;
+  }
+
+  // OpCode=12082
+  message C2LS_JoinExpedition {
+    string expeditionId = 1;
+  }
+
+  // OpCode=12291
+  message C2LS_JoinTerritoryWarTeam {
+    int64 periodId = 1;
+    string teamId = 2;
+  }
+
+  // OpCode=12087
+  message C2LS_KickExpeditionMember {
+    string expeditionId = 1;
+    string targetUid = 2;
+  }
+
+  // OpCode=12293
+  message C2LS_KickTerritoryWarMember {
+    int64 periodId = 1;
+    string teamId = 2;
+    string targetUid = 3;
+  }
+
+  // OpCode=11137
+  message C2LS_LeaveBeach {
+    string ownerId = 1;
+  }
+
+  // OpCode=11091
+  message C2LS_LeaveOtherMine {
+    string uid = 1;
+  }
+
+  // OpCode=12332
+  message C2LS_LeaveTerritoryWarScene {
+    int64 periodId = 1;
+    string ownerTeamId = 2;
+  }
+
+  // OpCode=12081
+  message C2LS_LockExpedition {
+  }
+
+  // OpCode=10007
+  message C2LS_ManageSubscription {
+    int32 action = 1;
+    protocol.SubscriptionTarget target = 2;
+  }
+
+  // OpCode=11094
+  message C2LS_MarkDeleted {
+    string mailId = 1;
+  }
+
+  // OpCode=11093
+  message C2LS_MarkRead {
+    string mailId = 1;
+  }
+
+  // OpCode=11014
+  message C2LS_Match_History {
+  }
+
+  // OpCode=11011
+  message C2LS_Match_Info {
+  }
+
+  // OpCode=12244
+  message C2LS_MineAssist {
+    string ownerId = 1;
+    string serialId = 2;
+    string mushroomId = 3;
+  }
+
+  // OpCode=12032
+  message C2LS_MushroomGachaDraw {
+    int32 type = 1;
+  }
+
+  // OpCode=12033
+  message C2LS_MushroomGachaLevelUp {
+  }
+
+  // OpCode=12042
+  message C2LS_MushroomGrowthLabLevelUp {
+  }
+
+  // OpCode=12020
+  message C2LS_MushroomLevelUp {
+    string mushroomId = 1;
+    int32 levelCount = 2;
+  }
+
+  // OpCode=12049
+  message C2LS_MushroomPopulationLevelUp {
+    int32 populationId = 1;
+  }
+
+  // OpCode=12021
+  message C2LS_MushroomReset {
+    string mushroomId = 1;
+  }
+
+  // OpCode=12023
+  message C2LS_MushroomUpDownProductionBuilding {
+    int32 buildingId = 1;
+    bool isUp = 2;
+    string mushroomId = 3;
+  }
+
+  // OpCode=11116
+  message C2LS_PayCancel {
+    string orderId = 1;
+    int32 errCode = 2;
+    string errMsg = 3;
+    string userIp = 4;
+    int32 channel = 5;
+  }
+
+  // OpCode=11114
+  message C2LS_PayDeliver {
+    string orderId = 1;
+    string AccessToken = 2;
+    string SessionKey = 3;
+    int32 errCode = 4;
+    string errMsg = 5;
+    string signature = 6;
+    string purchaseData = 7;
+    string userIp = 8;
+    int32 channel = 9;
+  }
+
+  // OpCode=11024
+  message C2LS_PlaceMushroom {
+    protocol.SlotInfo slotInfo = 1;
+  }
+
+  // OpCode=11054
+  message C2LS_PlaceMushroomInMine {
+    protocol.MineSlotInfo slotInfo = 1;
+  }
+
+  // OpCode=11036
+  message C2LS_PlaceMushroomOnPlot {
+    protocol.FarmlandInfo info = 1;
+  }
+
+  // OpCode=10001
+  message C2LS_PlayerInfo {
+    string openId = 1;
+    int32 platform = 2;
+    int32 clientOS = 3;
+    int32 twUid = 4;
+  }
+
+  // OpCode=10002
+  message C2LS_PlayerReady {
+  }
+
+  // OpCode=11130
+  message C2LS_PopulationUpgrade {
+  }
+
+  // OpCode=12024
+  message C2LS_ProductionBuildingLevelUp {
+    int32 buildingId = 1;
+  }
+
+  // OpCode=11115
+  message C2LS_QueryPayNotDeliverOrder {
+    string AccessToken = 1;
+    string SessionKey = 2;
+    string userIp = 3;
+    int32 channel = 4;
+  }
+
+  // OpCode=12084
+  message C2LS_QuitExpeditionAssist {
+    string expeditionId = 1;
+  }
+
+  // OpCode=12292
+  message C2LS_QuitTerritoryWarTeam {
+    int64 periodId = 1;
+    string teamId = 2;
+  }
+
+  // OpCode=11051
+  message C2LS_RandomMushroomShow {
+    int32 type = 1;
+  }
+
+  // OpCode=11045
+  message C2LS_ReadFarmVisitLog {
+    int32 farmlandId = 1;
+  }
+
+  // OpCode=11078
+  message C2LS_RecallArrestedMiner {
+    string mushroomId = 1;
+  }
+
+  // OpCode=11063
+  message C2LS_RecallMiner {
+    int32 slotId = 1;
+    string mushroomId = 2;
+    string uid = 3;
+  }
+
+  // OpCode=12092
+  message C2LS_RefreshBattlePassTask {
+    int32 activityId = 1;
+    int32 refreshType = 2;
+  }
+
+  // OpCode=11103
+  message C2LS_RefreshBeach {
+    int32 refreshType = 1;
+  }
+
+  // OpCode=11110
+  message C2LS_RefreshBeachRecommendedList {
+    int32 option = 1;
+  }
+
+  // OpCode=12080
+  message C2LS_RefreshExpedition {
+    int32 refreshType = 1;
+  }
+
+  // OpCode=11099
+  message C2LS_RefreshMapItemList {
+  }
+
+  // OpCode=11057
+  message C2LS_RefreshOrder {
+    int32 index = 1;
+    int32 type = 2;
+  }
+
+  // OpCode=12054
+  message C2LS_RefreshProductionBuildingStealRecommendList {
+    int32 option = 1;
+  }
+
+  // OpCode=12030
+  message C2LS_RefreshResidentOrder {
+    int32 index = 1;
+    int32 type = 2;
+  }
+
+  // OpCode=12311
+  message C2LS_RefreshTerritoryWarTask {
+    int64 periodId = 1;
+    string taskInstanceId = 2;
+  }
+
+  // OpCode=12295
+  message C2LS_RegisterTerritoryWarTeam {
+    int64 periodId = 1;
+    string teamId = 2;
+  }
+
+  // OpCode=12314
+  message C2LS_ResetTerritoryWarTasks {
+    int64 periodId = 1;
+    int32 resetMethod = 3;
+  }
+
+  // OpCode=12029
+  message C2LS_ResidentOrderLevelUp {
+  }
+
+  // OpCode=11012
+  message C2LS_Save_Embattled {
+    repeated string mushroomIdList = 1;
+  }
+
+  // OpCode=11107
+  message C2LS_SelectOwlOrder {
+    int32 option = 1;
+  }
+
+  // OpCode=12068
+  message C2LS_SendFriendCultivationRequest {
+    string targetUid = 1;
+    string mushroomId = 2;
+  }
+
+  // OpCode=12003
+  message C2LS_SetAdCode {
+    string adCode = 1;
+  }
+
+  // OpCode=12012
+  message C2LS_SetAuthorize {
+    bool isAuthorized = 1;
+  }
+
+  // OpCode=12017
+  message C2LS_SetCargoHoldHelpStatus {
+    int32 shipId = 1;
+    int32 cargoHoldId = 2;
+  }
+
+  // OpCode=12008
+  message C2LS_SetGuide {
+    int32 guideType = 1;
+    bool isFinish = 2;
+  }
+
+  // OpCode=12010
+  message C2LS_SetGuideFinish {
+    int32 guideStageId = 1;
+  }
+
+  // OpCode=12011
+  message C2LS_SetNewbieFinish {
+  }
+
+  // OpCode=10005
+  message C2LS_SetPlayerInfo {
+    int32 gender = 1;
+    int32 adCode = 2;
+    string sign = 3;
+  }
+
+  // OpCode=12009
+  message C2LS_SetUserInfo {
+    protocol.UserInfo userInfo = 2;
+    protocol.CharacterData characterData = 3;
+  }
+
+  // OpCode=11123
+  message C2LS_ShopBuy {
+    int32 shopType = 1;
+    int32 tab = 2;
+    int32 goodsId = 3;
+    int32 count = 4;
+    int32 operationType = 5;
+  }
+
+  // OpCode=12077
+  message C2LS_SignIn {
+  }
+
+  // OpCode=12076
+  message C2LS_SignInInfo {
+  }
+
+  // OpCode=12064
+  message C2LS_SkipDispatchTask {
+    string dispatchId = 1;
+  }
+
+  // OpCode=12044
+  message C2LS_SkipRadarTask {
+    int32 radarId = 1;
+  }
+
+  // OpCode=12045
+  message C2LS_SkipTileExpand {
+    int32 tileId = 1;
+    int32 operationType = 2;
+  }
+
+  // OpCode=11085
+  message C2LS_SkipTradeShip {
+    int32 shipId = 1;
+    int32 consumeType = 2;
+  }
+
+  // OpCode=11003
+  message C2LS_SpeedUp_Cultivate_Ad {
+    string mushroomId = 1;
+  }
+
+  // OpCode=11002
+  message C2LS_SpeedUp_Cultivate_Cost {
+    string mushroomId = 1;
+  }
+
+  // OpCode=12062
+  message C2LS_StartDispatchTask {
+    string dispatchId = 1;
+    repeated string mushroomIds = 2;
+  }
+
+  // OpCode=12069
+  message C2LS_StartFriendCultivation {
+    string orderId = 1;
+    string mushroomId = 2;
+  }
+
+  // OpCode=12036
+  message C2LS_StartRadarTask {
+    int32 radarId = 1;
+    repeated string mushroomIds = 2;
+  }
+
+  // OpCode=11082
+  message C2LS_StartTradeShip {
+    int32 shipId = 1;
+  }
+
+  // OpCode=11013
+  message C2LS_Start_Battle {
+  }
+
+  // OpCode=12006
+  message C2LS_Start_Game {
+    int32 stageId = 1;
+  }
+
+  // OpCode=11030
+  message C2LS_StealCoins {
+    string uid = 1;
+  }
+
+  // OpCode=11040
+  message C2LS_StealProductionBuilding {
+    string uid = 1;
+    int32 buildingId = 2;
+  }
+
+  // OpCode=12018
+  message C2LS_SubmitOtherTradeShipOrder {
+    string targetUid = 1;
+    int32 shipId = 2;
+    int32 cargoHoldId = 3;
+  }
+
+  // OpCode=12351
+  message C2LS_SubmitTerritoryWarDistribution {
+    int64 periodId = 1;
+    string teamId = 2;
+    repeated protocol.TerritoryWarDistributionShare shares = 3;
+  }
+
+  // OpCode=11081
+  message C2LS_SubmitTradeShipOrder {
+    int32 shipId = 1;
+  }
+
+  // OpCode=11101
+  message C2LS_TransportBeanInfo {
+  }
+
+  // OpCode=11066
+  message C2LS_UnlockFarmArea {
+    int32 areaId = 1;
+  }
+
+  // OpCode=11038
+  message C2LS_UnlockFarmland {
+    int32 farmlandId = 1;
+  }
+
+  // OpCode=11026
+  message C2LS_UnlockHomeSlot {
+  }
+
+  // OpCode=12242
+  message C2LS_UnlockMine {
+  }
+
+  // OpCode=11084
+  message C2LS_UnlockTradeShip {
+    int32 shipId = 1;
+  }
+
+  // OpCode=11007
+  message C2LS_UpRarity_Ad {
+    string mushroomId = 1;
+  }
+
+  // OpCode=11006
+  message C2LS_UpRarity_Cost {
+    string mushroomId = 1;
+  }
+
+  // OpCode=11131
+  message C2LS_UpdateDeployedMushroomList {
+    repeated string mushroomIdList = 1;
+  }
+
+  // OpCode=12013
+  message C2LS_UpdateFuncStage {
+    int32 funcUnlockStageId = 1;
+  }
+
+  // OpCode=11065
+  message C2LS_UpdateOrderHelp {
+    int32 orderId = 1;
+    bool isHelp = 2;
+    int32 index = 3;
+  }
+
+  // OpCode=10003
+  message C2LS_UpdatePlayerBaseInfo {
+    string nickName = 1;
+    string avatar = 2;
+  }
+
+  // OpCode=11105
+  message C2LS_UpgradeBeach {
+  }
+
+  // OpCode=11023
+  message C2LS_UpgradeBuilding {
+  }
+
+  // OpCode=11067
+  message C2LS_UpgradeFarmland {
+    int32 farmlandId = 1;
+  }
+
+  // OpCode=11053
+  message C2LS_UpgradeMine {
+  }
+
+  // OpCode=11108
+  message C2LS_UseBeachItem {
+    string ownerId = 1;
+    int32 laneIndexId = 2;
+    int32 itemType = 3;
+    repeated string mushroomIds = 4;
+    int32 itemId = 5;
+    int32 itemCount = 6;
+    string serialId = 7;
+    string targetUId = 8;
+  }
+
+  // OpCode=11070
+  message C2LS_UseItem {
+    int32 itemId = 1;
+    int32 count = 2;
+    int32 targetId = 3;
+    string targetStr = 4;
+  }
+
+  // OpCode=11132
+  message C2LS_UsePlunderReduceItem {
+    int32 itemId = 1;
+    int32 itemCount = 2;
+  }
+
+  // OpCode=11127
+  message C2LS_UseProductionBuildingItem {
+    int32 buildingId = 1;
+    int32 itemId = 2;
+  }
+
+  // OpCode=11048
+  message C2LS_UseRandomBuff {
+  }
+
+  // OpCode=12201
+  message C2LS_UseRedeemCode {
+    string code = 1;
+    int32 channelType = 2;
+  }
+
+  // OpCode=12334
+  message C2LS_UseTerritoryWarItem {
+    int64 periodId = 1;
+    string ownerTeamId = 2;
+    string materialInstanceId = 3;
+    int32 itemType = 4;
+    int32 itemId = 5;
+    repeated string mushroomIds = 6;
+    int32 powerCardCount = 7;
+    int32 speedCardCount = 8;
+  }
+
+  // OpCode=11010
+  message C2LS_Use_Buff {
+    int32 buffId = 1;
+  }
+
+  // OpCode=12005
+  message C2LS_UserBaseInfo {
+  }
+
+  // OpCode=12248
+  message C2LS_ViewRedPointInfo {
+  }
+
+  // OpCode=11039
+  message C2LS_Visit {
+    string uid = 1;
+  }
+
+  // OpCode=11056
+  message C2LS_VisitMine {
+    string uid = 1;
+  }
+
+  // OpCode=12050
+  message C2LS_Visit_ProductionBuilding {
+    string uid = 1;
+    int32 buildingId = 2;
+  }
+
+  // OpCode=11050
+  message C2LS_WaterCoinExchange {
+  }
+
+  // OpCode=12001
+  message GetActivityStatus {
+  }
+
+  // OpCode=12002
+  message GetUserActivityData {
+    int32 activityType = 1;
+  }

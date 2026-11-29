@@ -1,0 +1,20 @@
+[      75ms] [LOG] [wx-polyfill] ready; modules: 0 @ http://127.0.0.1:9235/:48
+[     198ms] [LOG] {platform: devtools, system: Windows, language: zh_CN, screenWidth: 1280, screenHeight: 720} @ http://127.0.0.1:9235/:48
+[     365ms] [ERROR] Failed to load resource: the server responded with a status of 404 (not found: /favicon.ico) @ http://127.0.0.1:9235/favicon.ico:0
+[     412ms] [WARNING] Read json failed: path: wxfile://usr/gamecaches/cacheList.json message: Unexpected end of JSON input @ http://127.0.0.1:9235/:49
+[     420ms] [ERROR] TypeError: Cannot read properties of undefined (reading 'instantiate')
+    at http://127.0.0.1:9235/game.js:7954:782637
+    at async Promise.all (index 0) @ http://127.0.0.1:9235/:50
+[     422ms] [ERROR] Aborted(no native wasm support detected) @ http://127.0.0.1:9235/:50
+[     423ms] [ERROR] TypeError: Cannot read properties of undefined (reading 'RuntimeError')
+    at O (http://127.0.0.1:9235/game.js:8635:35)
+    at http://127.0.0.1:9235/game.js:8611:261
+    at http://127.0.0.1:9235/game.js:7956:649915
+    at new Promise (<anonymous>)
+    at http://127.0.0.1:9235/game.js:7956:649825
+    at async Promise.all (index 1) @ http://127.0.0.1:9235/:50
+[     535ms] [LOG] [label-plus] load materials success. @ http://127.0.0.1:9235/:48
+[     595ms] [TIMEEND] LoadScene db://assets/scene/main.scene: 54.744873046875 ms @ http://127.0.0.1:9235/game.js:7953
+[     998ms] TypeError: o.copyFile is not a function
+    at copyFile (http://127.0.0.1:9235/game.js:16961:13)
+    at Object._cache (http://127.0.0.1:9235/game.js:10192:265)

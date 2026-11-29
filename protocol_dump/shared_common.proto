@@ -1,0 +1,243 @@
+// Twilight Island (wx40672c6f884bb771) recovered protocol - namespace common
+// Generated from client bundle static analysis (script subpackage game.js, c68b8)
+syntax = "proto2";
+package common;
+
+  // OpCode=1005
+  message ClientPrepared {
+  }
+
+  message CombatRankMushroomInfo {
+    string mushroomId = 1;
+    int32 mushroomConfigId = 2;
+    int32 mushroomLevel = 3;
+    int32 score = 4;
+  }
+
+  message ConfigDaysGift {
+    int32 id = 1;
+    repeated common.ItemExchangeList rewardList = 2;
+    string title = 3;
+    string text = 4;
+    string image = 5;
+  }
+
+  message ConfigDirectGift {
+    int32 id = 1;
+    int32 num = 2;
+    int32 time = 3;
+    int32 entranceType = 4;
+    common.ItemExchangeList rewardList = 5;
+    string title = 6;
+    string superValue = 7;
+    int32 tabItem = 8;
+    string image = 9;
+  }
+
+  message ConfigGiftSku {
+    int32 giftSkuId = 1;
+    int32 price = 2;
+    int32 purchaseType = 3;
+    int32 purchaseNum = 4;
+    int32 beginTimeType = 5;
+    int32 beginTimeValue = 6;
+    bool show = 7;
+    bool buy = 8;
+    int32 paySkuType = 9;
+    int32 paySkuTypeNum = 10;
+    int32 replSkuId = 11;
+  }
+
+  message EntitlementInfo {
+    int32 skuId = 1;
+    int32 paySkuType = 2;
+    int64 startTime = 3;
+    int64 expireTime = 4;
+    int32 claimedCount = 5;
+    int64 lastClaimTime = 6;
+  }
+
+  message FriendCultivationOrderInfo {
+    string orderId = 1;
+    protocol.PlayerBaseData senderPlayer = 2;
+    protocol.PlayerBaseData receiverPlayer = 3;
+    protocol.MushroomInfo senderMushroomInfo = 4;
+    protocol.MushroomInfo receiverMushroomInfo = 5;
+    int32 status = 6;
+    int64 createTime = 7;
+    int64 operateTime = 8;
+    protocol.MushroomInfo resultMushroomInfo = 9;
+  }
+
+  message FriendUserInfo {
+    string uid = 1;
+    string liteId = 2;
+    string name = 3;
+    string avatar = 4;
+    int32 gender = 5;
+    int32 loginTs = 6;
+    int32 logoffTs = 7;
+    int32 adCode = 8;
+    string sign = 9;
+    int32 recommendTag = 10;
+    bool isCanSend = 11;
+    bool isOnline = 12;
+    int32 characterSkin = 13;
+    bool isCanOpen = 14;
+    bool isClaimed = 15;
+    int64 userLevel = 16;
+    int32 star = 17;
+  }
+
+  message GachaTypeConsumeInfo {
+    int32 gachaType = 1;
+    repeated protocol.Item consumeItemList = 2;
+  }
+
+  message GiftInfo {
+    int32 giftId = 1;
+    int32 paySkuType = 2;
+    int32 purchaseCount = 3;
+    int64 purchaseTime = 4;
+    int32 rewardClaimCount = 5;
+    int64 saleEndTime = 6;
+  }
+
+  message GoodsInfo {
+    int32 goodsId = 1;
+    repeated protocol.Item goods = 2;
+    int32 costType = 3;
+    protocol.Item cost = 4;
+    protocol.Item oriCost = 5;
+    int32 maxCount = 6;
+    int32 buyCount = 7;
+    int32 off = 8;
+    string icon = 9;
+    int32 rare = 10;
+    int32 sequence = 11;
+    string name = 12;
+    int32 limitType = 13;
+  }
+
+  // OpCode=1002
+  message HeartBeatAckInfo {
+    int64 serverTime = 1;
+  }
+
+  // OpCode=1001
+  message HeartBeatReqInfo {
+    int64 clientTime = 1;
+  }
+
+  message ItemExchange {
+    int32 itemId = 1;
+    int64 itemCount = 2;
+  }
+
+  message ItemExchangeList {
+    repeated common.ItemExchange itemExchange = 1;
+  }
+
+  // OpCode=1101
+  message Login {
+    string code = 1;
+    int32 platform = 2;
+    string channel = 3;
+  }
+
+  message LoginAck {
+    string uid = 1;
+    string token = 2;
+    int64 time = 3;
+    int32 platform = 4;
+    string avatar = 5;
+    string nickName = 6;
+  }
+
+  message MapTileInfo {
+    int32 TileId = 1;
+    int32 Status = 2;
+    int64 UnlockTime = 3;
+    string MushroomId = 4;
+  }
+
+  message MushroomCollectionInfo {
+    int32 mushroomConfigId = 1;
+    int32 status = 2;
+  }
+
+  message MushroomCultivateInfo {
+    string MushroomId = 1;
+    int32 RemainCultivateCount = 2;
+    int32 RemainItemCultivateCount = 3;
+  }
+
+  message PopulationInfo {
+    int32 id = 1;
+    int32 level = 2;
+    repeated protocol.Item nextUpgradeConsumeItemList = 3;
+  }
+
+  message PopulationLimitInfo {
+    int32 populationCap = 1;
+    int32 mushroomCountCap = 2;
+    int32 totalCompletedCount = 3;
+  }
+
+  message ProductionBuildingInfo {
+    int32 BuildingId = 1;
+    int32 BuildingLevel = 2;
+    string MushroomId = 3;
+    int32 MushroomConfigId = 4;
+    int32 MushroomScore = 5;
+    int64 ProduceTime = 6;
+    int32 ProduceCount = 7;
+    int32 MapId = 8;
+    common.StealInfo stealInfo = 9;
+  }
+
+  message ShopInfo {
+    int32 shopId = 1;
+    repeated common.ShopTabInfo tabList = 2;
+  }
+
+  message ShopTabInfo {
+    int32 tabId = 1;
+    repeated common.GoodsInfo goodsList = 2;
+  }
+
+  message StealInfo {
+    bool VisitorCanSteal = 1;
+    bool IsStealDepleted = 2;
+    int64 NextStealTime = 3;
+  }
+
+  message TournamentTaskInfo {
+    int32 taskId = 1;
+    int32 progress = 2;
+    int32 status = 3;
+  }
+
+  message TournamentUserInfo {
+    protocol.PlayerBaseData playerBaseData = 1;
+    int32 rank = 2;
+    int32 score = 3;
+  }
+
+  // OpCode=1004
+  message UserCloseConnectNtfInfo {
+    int32 closeType = 1;
+  }
+
+  // OpCode=1003
+  message UserLoginNtfInfo {
+    string reConnectToken = 1;
+  }
+
+  message UserRankInfo {
+    protocol.PlayerBaseData playerBaseData = 1;
+    int32 rank = 2;
+    int32 score = 3;
+    protocol.MushroomInfo mushroomInfo = 4;
+    repeated common.CombatRankMushroomInfo combatMushroomList = 5;
+  }

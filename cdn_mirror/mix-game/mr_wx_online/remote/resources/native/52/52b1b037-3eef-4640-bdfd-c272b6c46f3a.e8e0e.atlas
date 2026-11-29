@@ -1,0 +1,62 @@
+
+eff_goldexp.png
+size: 240,292
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+guang1
+  rotate: false
+  xy: 2, 93
+  size: 89, 89
+  orig: 93, 93
+  offset: 2, 2
+  index: -1
+guang2
+  rotate: false
+  xy: 2, 2
+  size: 89, 89
+  orig: 93, 93
+  offset: 2, 2
+  index: -1
+guanghuan1
+  rotate: false
+  xy: 2, 184
+  size: 104, 104
+  orig: 110, 110
+  offset: 3, 3
+  index: -1
+guanghuan2
+  rotate: false
+  xy: 108, 184
+  size: 104, 104
+  orig: 110, 110
+  offset: 3, 3
+  index: -1
+xingxing1a
+  rotate: false
+  xy: 179, 123
+  size: 59, 59
+  orig: 65, 65
+  offset: 3, 3
+  index: -1
+xingxing1b
+  rotate: false
+  xy: 179, 62
+  size: 59, 59
+  orig: 65, 65
+  offset: 3, 3
+  index: -1
+xingxing2a
+  rotate: false
+  xy: 93, 98
+  size: 84, 84
+  orig: 92, 92
+  offset: 4, 4
+  index: -1
+xingxing2b
+  rotate: false
+  xy: 93, 12
+  size: 84, 84
+  orig: 92, 92
+  offset: 4, 4
+  index: -1

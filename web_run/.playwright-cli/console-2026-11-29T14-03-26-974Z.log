@@ -1,0 +1,5 @@
+[     126ms] [LOG] [wx-polyfill] ready; modules: 0 @ http://127.0.0.1:9235/:48
+[     274ms] [LOG] {platform: devtools, system: Windows, language: zh_CN, screenWidth: 1280, screenHeight: 720} @ http://127.0.0.1:9235/:48
+[     490ms] [ERROR] Failed to load resource: the server responded with a status of 404 (not found: /favicon.ico) @ http://127.0.0.1:9235/favicon.ico:0
+[     543ms] [WARNING] Read json failed: path: wxfile://usr/gamecaches/cacheList.json message: Unexpected end of JSON input @ http://127.0.0.1:9235/:49
+[     663ms] [LOG] [wx-polyfill][RES] http://127.0.0.1:9234/mix-game/mr_wx_online/remote/resources/config.1be56.json ec= undefined msg= undefined @ http://127.0.0.1:9235/:48

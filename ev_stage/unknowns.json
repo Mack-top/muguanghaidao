@@ -1,0 +1,1 @@
+{"items":[{"text":"游戏后端API域名与通信协议（登录/存档/排行榜上报）——业务JS在未下载的script分包(c68b8)内，主包与CDN资源中均未出现","status":"open"},{"text":"script分包完整内容（全部游戏玩法代码）——需微信客户端运行游戏触发下载后再从radium缓存提取","status":"open"},{"text":"resources bundle中3907个@f9941后缀uuid的确切语义（跨bundle引用目标）","status":"open"},{"text":"@f9941/redirect机制与resources分包实际加载顺序","status":"open"}]}

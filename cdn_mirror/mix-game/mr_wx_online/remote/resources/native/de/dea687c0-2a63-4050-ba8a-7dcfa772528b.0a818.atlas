@@ -1,0 +1,230 @@
+
+battleship_01.png
+size: 1217,1217
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+bs_lv1_bo1
+  rotate: false
+  xy: 824, 337
+  size: 54, 166
+  orig: 54, 167
+  offset: 0, 1
+  index: -1
+bs_lv1_bo2
+  rotate: true
+  xy: 847, 551
+  size: 102, 24
+  orig: 102, 24
+  offset: 0, 0
+  index: -1
+bs_lv1_bo3
+  rotate: true
+  xy: 545, 911
+  size: 42, 17
+  orig: 42, 17
+  offset: 0, 0
+  index: -1
+bs_lv1_bo4
+  rotate: false
+  xy: 401, 337
+  size: 22, 75
+  orig: 22, 75
+  offset: 0, 0
+  index: -1
+bs_lv1_mufa
+  rotate: false
+  xy: 566, 795
+  size: 382, 209
+  orig: 382, 209
+  offset: 0, 0
+  index: -1
+bs_lv1_qigan
+  rotate: true
+  xy: 950, 790
+  size: 205, 237
+  orig: 205, 237
+  offset: 0, 0
+  index: -1
+bs_lv1_qizi
+  rotate: true
+  xy: 875, 146
+  size: 189, 178
+  orig: 189, 178
+  offset: 0, 0
+  index: -1
+bs_lv1_shuishang
+  rotate: true
+  xy: 1189, 791
+  size: 204, 24
+  orig: 204, 24
+  offset: 0, 0
+  index: -1
+bs_lv1_shuixia
+  rotate: false
+  xy: 566, 1006
+  size: 394, 209
+  orig: 394, 225
+  offset: 0, 0
+  index: -1
+bs_lv2_qizi
+  rotate: true
+  xy: 697, 141
+  size: 194, 176
+  orig: 194, 176
+  offset: 0, 0
+  index: -1
+bs_lv3_qigan
+  rotate: true
+  xy: 962, 997
+  size: 218, 250
+  orig: 218, 250
+  offset: 0, 0
+  index: -1
+bs_lv3_qizi
+  rotate: false
+  xy: 949, 614
+  size: 198, 174
+  orig: 198, 174
+  offset: 0, 0
+  index: -1
+bs_lv4_chuanshang1
+  rotate: true
+  xy: 880, 337
+  size: 61, 57
+  orig: 61, 58
+  offset: 0, 1
+  index: -1
+bs_lv4_chuanshang2
+  rotate: true
+  xy: 939, 337
+  size: 61, 57
+  orig: 61, 57
+  offset: 0, 0
+  index: -1
+bs_lv4_chuanshen
+  rotate: false
+  xy: 2, 955
+  size: 562, 260
+  orig: 562, 260
+  offset: 0, 0
+  index: -1
+bs_lv4_duo
+  rotate: false
+  xy: 1149, 643
+  size: 66, 145
+  orig: 66, 145
+  offset: 0, 0
+  index: -1
+bs_lv4_pao
+  rotate: false
+  xy: 1055, 331
+  size: 146, 102
+  orig: 146, 102
+  offset: 0, 0
+  index: -1
+bs_lv4_paozuo
+  rotate: true
+  xy: 1064, 435
+  size: 177, 146
+  orig: 177, 146
+  offset: 0, 0
+  index: -1
+bs_lv4_qigan
+  rotate: true
+  xy: 401, 85
+  size: 250, 294
+  orig: 250, 295
+  offset: 0, 1
+  index: -1
+bs_lv4_qizi
+  rotate: false
+  xy: 880, 438
+  size: 182, 174
+  orig: 182, 174
+  offset: 0, 0
+  index: -1
+bs_lv4_shengzi1
+  rotate: true
+  xy: 881, 6
+  size: 138, 170
+  orig: 138, 170
+  offset: 0, 0
+  index: -1
+bs_lv4_shengzi2
+  rotate: true
+  xy: 697, 51
+  size: 88, 182
+  orig: 88, 182
+  offset: 0, 0
+  index: -1
+bs_lv4_shuishang
+  rotate: false
+  xy: 2, 71
+  size: 351, 52
+  orig: 351, 52
+  offset: 0, 0
+  index: -1
+lv1_yy
+  rotate: false
+  xy: 2, 414
+  size: 444, 277
+  orig: 460, 294
+  offset: 8, 9
+  index: -1
+lv2_banzi
+  rotate: false
+  xy: 2, 125
+  size: 397, 287
+  orig: 397, 287
+  offset: 0, 0
+  index: -1
+lv2_shui1
+  rotate: false
+  xy: 2, 22
+  size: 313, 47
+  orig: 313, 47
+  offset: 0, 0
+  index: -1
+lv2_shui2
+  rotate: false
+  xy: 448, 337
+  size: 374, 166
+  orig: 374, 166
+  offset: 0, 0
+  index: -1
+lv3_banzi
+  rotate: false
+  xy: 2, 693
+  size: 541, 260
+  orig: 541, 260
+  offset: 0, 0
+  index: -1
+lv3_banzigou
+  rotate: true
+  xy: 880, 400
+  size: 36, 140
+  orig: 36, 140
+  offset: 0, 0
+  index: -1
+lv3_shui1
+  rotate: false
+  xy: 355, 41
+  size: 278, 42
+  orig: 278, 42
+  offset: 0, 0
+  index: -1
+lv3_shui2
+  rotate: false
+  xy: 448, 505
+  size: 397, 148
+  orig: 397, 148
+  offset: 0, 0
+  index: -1
+lv4_shui2
+  rotate: false
+  xy: 545, 655
+  size: 402, 138
+  orig: 402, 138
+  offset: 0, 0
+  index: -1

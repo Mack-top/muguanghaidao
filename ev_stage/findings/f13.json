@@ -1,0 +1,1 @@
+{"statement":"后端架构=服务器权威:客户端仅发送protobuf请求,全部玩法状态由服务端计算。游戏主连接wss://game-mushroom.easygame2021.com/mushroom/ws/player(WebSocket二进制,protobuf.min.js内嵌,NetWx/NetSocket类,authToken鉴权,断线重连,OpCode调度);协议面=257个C2LS_*客户端请求+290个LS2C_*服务端响应/推送(LS2C_LoginSuccess/LS2C_SyncGameData等)","confidence":"observed","evidence_ids":["ev_d553f14573c75537d6fe015e6fd329de47af880f8906e8216d486cf2378ce7b1"]}

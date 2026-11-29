@@ -1,0 +1,45 @@
+[      42ms] [LOG] [wx-polyfill] ready; modules: 0 @ http://127.0.0.1:9235/:48
+[     156ms] [LOG] {platform: devtools, system: Windows, language: zh_CN, screenWidth: 1280, screenHeight: 720} @ http://127.0.0.1:9235/:48
+[     206ms] [ERROR] Failed to load resource: the server responded with a status of 404 (not found: /favicon.ico) @ http://127.0.0.1:9235/favicon.ico:0
+[     365ms] [WARNING] Read json failed: path: wxfile://usr/gamecaches/cacheList.json message: Unexpected end of JSON input @ http://127.0.0.1:9235/:49
+[     492ms] [LOG] [label-plus] load materials success. @ http://127.0.0.1:9235/:48
+[     548ms] [TIMEEND] LoadScene db://assets/scene/main.scene: 54.740966796875 ms @ http://127.0.0.1:9235/game.js:7953
+[     915ms] [LOG] [wx-polyfill] subpackage evaluated OK, System modules registered: 1152 @ http://127.0.0.1:9235/:48
+[    1228ms] [WARNING] [wx-polyfill] missing module: buffer -> buffer.js @ http://127.0.0.1:9235/:49
+[    1229ms] [WARNING] [wx-polyfill] missing module: long -> long.js @ http://127.0.0.1:9235/:49
+[    1231ms] [WARNING] [wx-polyfill] missing module: fs -> fs.js @ http://127.0.0.1:9235/:49
+[    1231ms] [WARNING] [wx-polyfill] missing module: fs -> fs.js @ http://127.0.0.1:9235/:49
+[    1242ms] [LOG] [TwG] [systemInfo ::, Object] @ http://127.0.0.1:9235/:48
+[    1473ms] [TIMEEND] LoadScene game: 231.0322265625 ms @ http://127.0.0.1:9235/game.js:7953
+[    3868ms] [LOG] [TwG] [init error ::, appid参数为空] @ http://127.0.0.1:9235/:48
+[    3869ms] [LOG] {ios_recharge: true, and_recharge: true} @ http://127.0.0.1:9235/:48
+[    3869ms] [LOG] [TwG] [createVideoReward : , Object] @ http://127.0.0.1:9235/:48
+[    5259ms] [WARNING] [wx-polyfill] wx.login called — fake code (server will reject with 40029) @ http://127.0.0.1:9235/:49
+[    5260ms] [LOG] [wx-polyfill][DEMO] 拦截登录请求 -> 注入模拟会话 @ http://127.0.0.1:9235/:48
+[    5367ms] [INFO] [TwG][2026-11-29T14:13:19.003Z][Business] Login success: {uid: 100001, isNew: 0, isReactiveUser: 0, platform: wx} @ :1070
+[    5368ms] [LOG] [TwG] [heartbeat close notfound] @ http://127.0.0.1:9235/:48
+[    5369ms] [LOG] [wx-polyfill][DEMO] 拦截平台登录 /api/client/login -> 注入游戏会话 @ http://127.0.0.1:9235/:48
+[    5451ms] [LOG] platform login: {uid: 100001, token: mock_game_token_100001, openId: mock_openid_100001, expireMs: 86400000} @ http://127.0.0.1:9235/:48
+[    6475ms] [LOG] [TwG] [init error ::, appid参数为空] @ http://127.0.0.1:9235/:48
+[   18287ms] [LOG] [wx_shim] ready, API surface: 78 @ http://127.0.0.1:8931/web/wx_shim.js?v=7:351
+[   18301ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://127.0.0.1:8931/favicon.ico:0
+[   18384ms] [LOG] [boot] root game.js executed @ http://127.0.0.1:8931/web/boot.js?v=7:73
+[   18675ms] [LOG] {platform: devtools, system: devtools, version: 8.0.60, SDKVersion: 2.33.0, enableDebug: false} @ http://127.0.0.1:8931/web/boot.js?v=7:73
+[   18772ms] [WARNING] Read json failed: path: wxfile://usr/gamecaches/cacheList.json message: no such file wxfile://usr/gamecaches/cacheList.json @ http://127.0.0.1:8931/web/boot.js?v=7:73
+[   18781ms] [LOG] [wx] subpackage loaded: engine @ http://127.0.0.1:8931/web/boot.js?v=7:73
+[   19268ms] [LOG] languageType-languageCode zh zh_cn @ http://127.0.0.1:8931/web/boot.js?v=7:73
+[   19269ms] [LOG] languageCode() zh_cn @ http://127.0.0.1:8931/web/boot.js?v=7:73
+[   19318ms] [ERROR] [boot] window error: Uncaught RangeError: Maximum call stack size exceeded http://127.0.0.1:8931/web/wx_shim.js?v=7 1 @ http://127.0.0.1:8931/web/boot.js?v=7:73
+[   19320ms] RangeError: Maximum call stack size exceeded
+    at Object.createImage (http://127.0.0.1:8931/web/wx_shim.js?v=7:64:23)
+    at new n.default (eval at <anonymous> (http://127.0.0.1:8931/web/wx_shim.js?v=7:270:18), <anonymous>:2966:17)
+    at Object.createImage (http://127.0.0.1:8931/web/wx_shim.js?v=7:65:15)
+    at new n.default (eval at <anonymous> (http://127.0.0.1:8931/web/wx_shim.js?v=7:270:18), <anonymous>:2966:17)
+    at Object.createImage (http://127.0.0.1:8931/web/wx_shim.js?v=7:65:15)
+    at new n.default (eval at <anonymous> (http://127.0.0.1:8931/web/wx_shim.js?v=7:270:18), <anonymous>:2966:17)
+    at Object.createImage (http://127.0.0.1:8931/web/wx_shim.js?v=7:65:15)
+    at new n.default (eval at <anonymous> (http://127.0.0.1:8931/web/wx_shim.js?v=7:270:18), <anonymous>:2966:17)
+    at Object.createImage (http://127.0.0.1:8931/web/wx_shim.js?v=7:65:15)
+    at new n.default (eval at <anonymous> (http://127.0.0.1:8931/web/wx_shim.js?v=7:270:18), <anonymous>:2966:17)
+[   19324ms] [LOG] [wx] subpackage loaded: font @ http://127.0.0.1:8931/web/boot.js?v=7:73
+[   19329ms] [WARNING] Read file failed: path: subpackages/font/import/d0/d030ada1-9693-4353-b23d-1d5a32f44f90.62f83.json message: __globalAdapter.loadFont is not a function @ http://127.0.0.1:8931/web/boot.js?v=7:73

@@ -1,0 +1,33 @@
+[      62ms] [LOG] [wx-polyfill] ready; modules: 0 @ http://127.0.0.1:9235/:48
+[     186ms] [LOG] {platform: devtools, system: Windows, language: zh_CN, screenWidth: 1280, screenHeight: 720} @ http://127.0.0.1:9235/:48
+[     191ms] [ERROR] [wx-polyfill] factory error in web-adapter.b8331.js TypeError: Cannot assign to read only property 'WebAssembly' of object '#<Window>'
+    at 27.../../../../common/xmldom/dom-parser (http://127.0.0.1:9235/game.js:16632:37)
+    at u (http://127.0.0.1:9235/game.js:13655:18)
+    at r (http://127.0.0.1:9235/game.js:13661:83)
+    at http://127.0.0.1:9235/game.js:13663:2
+    at doRequire (http://127.0.0.1:9235/wx-polyfill.js:56:7)
+    at __initApp (http://127.0.0.1:9235/game.js:17146:3)
+    at http://127.0.0.1:9235/game.js:17234:3
+    at doRequire (http://127.0.0.1:9235/wx-polyfill.js:56:7)
+    at http://127.0.0.1:9235/game.js:17236:10 @ http://127.0.0.1:9235/:50
+[     191ms] [ERROR] [wx-polyfill] factory error in game.js TypeError: Cannot assign to read only property 'WebAssembly' of object '#<Window>'
+    at 27.../../../../common/xmldom/dom-parser (http://127.0.0.1:9235/game.js:16632:37)
+    at u (http://127.0.0.1:9235/game.js:13655:18)
+    at r (http://127.0.0.1:9235/game.js:13661:83)
+    at http://127.0.0.1:9235/game.js:13663:2
+    at doRequire (http://127.0.0.1:9235/wx-polyfill.js:56:7)
+    at __initApp (http://127.0.0.1:9235/game.js:17146:3)
+    at http://127.0.0.1:9235/game.js:17234:3
+    at doRequire (http://127.0.0.1:9235/wx-polyfill.js:56:7)
+    at http://127.0.0.1:9235/game.js:17236:10 @ http://127.0.0.1:9235/:50
+[     193ms] TypeError: Cannot assign to read only property 'WebAssembly' of object '#<Window>'
+    at 27.../../../../common/xmldom/dom-parser (http://127.0.0.1:9235/game.js:16632:37)
+    at u (http://127.0.0.1:9235/game.js:13655:18)
+    at r (http://127.0.0.1:9235/game.js:13661:83)
+    at http://127.0.0.1:9235/game.js:13663:2
+    at doRequire (http://127.0.0.1:9235/wx-polyfill.js:56:7)
+    at __initApp (http://127.0.0.1:9235/game.js:17146:3)
+    at http://127.0.0.1:9235/game.js:17234:3
+    at doRequire (http://127.0.0.1:9235/wx-polyfill.js:56:7)
+    at http://127.0.0.1:9235/game.js:17236:10
+[     200ms] [ERROR] Failed to load resource: the server responded with a status of 404 (not found: /favicon.ico) @ http://127.0.0.1:9235/favicon.ico:0
