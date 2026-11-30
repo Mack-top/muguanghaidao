@@ -18,7 +18,7 @@ python serve_cdn.py            # 本地 CDN 镜像 127.0.0.1:9234，然后用开
 回归自检：
 
 ```bash
-python audit/reproduce_python.py && node audit/reproduce_polyfill.cjs
+python audit/reproduce_python.py && node audit/reproduce_polyfill.cjs && python ev_stage/check_local_assets.py
 ```
 
 ## 目录导览
@@ -34,12 +34,13 @@ python audit/reproduce_python.py && node audit/reproduce_polyfill.cjs
 | `ev_stage/` | 工具链：`decrypt2.py`（V1MMWX 解密）、`localize_cdn.py` / `verify_mirror.py`（镜像与核验）、`proto_parse.py → proto_gen.py → proto_doc.py`（协议还原）、`rebuild_manifest.py`、`classify_missing.py`、`ledger_round4.py` |
 | `protocol_dump/` | 协议数据：`protocol_raw.json` / `protocol_map.json` + 4 个 `.proto` |
 | `audit/` | 代码审计报告与两条回归探针（`reproduce_python.py` / `reproduce_polyfill.cjs`） |
-| `investigation.cany/` | 证据账本（20 条结论 fnd_1~fnd_20、32 条工件证据，可复查） |
+| `investigation.cany/` | 证据账本（21 条结论 fnd_1~fnd_21、35 条工件证据，可复查） |
 | `tools_automator/` | Node 自动化子项目（overrides 已钉死易受攻击传递依赖） |
 | `serve_cdn.py` | 镜像服务器（DevTools 流程用；**默认离线不回源**，缺失散件走 `local_fallback/` 占位层） |
 | `暮光海岛_调查报告.md` | 主调查报告（5 轮，全部论断可追溯至账本证据） |
 | `暮光海岛_协议还原.md` | 756 消息 / 2280 字段协议文档（由 `proto_doc.py` 生成，配对规律实时计算） |
 | `暮光海岛_项目审计报告.md` | 2026-11-29 静态审计 + 2026-11-30 修复执行记录 |
+| `暮光海岛_安全观察报告.md` | S1–S6 安全观察（面向项目方，纯静态、无验证性利用） |
 
 ## 关键口径（2026-11-30 审计统一）
 

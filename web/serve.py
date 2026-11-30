@@ -23,7 +23,6 @@ Features (2026-11-30 audit round):
 """
 import gzip
 import os
-import ssl
 import sys
 import hashlib
 import urllib.parse
@@ -47,10 +46,6 @@ MIME = {
 }
 # Text types eligible for gzip transfer encoding.
 GZIP_TYPES = {".html", ".js", ".json", ".css", ".txt", ".atlas", ".map", ".svg"}
-# Keep default TLS verification (no CERT_NONE) — the mirror is local anyway.
-sslctx = ssl.create_default_context()
-
-
 def _safe_join(root, path):
     """Join `path` under `root` and require the result to stay inside `root`
     (realpath + prefix check), preventing path traversal via '..' or siblings
@@ -153,7 +148,7 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     os.makedirs(ROOT, exist_ok=True)
     srv = ThreadingHTTPServer((HOST, PORT), Handler)
-    print("Standalone Web build: http://%s:%d/" % (HOST, PORT))
+    print("Standalone Web build: listening on %s:%d" % (HOST, PORT))
     print("  index (game)      -> http://127.0.0.1:%d/" % PORT)
     print("  acceptance台       -> http://127.0.0.1:%d/acceptance.html" % PORT)
     print("  mirror resources   -> /mix-game/ (-> %s)" % MIRROR)
