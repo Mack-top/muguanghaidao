@@ -61,10 +61,14 @@ with tempfile.TemporaryDirectory() as temp:
         assert fn and src == 'mirror'
     results['path_traversal_blocked_read_and_write'] = True
 
-# Fix 3: TLS verification is no longer disabled on the CDN mirror.
+# Fix 3: TLS verification is no longer disabled on the CDN mirror — the only
+# component that may talk to the origin (and only with MGHD_ALLOW_ORIGIN=1).
+# web/serve.py must contain NO outbound code at all: it is local-by-design.
 assert cdn.sslctx.check_hostname is True and cdn.sslctx.verify_mode != 0
-assert web.sslctx.check_hostname is True and web.sslctx.verify_mode != 0
+web_src = (ROOT / 'web' / 'serve.py').read_text(encoding='utf-8')
+assert 'sslctx' not in web_src and 'urlopen' not in web_src and 'urllib.request' not in web_src
 results['cdn_tls_verification_enabled'] = True
+results['web_server_is_purely_local_no_outbound_code'] = True
 
 # Fix 12: verifier must report non-zero / missing when all resources absent.
 out = io.StringIO()
