@@ -1,4 +1,6 @@
-// Decrypt WeChat PC V1MMWX-encrypted wxapkg (per unveilr public algorithm)
+// Decrypt WeChat PC V1MMWX-encrypted wxapkg (per public research; algorithm
+// documented locally in docs/local_reference/02_第三方技术与算法出处.md item 1;
+// runnable Python reference: ev_stage/decrypt2.py)
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');

@@ -1,4 +1,5 @@
-# Decrypt WeChat PC V1MMWX wxapkg (authoritative algorithm per public research)
+# Decrypt WeChat PC V1MMWX wxapkg (algorithm documented locally in
+# docs/local_reference/02_第三方技术与算法出处.md item 1)
 # key = PBKDF2-SHA1(appid, 'saltiest', 1000 iters, 32B)
 # head: AES-256-CBC decrypt data[6:1030], keep first 1023 bytes; iv = b'the iv: 16 bytes'
 # tail: XOR data[1030:] with ord(appid[-2])
@@ -23,8 +24,13 @@ dec = head + tail
 open(OUT, "wb").write(dec)
 
 import struct
-be, idx_len, body_len, marker, file_count = struct.unpack(">BIIBI", dec[:14])
+# 真实布局（2026-11-30 修正）：14 字节定长头 >BIIIB（magic/ver/idxLen/bodyLen/marker），
+# fileCount 是索引区首 4 字节（索引区共 idxLen 字节 = 4 + N 条目），随后为 bodyLen 字节主体。
+# 校验式：14 + idxLen + bodyLen == len(dec)（主包实测 14+3914+3214565 = 3218493 ✓）。
+be, ver, idx_len, body_len, marker = struct.unpack(">BIIIB", dec[:14])
+file_count = struct.unpack(">I", dec[14:18])[0]
 total = 14 + idx_len + body_len
 print("first byte: 0x%02x (want 0xbe)" % dec[0])
-print("idx_len=%d body_len=%d marker=0x%02x file_count=%d" % (idx_len, body_len, marker, file_count))
+print("ver=%d idx_len=%d body_len=%d marker=0x%02x file_count=%d"
+      % (ver, idx_len, body_len, marker, file_count))
 print("total_check: %d == dec.len %d -> %s" % (total, len(dec), total == len(dec)))

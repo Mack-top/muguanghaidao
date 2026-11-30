@@ -130,7 +130,8 @@ local_project/                       ← 微信开发者工具导入这个目录
 ### 本地运行的三个必要条件（均已应用）
 
 1. **小游戏测试号 AppID**（游客模式 touristappid 不提供小游戏模式）：
-   申请入口 `https://mp.weixin.qq.com/wxamp/sandbox?doc=1`，扫码后取「小游戏测试号」的 AppID，
+   实测步骤见本地知识引用 `../docs/local_reference/01_微信小游戏测试号申请.md`
+   （原出处为微信官方测试号申请页面，离线可按本地文档复现），取「小游戏测试号」的 AppID，
    填入 `project.config.json → appid`（当前已填 `wxde2c6ed32b38722d`）。
 2. **subpackages/script/game.js 尾部有 1 行 DevTools 兼容补丁**（已应用，仅本地副本）：
    - 原版第 2251 行 `require("subpackages/script/game.js")` → 改为 `require("game.js")`

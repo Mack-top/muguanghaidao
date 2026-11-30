@@ -1,0 +1,36 @@
+{
+ "id": "ev_f1e2cda5fca3c0c28164663b61e2bf1392e48fd860b59d7c3dfd69458d008bff",
+ "subject": {
+  "kind": "text",
+  "sha256": "90a55892f435fed333612ea42f16d4b019c1aa96f9d4e0b6635355efc475c13c",
+  "name": "01_微信小游戏测试号申请.md"
+ },
+ "operation": "local_knowledge_reference",
+ "params": {
+  "path": "docs/local_reference/01_微信小游戏测试号申请.md"
+ },
+ "result": {
+  "plain_english": "本地知识引用01：替代微信官方测试号申请外链的本地实测指引(fnd_18口径)",
+  "size": 2294
+ },
+ "summary": "本地知识引用01：替代微信官方测试号申请外链的本地实测指引(fnd_18口径)",
+ "confidence": "inferred",
+ "authority": "original-files",
+ "environment": {
+  "clean_room": false,
+  "engine": "builtin",
+  "engine_version": "0.6.1",
+  "host": "linux-x86_64"
+ },
+ "limitations": [
+  {
+   "code": "snapshot",
+   "message": "sha256 captured at evidence creation time (2026-11-30)"
+  }
+ ],
+ "coverage": {
+  "status": "unknown"
+ },
+ "locations": [],
+ "links": []
+}
