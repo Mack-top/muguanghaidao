@@ -1,6 +1,9 @@
 const crypto = require('crypto');
 const fs = require('fs');
-const raw = fs.readFileSync('D:/Work/git_xiaoyouxi/暮光海岛/ev_stage/wx40672c6f884bb771_222.wxapkg');
+const path = require('path');
+// 2026-11-30 审计修复：原为硬编码 D:/Work/... 绝对路径，改为仓库相对 + 命令行覆盖。
+const src = process.argv[2] || path.join(__dirname, 'wx40672c6f884bb771_222.wxapkg');
+const raw = fs.readFileSync(src);
 const wxids = ['wxid_2qnpparlird422_162e','wxid_cdz5kpyfuwxa22_6043','wxid_relmgn8d87kd22_f200'];
 const iv = Buffer.from('the iv: 16 bytes');
 for (const wxid of wxids) {

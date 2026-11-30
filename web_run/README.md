@@ -1,18 +1,26 @@
-# 暮光海岛 · Web 研究环境
+# 暮光海岛 · Web 研究环境（已归档）
+
+> **⚠️ 2026-11-30 归档说明**：本目录曾是"双服务"运行栈（`serve_cdn.py` 9234 + `serve_web.py` 9235）。
+> 该栈已被单进程版 **`web/serve.py`**（同端口 9234，含查询串解析、304/gzip 缓存、0.0.0.0 绑定、
+> 预览代理兼容）取代。运行时文件（game.js / 分包 / bundle / polyfill / 页面）已与 `web/` 完全一致，
+> 为避免两份副本漂移，已从本目录移除——**请改用 `../web/`**（启动脚本 `../启动Web验收.bat` 已指向新版）。
+>
+> 本目录仅保留**历史证据工件**：验收截图（`web_*.png`）、验收过程控制台日志（`console_*.txt`、
+> `.playwright-cli/`）、运行时清单存档（`_reference/`），以及下方的修复史记录（fnd_18 验收链路）。
 
 把微信小游戏构建产物（Cocos Creator 3.8.4 / wechatgame）在**浏览器**里启动的本地实验环境。
 不改动原版游戏文件，通过一层 `wx` API 兼容层补齐微信运行时能力。
 
-## 启动
+## 启动（历史方案，已废弃）
 
 需要两个本地服务（两个终端窗口）：
 
 ```bash
 # 终端 1：原厂 CDN 静态资源镜像（已有）
-python D:/Work/git_xiaoyouxi/暮光海岛/serve_cdn.py          # 127.0.0.1:9234
+python serve_cdn.py          # 127.0.0.1:9234
 
 # 终端 2：Web 页面与游戏包服务
-python D:/Work/git_xiaoyouxi/暮光海岛/web_run/serve_web.py  # 127.0.0.1:9235
+python web_run/serve_web.py  # 127.0.0.1:9235
 ```
 
 浏览器打开：**http://127.0.0.1:9235/**

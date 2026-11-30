@@ -173,9 +173,22 @@
 
   // ---------- network ----------
   var DEMO_MODE = true;   // 离线演示模式：拦截登录，注入模拟会话，用于 Web 功能验收
+
+  // ---------- URL 归一化（预览代理兼容） ----------
+  // 本地化补丁把资源根写死为 http://127.0.0.1:9234/...。当页面从其他源加载
+  // （如沙箱预览代理 https://{port}-{id}.e2b.app）时，绝对 127.0.0.1 地址会打到
+  // 用户自己的机器而失败。改写为源相对路径后两种场景都成立：本地时 "/" 仍解析到
+  // 127.0.0.1:9234；预览代理时解析到代理主机，由代理转发回本服务器。
+  function toFetchable(url) {
+    var u = String(url == null ? '' : url);
+    var m = /^https?:\/\/(?:127\.0\.0\.1|localhost)(?::\d+)?(\/.*)?$/i.exec(u);
+    if (m) return m[1] || '/';
+    return u;
+  }
+
   function httpRequest(opts) {
     opts = opts || {};
-    var url = opts.url || '';
+    var url = toFetchable(opts.url || '');
     var method = (opts.method || 'GET').toUpperCase();
     var task = { abort: function () { if (xhr) xhr.abort(); } };
     var xhr = null;
@@ -225,6 +238,7 @@
     if (DEMO_MODE) {
       var allowedHost = /^(https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$))/i.test(url)
         || /^(file:|data:|blob:)/i.test(url)
+        || url.charAt(0) === '/'      // 源相对路径（含改写后的本地镜像 /mix-game/...）
         || /\/mix-game\//.test(url);
       if (!allowedHost) {
         console.warn('[wx-polyfill][DEMO] 拦截非白名单请求 ->', url);
@@ -394,14 +408,14 @@
   }
   var fs = {
     access: function (o) {
-      var p = o.filePath;
-      if (isVirtualPath(p)) { o && o.success && o.success(); return; }
+      var p = toFetchable(o.filePath);
+      if (isVirtualPath(o.filePath)) { o && o.success && o.success(); return; }
       // Memory map has no real FS; for HTTP paths honour the HTTP status.
       fetch(p).then(function (r) { r.ok ? (o && o.success && o.success()) : (o && o.fail && o.fail({ errMsg: 'access fail ' + r.status })); })
         .catch(function (e) { o && o.fail && o.fail({ errMsg: String(e) }); });
     },
     readFile: function (o) {
-      var p = o.filePath, enc = o.encoding;
+      var p = toFetchable(o.filePath), enc = o.encoding;
       if (isVirtualPath(p)) { o.success && o.success({ data: vfsRead(p, enc === 'utf8' || enc === 'utf-8') }); return; }
       fetch(p).then(function (r) {
         if (!r.ok) { o.fail && o.fail({ errMsg: 'readFile fail ' + r.status }); return; }
@@ -415,10 +429,10 @@
       // Default (no encoding) returns text, matching the previous behaviour;
       // only an explicit non-utf8 encoding requests a binary ArrayBuffer.
       if (wantText || !encoding) {
-        var text = syncFetch(path);
+        var text = syncFetch(toFetchable(path));
         return text === null ? '' : text;
       }
-      var buf = syncFetch(path, 'arraybuffer');
+      var buf = syncFetch(toFetchable(path), 'arraybuffer');
       return buf === null ? new ArrayBuffer(0) : buf;
     },
     copyFile: function (o) {
@@ -459,8 +473,8 @@
     createImage: function () { return new Image(); },
     createInnerAudioContext: function () {
       var a = new Audio();
-      return {
-        src: '', autoplay: false, loop: false, volume: 1, duration: 0, currentTime: 0, paused: true,
+      var audio = {
+        autoplay: false, loop: false, volume: 1, duration: 0, currentTime: 0, paused: true,
         play: function () { return a.play(); }, pause: function () { a.pause(); },
         stop: function () { a.pause(); a.currentTime = 0; },
         destroy: function () { a.pause(); },
@@ -470,6 +484,14 @@
         onPlay: noop, onPause: noop, onStop: noop, onTimeUpdate: noop,
         offCanplay: noop, offError: noop, offEnded: noop
       };
+      // Rewrite absolute 127.0.0.1 URLs to origin-relative (preview proxy safe).
+      try {
+        Object.defineProperty(audio, 'src', {
+          get: function () { return a.src; },
+          set: function (v) { a.src = toFetchable(v); }
+        });
+      } catch (e) { audio.src = ''; }
+      return audio;
     },
 
     getStorageSync: function (k) { return store[k] !== undefined ? store[k] : ''; },
@@ -485,7 +507,7 @@
     downloadFile: function (o) {
       var progressCbs = [];
       var req = httpRequest({ url: o.url, success: function (res) {
-        o.success && o.success({ tempFilePath: o.url, statusCode: res.statusCode, data: res.data });
+        o.success && o.success({ tempFilePath: toFetchable(o.url), statusCode: res.statusCode, data: res.data });
       }, fail: o.fail, complete: o.complete });
       req.onProgressUpdate = function (cb) { if (cb) progressCbs.push(cb); return req; };
       req.offProgressUpdate = function (cb) {
@@ -607,6 +629,7 @@
   // ---------- window.fsUtils (consumed by engine-adapter) ----------
   function syncFetch(path, responseType) {
     // Synchronous XHR is required because the Cocos engine calls read*Sync.
+    path = toFetchable(path);
     var xhr = new XMLHttpRequest();
     xhr.open('GET', path, false);
     if (responseType) xhr.responseType = responseType;
@@ -623,14 +646,14 @@
       var wantText = (encoding === 'utf8' || encoding === 'utf-8');
       if (isVirtualPath(path)) return vfsRead(path, wantText);
       if (wantText || !encoding) {
-        var text = syncFetch(path);
+        var text = syncFetch(toFetchable(path));
         return text === null ? '' : text;
       }
-      var buf = syncFetch(path, 'arraybuffer');
+      var buf = syncFetch(toFetchable(path), 'arraybuffer');
       return buf === null ? new ArrayBuffer(0) : buf;
     },
     readJsonSync: function (path) {
-      var text = isVirtualPath(path) ? vfsRead(path, true) : syncFetch(path);
+      var text = isVirtualPath(path) ? vfsRead(path, true) : syncFetch(toFetchable(path));
       if (text === null || text === '') return isVirtualPath(path) ? {} : new Error('readJsonSync failed: ' + path);
       try { return JSON.parse(text); } catch (e) { return e; }
     },
@@ -650,22 +673,22 @@
     downloadFile: function (url, dest, headers, cb) {
       if (typeof dest === 'function') { cb = dest; dest = null; }
       else if (typeof headers === 'function') { cb = headers; headers = null; }
-      fetch(url).then(function (r) { return r.arrayBuffer(); })
+      fetch(toFetchable(url)).then(function (r) { return r.arrayBuffer(); })
         .then(function (b) {
           if (dest && isVirtualPath(dest)) vfs[dest] = strFromArrayBuffer(b);
           cb && cb(null, b);
         }).catch(function (e) { cb && cb(e); });
     },
     readText: function (path, cb) {
-      fetch(path).then(function (r) { return r.text(); })
+      fetch(toFetchable(path)).then(function (r) { return r.text(); })
         .then(function (t) { cb && cb(null, t); }).catch(function (e) { cb && cb(e); });
     },
     readArrayBuffer: function (path, cb) {
-      fetch(path).then(function (r) { return r.arrayBuffer(); })
+      fetch(toFetchable(path)).then(function (r) { return r.arrayBuffer(); })
         .then(function (b) { cb && cb(null, b); }).catch(function (e) { cb && cb(e); });
     },
     readJson: function (path, cb) {
-      fetch(path).then(function (r) { return r.json(); })
+      fetch(toFetchable(path)).then(function (r) { return r.json(); })
         .then(function (j) { cb && cb(null, j); }).catch(function (e) { cb && cb(e); });
     },
     loadSubpackage: function (name, cb) { loadSubpackage({ name: name, success: function () { cb && cb(null); }, fail: function (e) { cb && cb(e); } }); },

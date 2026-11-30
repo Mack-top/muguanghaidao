@@ -28,7 +28,7 @@ local_project/                       ← 微信开发者工具导入这个目录
 
 ## 二、怎么跑（两步：先起镜像服务器，再开 DevTools）
 
-**第 1 步 — 启动本地资源镜像**（双击 `D:\Work\git_xiaoyouxi\暮光海岛\start_mirror.bat`，或命令行 `python serve_cdn.py`）：
+**第 1 步 — 启动本地资源镜像**（双击仓库根的 `start_mirror.bat`，或命令行 `python serve_cdn.py`（在仓库根执行））：
 
 ```
 镜像服务: http://127.0.0.1:9234/mix-game/mr_wx_online/
@@ -41,7 +41,7 @@ local_project/                       ← 微信开发者工具导入这个目录
 **第 2 步 — 微信开发者工具**：
 
 1. 打开**微信开发者工具** → **导入项目**
-2. 目录选：`D:\Work\git_xiaoyouxi\暮光海岛\local_project`
+2. 目录选：仓库根下的 `local_project`（本目录）
 3. AppID：测试号已预置（`wxde2c6ed32b38722d`，游客模式无小游戏模式）
 4. 确认详情面板里 **「不校验合法域名」** 已勾选（已预置 `urlCheck: false`）
 5. 编译运行
@@ -66,9 +66,9 @@ local_project/                       ← 微信开发者工具导入这个目录
 - 解密方法：V1MMWX 格式，AES-256-CBC 密钥 = `PBKDF2-SHA1(AppID, 'saltiest', 1000, 32)`，iv = `the iv: 16 bytes`，尾部 XOR `0x37`（fnd_2 / `../ev_stage/decrypt2.py` 可复现）
 - 主包 53 文件全提取（fnd_3）、script 分包 2 文件（fnd_12）、SHA-256 均已登记
 - 技术栈：Cocos Creator 3.8.4 + wechatgame + Spine/meshopt wasm（fnd_4）
-- 后端架构与协议还原（257 请求 + 290 推送，OpCode+10000 配对规律）：fnd_13~fnd_17
+- 后端架构与协议还原（259 请求 + 311 推送/响应，756 消息 / 2280 字段；OpCode+10000 配对规律，233/237 精确吻合：fnd_13~fnd_17。旧口径 257/290 为第 2 轮按消息类名粗查值，已废弃）
 - 完整报告：`../暮光海岛_调查报告.md` ｜ 协议文档：`../暮光海岛_协议还原.md` + `../protocol_dump/*.proto`
-- 调查证据账本：`../investigation.cany/`（25 条工件证据、17 条结论，可复查）
+- 调查证据账本：`../investigation.cany/`（32 条工件证据、20 条结论 fnd_1~fnd_20，可复查；2026-11-30 补录 fnd_19/fnd_20）
 
 ## 五、本地化改造清单（2026-11-29，原厂资料 → 本地）
 

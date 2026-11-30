@@ -7,12 +7,15 @@
 import os
 import ssl
 import sys
+import hashlib
+import urllib.parse
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cdn_mirror")
 ORIGIN = "https://incubator-static.easygame2021.com/"
-PORT = 9234
+PORT = int(os.environ.get("MGHD_PORT", "9234"))
+HOST = os.environ.get("MGHD_HOST", "127.0.0.1")  # 容器/预览环境可设 MGHD_HOST=0.0.0.0
 
 MIME = {
     ".json": "application/json",
@@ -54,7 +57,8 @@ class Handler(BaseHTTPRequestHandler):
         sys.stdout.write("[srv] %s\n" % (fmt % args))
 
     def _resolve(self, path):
-        path = path.split("?")[0].lstrip("/")
+        path = urllib.parse.urlsplit(path).path
+        path = urllib.parse.unquote(path).lstrip("/")
         fn = _safe_join(ROOT, path)
         if not fn:
             return None, None
@@ -84,12 +88,26 @@ class Handler(BaseHTTPRequestHandler):
             return
         ext = os.path.splitext(fn)[1].lower()
         ctype = MIME.get(ext, "application/octet-stream")
-        with open(fn, "rb") as f:
-            data = f.read()
+        try:
+            with open(fn, "rb") as f:
+                data = f.read()
+        except OSError as e:
+            self.send_error(500, "read failed: %s" % e)
+            return
+        etag = '"%s"' % hashlib.md5(data).hexdigest()
+        inm = self.headers.get("If-None-Match")
+        if inm and inm == etag:
+            self.send_response(304)
+            self.send_header("ETag", etag)
+            self.end_headers()
+            return
         self.send_response(200)
         self.send_header("Content-Type", ctype)
         self.send_header("Content-Length", str(len(data)))
         self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("ETag", etag)
+        self.send_header("Cache-Control", "public, max-age=300")
         self.end_headers()
         self.wfile.write(data)
 
@@ -100,15 +118,16 @@ class Handler(BaseHTTPRequestHandler):
             return
         self.send_response(200)
         self.send_header("Content-Length", str(os.path.getsize(fn)))
+        self.send_header("Content-Type", MIME.get(os.path.splitext(fn)[1].lower(), "application/octet-stream"))
         self.send_header("Access-Control-Allow-Origin", "*")
         self.end_headers()
 
 
 if __name__ == "__main__":
     os.makedirs(ROOT, exist_ok=True)
-    srv = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
+    srv = ThreadingHTTPServer((HOST, PORT), Handler)
     print("mirror root: %s" % ROOT)
-    print("listening:   http://127.0.0.1:%d/  (origin fallback: %s)" % (PORT, ORIGIN))
+    print("listening:   http://%s:%d/  (origin fallback: %s)" % (HOST, PORT, ORIGIN))
     print("Ctrl+C to stop. Keep this running while the game runs in DevTools.")
     try:
         srv.serve_forever()

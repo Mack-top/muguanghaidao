@@ -1,0 +1,36 @@
+{
+ "id": "ev_fe039258d92fe7733c6ff74aa5fb146ac98e83f8e8f97556e0e042bc676efb72",
+ "subject": {
+  "kind": "text",
+  "sha256": "ac87e41b32ce20391124cd6d4a3576652c52c80dba57efd9bfac2f6ebd33bbfc",
+  "name": "settings.f38d5.json"
+ },
+ "operation": "localization_patch_inventory",
+ "params": {
+  "path": "local_project/src/settings.f38d5.json"
+ },
+ "result": {
+  "plain_english": "local_project/src/settings.f38d5.json 的 assets.server 已指向 http://127.0.0.1:9234/mix-game/mr_wx_online/（本地镜像根）",
+  "size": 2182
+ },
+ "summary": "local_project/src/settings.f38d5.json 的 assets.server 已指向 http://127.0.0.1:9234/mix-game/mr_wx_online/（本地镜像根）",
+ "confidence": "inferred",
+ "authority": "original-files",
+ "environment": {
+  "clean_room": false,
+  "engine": "builtin",
+  "engine_version": "0.6.1",
+  "host": "linux-x86_64"
+ },
+ "limitations": [
+  {
+   "code": "snapshot",
+   "message": "sha256 captured at evidence creation time (2026-11-30); mutable artifacts may change later"
+  }
+ ],
+ "coverage": {
+  "status": "unknown"
+ },
+ "locations": [],
+ "links": []
+}

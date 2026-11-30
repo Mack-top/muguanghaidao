@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
-const source = fs.readFileSync(path.join(__dirname, '../web_run/wx-polyfill.js'), 'utf8');
+const source = fs.readFileSync(path.join(__dirname, '../web/wx-polyfill.js'), 'utf8');
 const disk = new Map();
 function boot() {
   const calls = { requests: [], sockets: [], sent: [], timers: [] };
@@ -106,4 +106,27 @@ env = boot();
 assert.ok(typeof env.context.WXWebAssembly.Module === 'function');
 assert.ok(typeof env.context.WXWebAssembly.Memory === 'function');
 results.wxwasm_exposes_native_constructors = true;
+
+// 2026-11-30: absolute localhost asset URLs are rewritten to origin-relative
+// paths, so the page works behind a reverse-proxy preview origin as well.
+env = boot();
+env.context.wx.request({ url: 'http://127.0.0.1:9234/mix-game/remote/resources/config.1be56.json?v=3', success() {}, complete() {} });
+env.flush();
+assert.equal(env.calls.requests.length, 1);
+assert.equal(env.calls.requests[0].url, '/mix-game/remote/resources/config.1be56.json?v=3');
+// localhost variant rewritten too; and origin-relative URLs pass the DEMO allowlist.
+env = boot();
+env.context.wx.request({ url: 'http://localhost:9234/assets/main/config.73cd7.json', success() {}, complete() {} });
+env.flush();
+assert.equal(env.calls.requests[0].url, '/assets/main/config.73cd7.json');
+results.localhost_asset_urls_rewritten_to_origin_relative = true;
+
+// The DEMO allowlist must still block external hosts while allowing same-origin.
+env = boot();
+httpFailed = false;
+env.context.wx.request({ url: 'https://game-account.easygame2021.com/user/login', fail() { httpFailed = true; }, complete() {} });
+env.flush();
+assert.equal(httpFailed, true);
+assert.equal(env.calls.requests.length, 0);
+results.demo_allowlist_still_blocks_real_backends = true;
 console.log(JSON.stringify(results, null, 2));

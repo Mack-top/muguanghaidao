@@ -1,0 +1,61 @@
+# 暮光海岛 · 独立 Web 验收环境（canonical）
+
+把微信小游戏《暮光海岛》构建产物（Cocos Creator 3.8.4 / wechatgame）在**浏览器**里运行的
+单进程本地环境。不改动原版游戏文件：通过一层 `wx` API 兼容层（`wx-polyfill.js`）补齐微信
+运行时能力，并从本地 CDN 镜像（`../cdn_mirror/`）加载全部远程资源。
+
+> 本目录是**唯一权威运行副本**（2026-11-30 审计裁定）。旧双服务栈 `web_run/` 已归档为纯
+> 证据工件目录，其运行时文件已删除，防止两份副本漂移。
+
+## 启动
+
+```bash
+python web/serve.py            # 默认绑定 0.0.0.0:9234（容器/预览环境）
+MGHD_HOST=127.0.0.1 python web/serve.py   # 仅本机使用
+MGHD_PORT=9235 python web/serve.py        # 自定义端口
+```
+
+或双击仓库根的 **`启动Web验收.bat`**（自动拉起服务并打开验收台）。
+
+| 入口 | 地址 |
+|---|---|
+| 游戏页面 | http://127.0.0.1:9234/ |
+| 功能验收台（截图 + 探针 + 自检） | http://127.0.0.1:9234/acceptance.html |
+| 镜像资源 | http://127.0.0.1:9234/mix-game/...（映射 `../cdn_mirror/mix-game/...`） |
+
+## 服务器行为（2026-11-30 审计修复后）
+
+- **路径解析**：容忍查询串（`?v=123`）、URL 片段与百分号编码；`realpath` 包含性检查阻断
+  `..`/兄弟目录穿越（读取与下载两条路都堵死）。
+- **缓存协商**：每个响应带 `ETag` + `Last-Modified`，命中返回 304——2.46MB 引擎与 174MB
+  镜像不再每次全量重拉；`Cache-Control: public, max-age=300`。
+- **gzip**：html/js/json/css/txt 等文本资产按 `Accept-Encoding` 压缩传输（game.js 2.46MB →
+  ~0.59MB）。
+- **安全头**：`X-Content-Type-Options: nosniff`；CDN 回源保持默认 TLS 校验（无 CERT_NONE）。
+- **单进程**：同时服务 Web 页面（`web/`）与镜像（`cdn_mirror/`），不再需要 9235 二号服务。
+
+## 浏览器侧（wx-polyfill.js）
+
+- **离线演示模式（`DEMO_MODE = true`）**：拦截平台登录并注入模拟会话；非白名单外联
+  （真实账号服 / 游戏服 / 第三方）一律 `demo-blocked`，只放行本地回环与 `/mix-game/` 镜像。
+  **登录墙属预期**：`wx.login` 返回假 code，正式账号服会以 40029 拒绝——服务器权威架构
+  （调查报告 fnd_13），本地无法伪造。
+- **URL 归一化（2026-11-30 新增）**：游戏配置硬编码的 `http://127.0.0.1:9234/...` 会被改写为
+  源相对路径——本机运行时解析到 127.0.0.1:9234，在反向代理预览环境（如沙箱
+  `https://{port}-{id}.e2b.app`）解析到代理主机，两种场景均可用。
+- 其余修复史（WXWebAssembly 原生构造器、WS send 解包、存储持久化、HTTP 一次结算、
+  分包失败上报等）见 `../audit/代码审计报告.md` 与 `../audit/reproduce_polyfill.cjs` 回归探针。
+
+## 回归验证
+
+```bash
+python audit/reproduce_python.py     # 服务器行为 + 穿越阻断 + 校验器断言
+node audit/reproduce_polyfill.cjs    # polyfill 行为断言（含 URL 归一化）
+```
+
+两条探针全绿 = 本环境当前交付口径。
+
+## 已知边界
+
+- 完整进游戏需真实微信环境（服务器权威），本环境用于 UI/资源/协议/引擎启动验收。
+- `tools_automator/`（Node 自动化）是独立子项目，与浏览器验收互不依赖。

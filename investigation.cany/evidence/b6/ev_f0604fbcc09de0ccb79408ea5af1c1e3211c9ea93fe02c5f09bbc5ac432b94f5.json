@@ -1,0 +1,36 @@
+{
+ "id": "ev_f0604fbcc09de0ccb79408ea5af1c1e3211c9ea93fe02c5f09bbc5ac432b94f5",
+ "subject": {
+  "kind": "text",
+  "sha256": "b68a5b40b40ba507cb6abc29c3fe7634879d58ab9362d31a35a98fa5df3b9194",
+  "name": "_missing_classified.json"
+ },
+ "operation": "missing_classification",
+ "params": {
+  "path": "cdn_mirror/_missing_classified.json"
+ },
+ "result": {
+  "plain_english": "_missing.txt 分类结果：3741 条 origin_404_expected、407 条 socket_bind_conflict（瞬时）、1 条 other",
+  "size": 703829
+ },
+ "summary": "_missing.txt 分类结果：3741 条 origin_404_expected、407 条 socket_bind_conflict（瞬时）、1 条 other",
+ "confidence": "inferred",
+ "authority": "original-files",
+ "environment": {
+  "clean_room": false,
+  "engine": "builtin",
+  "engine_version": "0.6.1",
+  "host": "linux-x86_64"
+ },
+ "limitations": [
+  {
+   "code": "snapshot",
+   "message": "sha256 captured at evidence creation time (2026-11-30); mutable artifacts may change later"
+  }
+ ],
+ "coverage": {
+  "status": "unknown"
+ },
+ "locations": [],
+ "links": []
+}

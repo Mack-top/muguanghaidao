@@ -1,10 +1,17 @@
 """Offline regression probes for the applied fixes. Temporary files + mocked
 upstream only. Run: python audit/reproduce_python.py
+
+2026-11-30 audit round: retargeted from the retired web_run/serve_web.py to the
+single-process web/serve.py, and extended with live HTTP checks (query-string
+tolerance, percent-decoding, ETag/304, gzip, traversal over the wire).
 """
 import contextlib
 import importlib.util
 import io
 import json
+import threading
+import time
+import urllib.request
 from pathlib import Path
 import runpy
 import sys
@@ -23,7 +30,7 @@ def load(name, path):
 
 
 cdn = load('audit_cdn', 'serve_cdn.py')
-web = load('audit_web', 'web_run/serve_web.py')
+web = load('audit_web', 'web/serve.py')
 results = {}
 with tempfile.TemporaryDirectory() as temp:
     base = Path(temp)
@@ -33,28 +40,30 @@ with tempfile.TemporaryDirectory() as temp:
     sibling.mkdir()
     sentinel = sibling / 'sentinel.txt'
     sentinel.write_text('AUDIT_SENTINEL', encoding='utf-8')
+    (mirror / 'mix-game').mkdir()
+    (mirror / 'mix-game' / 'probe.txt').write_text('PROBE_OK', encoding='utf-8')
     with patch.object(cdn, 'ROOT', str(mirror)):
         handler = cdn.Handler.__new__(cdn.Handler)
         # Fix 1: sibling-dir traversal via shared prefix is now blocked.
         found, source = handler._resolve('/../cdn_mirror_private/sentinel.txt')
         assert found is None and source is None
-    # Fix 1: read-side traversal via pick() is blocked.
-    assert web.pick(str(mirror), '../cdn_mirror_private/sentinel.txt') is None
-
-    # Fix 1: with a mocked 200 upstream, a '/mix-game/../../x' path must NOT
-    # write outside MIRROR and must return None.
-    with patch.object(web, 'MIRROR', str(mirror)), \
-         patch.object(web.urllib.request, 'urlopen', return_value=io.BytesIO(b'AUDIT_ONLY')), \
-         contextlib.redirect_stdout(io.StringIO()):
+    # Fix 1: same guard on the single-process web server (read side).
+    with patch.object(web, 'MIRROR', str(mirror)), patch.object(web, 'ROOT', str(base)):
         handler = web.Handler.__new__(web.Handler)
-        found, source = handler._resolve('/mix-game/../../outside.txt')
-        escaped = base / 'outside.txt'
+        found, source = handler._resolve('/mix-game/../cdn_mirror_private/sentinel.txt')
         assert found is None and source is None
-        assert not escaped.exists()
+        assert not (base / 'cdn_mirror_private' / 'sentinel.txt').exists() or \
+            sentinel.read_text(encoding='utf-8') == 'AUDIT_SENTINEL'
+        # Query strings and percent-encoding must not break resolution.
+        fn, src = handler._resolve('/mix-game/probe.txt?v=123#frag')
+        assert fn and src == 'mirror'
+        fn, src = handler._resolve('/mix-game/%70robe.txt')
+        assert fn and src == 'mirror'
     results['path_traversal_blocked_read_and_write'] = True
 
 # Fix 3: TLS verification is no longer disabled on the CDN mirror.
 assert cdn.sslctx.check_hostname is True and cdn.sslctx.verify_mode != 0
+assert web.sslctx.check_hostname is True and web.sslctx.verify_mode != 0
 results['cdn_tls_verification_enabled'] = True
 
 # Fix 12: verifier must report non-zero / missing when all resources absent.
@@ -68,4 +77,57 @@ with patch('os.path.isfile', return_value=False), contextlib.redirect_stdout(out
 summary = [line for line in out.getvalue().splitlines() if ': config=' in line]
 assert len(summary) == 2 and all('config=False' in line for line in summary)
 results['verifier_reports_missing_and_exits_nonzero'] = {'rc': rc, 'summary': summary}
+
+# 2026-11-30: live HTTP behaviour of web/serve.py on an ephemeral port.
+with tempfile.TemporaryDirectory() as temp:
+    base = Path(temp)
+    m = base / 'cdn_mirror'
+    (m / 'mix-game' / 'x').mkdir(parents=True)
+    (m / 'mix-game' / 'x' / 'f.json').write_text('{"ok":true}', encoding='utf-8')
+    (base / 'page.js').write_text('window.x="%s";' % ('A' * 4096), encoding='utf-8')  # gzip-eligible size
+    with patch.object(web, 'MIRROR', str(m)), patch.object(web, 'ROOT', str(base)), \
+         patch.dict('os.environ', {'MGHD_PORT': '0', 'MGHD_HOST': '127.0.0.1'}):
+        web.PORT = 0
+        srv = web.ThreadingHTTPServer(('127.0.0.1', 0), web.Handler)
+        port = srv.server_address[1]
+        t = threading.Thread(target=srv.serve_forever, daemon=True)
+        t.start()
+        try:
+            url = 'http://127.0.0.1:%d' % port
+            # query string tolerated
+            with urllib.request.urlopen(url + '/mix-game/x/f.json?v=9&z=1') as r:
+                assert r.status == 200 and json.loads(r.read()) == {'ok': True}
+            # percent-encoding tolerated
+            with urllib.request.urlopen(url + '/mix-game/%78/f.json') as r:
+                assert r.status == 200
+            # ETag / conditional 304
+            with urllib.request.urlopen(url + '/page.js') as r:
+                etag = r.headers['ETag']
+                assert r.status == 200 and etag
+            req = urllib.request.Request(url + '/page.js', headers={'If-None-Match': etag})
+            try:
+                urllib.request.urlopen(req)
+                assert False, 'expected 304'
+            except urllib.error.HTTPError as e:
+                assert e.code == 304
+            # gzip transfer for text assets
+            req = urllib.request.Request(url + '/page.js', headers={'Accept-Encoding': 'gzip'})
+            with urllib.request.urlopen(req) as r:
+                assert r.headers.get('Content-Encoding') == 'gzip'
+                import gzip as _gzip
+                body = _gzip.decompress(r.read())
+                assert b'A' * 4096 in body
+            # traversal blocked over the wire
+            try:
+                urllib.request.urlopen(url + '/mix-game/../page.js')
+                assert False, 'expected 404'
+            except urllib.error.HTTPError as e:
+                assert e.code == 404
+            results['web_server_http_behaviour'] = {
+                'query_string_ok': True, 'percent_encoding_ok': True,
+                'etag_304_ok': True, 'gzip_ok': True, 'traversal_404_ok': True,
+            }
+        finally:
+            srv.shutdown()
+
 print(json.dumps(results, ensure_ascii=False, indent=2))

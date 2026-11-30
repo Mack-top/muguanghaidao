@@ -1,0 +1,36 @@
+{
+ "id": "ev_74353a242acb01238fac7f3b1196352328ea55c8aa17edb381af130b0ddf3247",
+ "subject": {
+  "kind": "binary",
+  "sha256": "36fae8e43f345603f329e01ed1e53e9a398af6f9591ff381e03f8f5e7d4b691f",
+  "name": "game.js"
+ },
+ "operation": "localization_patch_inventory",
+ "params": {
+  "path": "local_project/subpackages/script/game.js"
+ },
+ "result": {
+  "plain_english": "local_project/subpackages/script/game.js 本地化副本：31 处 CDN 域名替换 + 1 处 require 补丁，MD5 42de216b65b8f52c6d7f8c18740970ee / 8,215,364B，LF 行尾",
+  "size": 8215364
+ },
+ "summary": "local_project/subpackages/script/game.js 本地化副本：31 处 CDN 域名替换 + 1 处 require 补丁，MD5 42de216b65b8f52c6d7f8c18740970ee / 8,215,364B，LF 行尾",
+ "confidence": "inferred",
+ "authority": "original-files",
+ "environment": {
+  "clean_room": false,
+  "engine": "builtin",
+  "engine_version": "0.6.1",
+  "host": "linux-x86_64"
+ },
+ "limitations": [
+  {
+   "code": "snapshot",
+   "message": "sha256 captured at evidence creation time (2026-11-30); mutable artifacts may change later"
+  }
+ ],
+ "coverage": {
+  "status": "unknown"
+ },
+ "locations": [],
+ "links": []
+}
