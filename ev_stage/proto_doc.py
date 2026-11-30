@@ -39,6 +39,7 @@ c2s_ops = [r["req_op"] for r in rows]
 STATS = {
     "c2s": len(c2s), "s2c": len(s2c),   # 口径：全部消息数（含少量无 OpCode 条目）
     "c2s_op_min": min(c2s_ops), "c2s_op_max": max(c2s_ops),
+    "s2c_op_count": len(s2c_ops),
     "s2c_op_min": min(s2c_ops), "s2c_op_max": max(s2c_ops),
     "paired": len(paired), "exact": len(exact),
     "off1": len(off1), "off1_ops": off1_op,
@@ -133,11 +134,27 @@ for k in SAMPLES:
         doc.append(f"| {f['num']} | {f['name']} | {f['type']} | {'是' if f['repeated'] else '否'} |")
 
 doc.append(f"\n## 5. 完整消息清单\n")
-doc.append(f"- Client2Server：259 条（client2server.proto）")
-doc.append(f"- Server2Client：311 条（server2client.proto）")
-doc.append(f"- protocol 共享类型：155 条（common.proto）")
-doc.append(f"- common 共享类型：31 条（shared_common.proto）")
+doc.append(f"- Client2Server：{STATS['c2s']} 条（client2server.proto）")
+doc.append(f"- Server2Client：{STATS['s2c']} 条（server2client.proto，其中 {STATS['s2c'] - STATS['s2c_op_count']} 条无 OpCode）")
+doc.append(f"- protocol 共享类型：{STATS['protocol']} 条（common.proto）")
+doc.append(f"- common 共享类型：{STATS['common']} 条（shared_common.proto）")
 doc.append(f"- 全部消息的机器可读定义：`protocol_dump/protocol_raw.json`、配对表 `protocol_dump/protocol_map.json`\n")
+
+# 附：共享类型中的独立 OpCode（好友服 FS 子协议）——2026-11-30 审计 P2-7 落地
+shared_rows = sorted(
+    ((k.split(".", 1)[1], v["opcode"], len(v["fields"]))
+     for k, v in d.items()
+     if (k.startswith("protocol.") or k.startswith("common.")) and v["opcode"]),
+    key=lambda x: x[1])
+doc.append("\n## 附. 共享类型中的独立 OpCode（好友服 FS 子协议）\n")
+doc.append("protocol/common 两命名空间的复合类型主体不带 OpCode、嵌入各消息中；以下 "
+           f"{len(shared_rows)} 条例外，自带独立 OpCode（1001–1005 会话类与 50000–50025 好友服），"
+           "走独立连接/子协议通道：\n")
+doc.append("| OpCode | 消息 | 字段数 |")
+doc.append("|---|---|---|")
+for _name, _op, _fc in shared_rows:
+    doc.append(f"| {_op} | {_name} | {_fc} |")
+doc.append("")
 
 open(os.path.join(REPO_ROOT, "暮光海岛_协议还原.md"), "w", encoding="utf-8").write("\n".join(doc))
 print("saved 暮光海岛_协议还原.md")
