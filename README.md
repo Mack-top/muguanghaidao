@@ -30,7 +30,7 @@ python audit/reproduce_python.py && node audit/reproduce_polyfill.cjs
 | `local_project/` | 微信开发者工具导入工程（本地化补丁 + 实测登录墙记录） |
 | `unpacked_main/` `unpacked_script/` `unpacked_plugin/` | 解密解包后的原始产物（未污染基线） |
 | `cdn_mirror/` | 原厂 CDN 全量本地镜像（~4536 载荷文件 / 174.6MB；`_manifest.json` 为 URL 口径索引，`_missing_classified.json` 为缺口分类） |
-| `local_fallback/` | 明确标注的本地占位图（原厂散件未镜像的兜底，`fill_local_placeholders.py` 生成；`check_local_assets.py` 校验全可解析） |
+| `local_fallback/` | 明确标注的主题占位图（自绘暮光海岛插画 + LOCAL PLACEHOLDER 标注条，原厂散件未镜像的兜底；`fill_local_placeholders.py` 生成，`check_local_assets.py` 校验全可解析） |
 | `ev_stage/` | 工具链：`decrypt2.py`（V1MMWX 解密）、`localize_cdn.py` / `verify_mirror.py`（镜像与核验）、`proto_parse.py → proto_gen.py → proto_doc.py`（协议还原）、`rebuild_manifest.py`、`classify_missing.py`、`ledger_round4.py` |
 | `protocol_dump/` | 协议数据：`protocol_raw.json` / `protocol_map.json` + 4 个 `.proto` |
 | `audit/` | 代码审计报告与两条回归探针（`reproduce_python.py` / `reproduce_polyfill.cjs`） |

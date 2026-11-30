@@ -106,6 +106,8 @@ class Handler(BaseHTTPRequestHandler):
         except OSError as e:
             self.send_error(500, "read failed: %s" % e)
             return
+        if ext not in MIME and data[:8] == b"\x89PNG\r\n\x1a\n":
+            ctype = "image/png"  # 无扩展名散件（如 share/mr_ship_share）按内容识别
         etag = '"%s"' % hashlib.md5(data).hexdigest()
         inm = self.headers.get("If-None-Match")
         if inm and inm == etag:

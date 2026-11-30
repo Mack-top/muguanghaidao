@@ -33,8 +33,9 @@ MGHD_PORT=9235 python web/serve.py        # 自定义端口
   ~0.59MB）。
 - **安全头**：`X-Content-Type-Options: nosniff`；CDN 回源保持默认 TLS 校验（无 CERT_NONE）。
 - **本地占位层**：镜像未命中的原厂散件（分享图/支付横幅/私域二维码，当年未随 bundle 镜像）
-  由 `../local_fallback/` 提供**明确标注的本地占位图**（响应带 `X-Local-Fallback: 1`，非原厂资料），
-  保证静态资料 100% 本地可解析、运行零外联。
+  由 `../local_fallback/` 提供**明确标注的主题占位图**（自绘暮光海岛风格插画 + "LOCAL PLACEHOLDER"
+  标注条，底图在 `../ev_stage/placeholder_assets/`，非原厂资料；响应带 `X-Local-Fallback: 1`），
+  保证静态资料 100% 本地可解析、运行零外联；无扩展名散件按 PNG magic 识别为 image/png。
 - **单进程**：同时服务 Web 页面（`web/`）与镜像（`cdn_mirror/`），不再需要 9235 二号服务。
   `serve_cdn.py`（DevTools 流程）同样默认不回源原厂（`MGHD_ALLOW_ORIGIN=1` 才开）。
 
