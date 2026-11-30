@@ -11,18 +11,19 @@ Frame format (from MsgPacker.ts, big-endian):
 Writes JSONL: ts, flow_id, direction, ver, index, code, msg_name, payload_len
 Only records flows to the game host; other traffic is passed through untouched.
 """
-import json, struct, time
+import json, struct, time, os
 from pathlib import Path
 from mitmproxy import ctx
 
+REPO_ROOT = os.environ.get("MGHD_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TARGET_HOST = "game-mushroom.easygame2021.com"
-OUT = Path("D:/Work/git_xiaoyouxi/暮光海岛/capture/ws_frames.jsonl")
+OUT = Path(os.path.join(REPO_ROOT, "capture", "ws_frames.jsonl"))
 OUT.parent.mkdir(parents=True, exist_ok=True)
 
 # opcode -> message name maps (from protocol_raw.json)
 OP2NAME = {"c2s": {}, "s2c": {}}
 try:
-    raw = json.load(open("D:/Work/git_xiaoyouxi/暮光海岛/protocol_dump/protocol_raw.json", encoding="utf-8"))
+    raw = json.load(open(os.path.join(REPO_ROOT, "protocol_dump", "protocol_raw.json"), encoding="utf-8"))
     for k, v in raw.items():
         ns, name = k.split(".", 1)
         op = v.get("opcode")

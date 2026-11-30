@@ -1,8 +1,9 @@
 # Extract all members from decrypted wxapkg (new 18-byte header variant)
 import struct, os, json, hashlib
 
-SRC = "D:/Work/git_xiaoyouxi/暮光海岛/ev_stage/main_decrypted.wxapkg"
-OUTDIR = "D:/Work/git_xiaoyouxi/暮光海岛/unpacked_main"
+REPO_ROOT = os.environ.get("MGHD_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(REPO_ROOT, "ev_stage", "main_decrypted.wxapkg")
+OUTDIR = os.path.join(REPO_ROOT, "unpacked_main")
 dec = open(SRC, "rb").read()
 
 magic = dec[0]

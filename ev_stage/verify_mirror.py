@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 # Verify cdn_mirror completeness against bundle manifests.
-import json, os
+# Read-only: scans the local mirror, never fetches the origin. Exits non-zero
+# when any expected resource file is missing or empty, so it can gate CI.
+import json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "cdn_mirror/mix-game/mr_wx_online")
 B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
@@ -23,6 +25,11 @@ def name(s):
         p, sub = s.split("@", 1)
         return decomp(p) + "@" + sub
     return decomp(s)
+
+def present(rel):
+    """A resource counts only if it exists AND is non-empty (size > 0)."""
+    p = os.path.join(OUT, rel)
+    return os.path.isfile(p) and os.path.getsize(p) > 0
 
 BUNDLE = {
     "resources": ("cdn/resources_config.json", "1be56"),
@@ -48,6 +55,7 @@ for root, _, fs in os.walk(os.path.join(ROOT, "cdn_mirror")):
 print(f"mirror on disk: {tot_files} files, {tot_sz/1e6:.1f}MB")
 
 nat_zero_all = []
+total_missing = 0
 for bundle, (cfgp, ver) in BUNDLE.items():
     cfg = json.load(open(os.path.join(ROOT, cfgp), encoding="utf-8"))
     uuids, paths = cfg["uuids"], cfg["paths"]
@@ -62,7 +70,7 @@ for bundle, (cfgp, ver) in BUNDLE.items():
     imp_h = {int(vi[i]): vi[i + 1] for i in range(0, len(vi), 2)}
     nat_h = {int(vn[i]): vn[i + 1] for i in range(0, len(vn), 2)}
 
-    cfg_ok = os.path.isfile(os.path.join(OUT, f"remote/{bundle}/config.{ver}.json"))
+    cfg_ok = present(f"remote/{bundle}/config.{ver}.json")
 
     bad = 0
     for idx, h in imp_h.items():
@@ -70,7 +78,7 @@ for bundle, (cfgp, ver) in BUNDLE.items():
             continue
         na = name(str(uuids[idx]))
         rel = f"remote/{bundle}/import/{na[:2]}/{na}.{h}.json"
-        if not os.path.isfile(os.path.join(OUT, rel)):
+        if not present(rel):
             bad += 1
 
     pbad = 0
@@ -80,7 +88,7 @@ for bundle, (cfgp, ver) in BUNDLE.items():
         if h is None:
             continue
         rel = f"remote/{bundle}/import/{key[:2]}/{key}.{h}.json"
-        if not os.path.isfile(os.path.join(OUT, rel)):
+        if not present(rel):
             pbad += 1
 
     zero = 0
@@ -90,10 +98,14 @@ for bundle, (cfgp, ver) in BUNDLE.items():
         p = paths.get(str(idx))
         tname = types[p[1]] if p and isinstance(p[1], int) and p[1] < len(types) else None
         exts = [".ccon", ".png", ".jpg"] if idx in ccon else (NATIVE_BY_TYPE.get(tname) or DEF)
-        if not any(os.path.isfile(os.path.join(OUT, pre + e)) for e in exts):
+        if not any(present(pre + e) for e in exts):
             zero += 1
             nat_zero_all.append((bundle, idx, tname, pre))
 
+    # cfg/import/pack gaps are hard completeness failures; `zero_hit` native
+    # assets are a known-acceptable gap in this project, so they are reported
+    # but do not fail the check.
+    total_missing += (0 if cfg_ok else 1) + bad + pbad
     print(f"{bundle}: config={cfg_ok} import_missing={bad} pack_missing={pbad} native={len(nat_h)} zero_hit={zero}")
 
 print("===SUMMARY===")
@@ -101,3 +113,8 @@ for z in nat_zero_all[:10]:
     print("  zero-hit:", z)
 if len(nat_zero_all) > 10:
     print(f"  ... and {len(nat_zero_all)-10} more")
+
+if total_missing:
+    print(f"VERIFY FAILED: {total_missing} missing/empty resource target(s).")
+    sys.exit(1)
+print("VERIFY OK: all expected resources present and non-empty.")

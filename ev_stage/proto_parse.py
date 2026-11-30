@@ -6,8 +6,9 @@ Extracts: message fields (field number, name, type), OpCode map, nested enums
 Outputs: .proto files + Markdown protocol documentation"""
 import re, json, os
 
-SRC_PATH = "D:/Work/git_xiaoyouxi/暮光海岛/unpacked_script/subpackages/script/game.js"
-OUT_DIR = "D:/Work/git_xiaoyouxi/暮光海岛/protocol_dump"
+REPO_ROOT = os.environ.get("MGHD_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC_PATH = os.path.join(REPO_ROOT, "unpacked_script", "subpackages", "script", "game.js")
+OUT_DIR = os.path.join(REPO_ROOT, "protocol_dump")
 os.makedirs(OUT_DIR, exist_ok=True)
 
 src = open(SRC_PATH, encoding="utf-8", errors="ignore").read()

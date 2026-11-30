@@ -3,8 +3,8 @@
 """Generate .proto files + protocol documentation from parsed messages."""
 import json, re, os
 
-D = "D:/Work/git_xiaoyouxi/暮光海岛"
-OUT = os.path.join(D, "protocol_dump")
+REPO_ROOT = os.environ.get("MGHD_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(REPO_ROOT, "protocol_dump")
 d = json.load(open(os.path.join(OUT, "protocol_raw.json"), encoding="utf-8"))
 
 c2s = {k.split(".",1)[1]: v for k,v in d.items() if k.startswith("Client2Server.")}

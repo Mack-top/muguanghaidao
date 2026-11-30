@@ -11,5 +11,12 @@
   "license": "ISC",
   "dependencies": {
     "miniprogram-automator": "^0.13.0"
+  },
+  "overrides": {
+    "minimist": "^1.2.8",
+    "mkdirp": "^1.0.4",
+    "phin": "^3.7.1",
+    "jpeg-js": "^0.4.4",
+    "debug": "^4.3.1"
   }
 }

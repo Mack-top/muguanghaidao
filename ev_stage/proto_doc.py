@@ -3,8 +3,8 @@
 """Generate the full protocol documentation (Markdown)."""
 import json, re, os
 
-D = "D:/Work/git_xiaoyouxi/暮光海岛"
-OUT = os.path.join(D, "protocol_dump")
+REPO_ROOT = os.environ.get("MGHD_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(REPO_ROOT, "protocol_dump")
 d = json.load(open(os.path.join(OUT, "protocol_raw.json"), encoding="utf-8"))
 
 c2s = {k.split(".",1)[1]: v for k,v in d.items() if k.startswith("Client2Server.")}
@@ -118,6 +118,6 @@ doc.append(f"- protocol 共享类型：155 条（common.proto）")
 doc.append(f"- common 共享类型：31 条（shared_common.proto）")
 doc.append(f"- 全部消息的机器可读定义：`protocol_dump/protocol_raw.json`、配对表 `protocol_dump/protocol_map.json`\n")
 
-open(os.path.join(D, "暮光海岛_协议还原.md"), "w", encoding="utf-8").write("\n".join(doc))
+open(os.path.join(REPO_ROOT, "暮光海岛_协议还原.md"), "w", encoding="utf-8").write("\n".join(doc))
 print("saved 暮光海岛_协议还原.md")
 print("push-only messages:", len(pushes))

@@ -67,6 +67,8 @@ python D:/Work/git_xiaoyouxi/暮光海岛/web_run/serve_web.py  # 127.0.0.1:9235
 
 仅限本地安全研究与功能验收演示，不连接真实游戏服务，不含任何绕过登录或服务端校验的逻辑。
 
+> 离线演示模式（`DEMO_MODE=true`）下，`wx-polyfill.js` 会**主动拦截**所有非白名单外部请求：仅放行本地回环（含 `http://127.0.0.1:9234/mix-game/` 镜像）与 `file:/data:/blob:` 资源；其余主机（含真实游戏服 `wss://game-mushroom.easygame2021.com`、`https://third-account.easygame2021.com` 等）的 HTTP 与 WebSocket 一律 `fail` 拦截，不会真正连接。
+
 ## 更新：SystemJS 断链已修复（21:20）
 
 问题：`loadBundle("script")` 报 `Unable to instantiate virtual:///prerequisite-imports/script`，弹"资源加载失败"。

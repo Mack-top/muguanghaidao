@@ -15,10 +15,11 @@ def decomp(c):
         return c[:r] + hx
     return c
 
+REPO_ROOT = os.environ.get("MGHD_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://incubator-static.easygame2021.com/mix-game/mr_wx_online/remote/resources"
-OUT = "D:/Work/git_xiaoyouxi/暮光海岛/cdn/prefabs"
+OUT = os.path.join(REPO_ROOT, "cdn", "prefabs")
 os.makedirs(OUT, exist_ok=True)
-cfg = json.load(open("D:/Work/git_xiaoyouxi/暮光海岛/cdn/resources_config.json"))
+cfg = json.load(open(os.path.join(REPO_ROOT, "cdn", "resources_config.json")))
 u, paths = cfg["uuids"], cfg["paths"]
 vi = cfg["versions"]["import"]
 hashes = {vi[i]: vi[i + 1] for i in range(0, len(vi), 2)}

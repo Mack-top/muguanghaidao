@@ -2,11 +2,13 @@
 # key = PBKDF2-SHA1(appid, 'saltiest', 1000 iters, 32B)
 # head: AES-256-CBC decrypt data[6:1030], keep first 1023 bytes; iv = b'the iv: 16 bytes'
 # tail: XOR data[1030:] with ord(appid[-2])
-import hashlib
+import hashlib, os
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 
-IN  = "D:/Work/git_xiaoyouxi/暮光海岛/ev_stage/wx40672c6f884bb771_222.wxapkg"
-OUT = "D:/Work/git_xiaoyouxi/暮光海岛/ev_stage/main_decrypted.wxapkg"
+# Repo root = parent of ev_stage/. Override with env MGHD_ROOT if needed.
+REPO_ROOT = os.environ.get("MGHD_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+IN  = os.path.join(REPO_ROOT, "ev_stage", "wx40672c6f884bb771_222.wxapkg")
+OUT = os.path.join(REPO_ROOT, "ev_stage", "main_decrypted.wxapkg")
 appid = "wx40672c6f884bb771"
 
 data = open(IN, "rb").read()

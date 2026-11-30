@@ -1,9 +1,10 @@
 # Resolve Cocos 3.8 remote bundle imports: decompress uuids -> dashed filenames
 import json, os, urllib.request, ssl
 
+REPO_ROOT = os.environ.get("MGHD_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://incubator-static.easygame2021.com/mix-game/mr_wx_online/remote/resources"
-CFG = "D:/Work/git_xiaoyouxi/暮光海岛/cdn/resources_config.json"
-OUT = "D:/Work/git_xiaoyouxi/暮光海岛/cdn/prefabs"
+CFG = os.path.join(REPO_ROOT, "cdn", "resources_config.json")
+OUT = os.path.join(REPO_ROOT, "cdn", "prefabs")
 os.makedirs(OUT, exist_ok=True)
 
 B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"

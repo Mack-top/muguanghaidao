@@ -8,9 +8,9 @@
 import json, os, ssl, time, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 
-ROOT = "D:/Work/git_xiaoyouxi/暮光海岛"
+REPO_ROOT = os.environ.get("MGHD_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CDN_BASE = "https://incubator-static.easygame2021.com/mix-game/mr_wx_online/"
-OUTBASE = os.path.join(ROOT, "cdn_mirror/mix-game/mr_wx_online")
+OUTBASE = os.path.join(REPO_ROOT, "cdn_mirror/mix-game/mr_wx_online")
 SRC = {
     "resources": ("cdn/resources_config.json", "1be56"),
     "label-plus": ("cdn/label-plus_config.json", "b5d00"),

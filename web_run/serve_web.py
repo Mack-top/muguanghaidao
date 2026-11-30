@@ -29,8 +29,9 @@ sslctx = ssl.create_default_context()
 
 def pick(base, path):
     path = path.split("?")[0].lstrip("/")
-    fn = os.path.normpath(os.path.join(base, path.replace("/", os.sep)))
-    if not fn.startswith(os.path.normpath(base)):
+    base = os.path.realpath(base)
+    fn = os.path.realpath(os.path.join(base, path.replace("/", os.sep)))
+    if fn != base and not fn.startswith(base + os.sep):
         return None
     return fn if os.path.isfile(fn) else None
 
@@ -55,7 +56,11 @@ class Handler(BaseHTTPRequestHandler):
                 req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
                 with urllib.request.urlopen(req, timeout=20, context=sslctx) as r:
                     data = r.read()
-                fn = os.path.join(MIRROR, path.lstrip("/").replace("/", os.sep))
+                fn = os.path.realpath(os.path.join(MIRROR, path.lstrip("/").replace("/", os.sep)))
+                mirror_root = os.path.realpath(MIRROR)
+                if fn != mirror_root and not fn.startswith(mirror_root + os.sep):
+                    sys.stdout.write("[block] traversal %s\n" % path)
+                    return None, None
                 os.makedirs(os.path.dirname(fn), exist_ok=True)
                 with open(fn, "wb") as f:
                     f.write(data)

@@ -57,7 +57,10 @@
     }
   };
   // Expose native methods (Module, Memory, instantiateStreaming, etc.) too.
-  Object.keys(nativeWasm || {}).forEach(function (k) {
+  // Use getOwnPropertyNames so non-enumerable constructors (Module, Memory,
+  // Table, Global, Exception, *Error) are copied as well; Object.keys() only
+  // yields enumerable members and would leave these shims undefined.
+  (nativeWasm ? Object.getOwnPropertyNames(nativeWasm) : []).forEach(function (k) {
     if (!(k in WXWebAssembly)) {
       try { WXWebAssembly[k] = nativeWasm[k]; } catch (e) {}
     }
@@ -103,6 +106,9 @@
     try {
       factory(doRequire, mod, mod.exports);
     } catch (e) {
+      // Drop the half-initialised module so a later require() retries instead
+      // of silently returning a broken, half-built exports object.
+      if (cache[key] === mod) delete cache[key];
       console.error('[wx-polyfill] factory error in', key, e);
       throw e;
     }
@@ -148,15 +154,21 @@
   }
 
   // ---------- storage ----------
+  // All business keys are serialised as ONE JSON object under STORE_KEY. On load
+  // we parse that object back into `store` so writes survive a page reload.
+  // (Legacy runs that wrote each key as a bare string are ignored, not treated
+  // as data, so getStorageSync no longer returns stale strings.)
+  var STORE_KEY = '__twilight_webstore';
   var store = {};
   try {
-    for (var i = 0; i < localStorage.length; i++) {
-      var k = localStorage.key(i);
-      store[k] = localStorage.getItem(k);
+    var rawStore = localStorage.getItem(STORE_KEY);
+    if (rawStore) {
+      var parsedStore = JSON.parse(rawStore);
+      if (parsedStore && typeof parsedStore === 'object') store = parsedStore;
     }
   } catch (e) {}
   function saveStore() {
-    try { localStorage.setItem('__twilight_webstore', JSON.stringify(store)); } catch (e) {}
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {}
   }
 
   // ---------- network ----------
@@ -208,6 +220,22 @@
       }, 100);
       return task;
     }
+    // ===== 离线演示：拦截非白名单外部请求，不连真实游戏/第三方服务 =====
+    // 仅放行本地回环（含 /mix-game/ 镜像）与 file:/data:/blob: 资源。
+    if (DEMO_MODE) {
+      var allowedHost = /^(https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$))/i.test(url)
+        || /^(file:|data:|blob:)/i.test(url)
+        || /\/mix-game\//.test(url);
+      if (!allowedHost) {
+        console.warn('[wx-polyfill][DEMO] 拦截非白名单请求 ->', url);
+        setTimeout(function () {
+          var err = { errMsg: 'request:fail demo-blocked ' + url };
+          opts.fail && opts.fail(err);
+          opts.complete && opts.complete(err);
+        }, 0);
+        return task;
+      }
+    }
     setTimeout(function () {
       try {
         xhr = new XMLHttpRequest();
@@ -220,8 +248,18 @@
         if (opts.dataType === 'json' || (opts.data && typeof opts.data === 'object')) {
           try { xhr.setRequestHeader('Content-Type', 'application/json'); } catch (e) {}
         }
+        var settled = false;
+        function finish(errMsg) {
+          if (settled) return; settled = true;
+          var err = { errMsg: errMsg };
+          opts.fail && opts.fail(err); opts.complete && opts.complete(err);
+        }
+        function succeed(res) {
+          if (settled) return; settled = true;
+          opts.success && opts.success(res); opts.complete && opts.complete(res);
+        }
         xhr.onreadystatechange = function () {
-          if (xhr.readyState !== 4) return;
+          if (xhr.readyState !== 4 || settled) return;
           var data = xhr.responseText;
           try { data = JSON.parse(data); } catch (e) {}
           var res = { statusCode: xhr.status, data: data, header: {}, errMsg: 'request:ok' };
@@ -230,18 +268,16 @@
               var p = line.split(':'); if (p.length > 1) res.header[p[0].trim().toLowerCase()] = p.slice(1).join(':').trim();
             });
           } catch (e) {}
-          if (xhr.status >= 200 && xhr.status < 300) opts.success && opts.success(res);
-          else opts.fail && opts.fail({ errMsg: 'request:fail status ' + xhr.status });
-          opts.complete && opts.complete(res);
+          // WeChat semantics: any HTTP response (incl. 4xx/5xx) is a success;
+          // the caller decides based on statusCode. Only a transport failure
+          // (status 0, no response) reaches fail/complete. Each path owns the
+          // `settled` flag, so fail/complete fire exactly once even if the
+          // browser raises both onreadystatechange(status 0) and onerror.
+          if (xhr.status === 0) finish('request:fail');
+          else succeed(res);
         };
-        xhr.onerror = function () {
-          var err = { errMsg: 'request:fail' };
-          opts.fail && opts.fail(err); opts.complete && opts.complete(err);
-        };
-        xhr.ontimeout = function () {
-          var err = { errMsg: 'request:timeout' };
-          opts.fail && opts.fail(err); opts.complete && opts.complete(err);
-        };
+        xhr.onerror = function () { finish('request:fail'); };
+        xhr.ontimeout = function () { finish('request:timeout'); };
         var body = opts.data;
         if (body && typeof body === 'object') body = JSON.stringify(body);
         xhr.send(body || null);
@@ -255,6 +291,12 @@
   function wsConnect(opts) {
     var url = opts.url;
     console.log('[wx-polyfill][WS] connect ->', url);
+    // ===== 离线演示：非白名单主机不连真实游戏服 =====
+    if (DEMO_MODE && !/^wss?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/i.test(url)) {
+      console.warn('[wx-polyfill][WS] 拦截非白名单 WebSocket ->', url);
+      setTimeout(function () { opts.fail && opts.fail({ errMsg: 'connectSocket:fail demo-blocked ' + url }); }, 0);
+      return { send: noop, close: noop, onOpen: noop, onMessage: noop, onClose: noop, onError: noop };
+    }
     var protocols = opts.protocols || opts.protocol;
     var sock;
     try { sock = protocols ? new WebSocket(url, protocols) : new WebSocket(url); }
@@ -262,8 +304,18 @@
     sock.binaryType = 'arraybuffer';
     var cbsO = [], cbsM = [], cbsC = [], cbsE = [];
     var task = {
-      send: function (d) { console.log('[wx-polyfill][WS] send', typeof d, d && (d.byteLength || d.length)); try { sock.send(d); } catch (e) { console.log('[wx-polyfill][WS] send err', String(e)); } },
-      close: function (c, r) { try { sock.close(c, r); } catch (e) {} },
+      send: function (d) {
+        // Accept both WeChat SocketTask.send({data,...}) and a raw payload.
+        var payload = (d && typeof d === 'object' && ('data' in d)) ? d.data : d;
+        console.log('[wx-polyfill][WS] send', typeof payload, payload && (payload.byteLength || payload.length));
+        try { sock.send(payload); if (d && typeof d === 'object' && d.success) d.success({}); }
+        catch (e) { console.log('[wx-polyfill][WS] send err', String(e)); if (d && typeof d === 'object' && d.fail) d.fail({ errMsg: String(e) }); }
+      },
+      close: function (c, r) {
+        var code = (c && typeof c === 'object') ? c.code : c;
+        var reason = (r && typeof r === 'object') ? r.reason : r;
+        try { sock.close(code, reason); } catch (e) {}
+      },
       onOpen: function (cb) { cbsO.push(cb); },
       onMessage: function (cb) { cbsM.push(cb); },
       onClose: function (cb) { cbsC.push(cb); },
@@ -296,12 +348,16 @@
         // the define() factory containing all System.register() calls. Calling
         // require() here runs that factory so the modules land in SystemJS's
         // registry before the engine calls loadBundle() -> System.import().
+        // A throwing factory means the subpackage is NOT ready. Report the
+        // failure (instead of marking it loaded) so the engine can retry rather
+        // than treating a half-initialised bundle as successfully loaded.
         try {
           doRequire('subpackages/' + name + '/game.js');
         } catch (e) {
-          // The entry may self-require or throw on game bootstrap; registrations
-          // still happen at factory execution, so treat as non-fatal.
-          console.warn('[wx-polyfill] subpackage entry factory threw (non-fatal):', e && e.message || e);
+          console.error('[wx-polyfill] subpackage entry factory threw:', e && e.message || e);
+          loadedSubpkgs[name] = false;
+          opts.fail && opts.fail({ errMsg: String(e) });
+          return;
         }
         loadedSubpkgs[name] = true;
         var reg = (global.System && (global.System.registerRegistry || global.System.registry)) || {};
@@ -320,7 +376,7 @@
   // ---------- file system (used by engine-adapter) ----------
   // Persistent paths (wxfile://usr/...) live in a memory map so no fake CORS URL is hit.
   var vfs = {};
-  function isVirtualPath(p) { return /^(wxfile|wxfs|http:\/\/usr|https:\/\/usr):\/\//.test(String(p)); }
+  function isVirtualPath(p) { return /^(wxfile|wxfs):\/\//.test(String(p)); }
   function vfsRead(path, encoding) {
     var v = vfs[path];
     if (v === undefined) return encoding ? '' : new ArrayBuffer(0);
@@ -337,17 +393,27 @@
     return out;
   }
   var fs = {
-    access: function (o) { o && o.success && o.success(); },
+    access: function (o) {
+      var p = o.filePath;
+      if (isVirtualPath(p)) { o && o.success && o.success(); return; }
+      // Memory map has no real FS; for HTTP paths honour the HTTP status.
+      fetch(p).then(function (r) { r.ok ? (o && o.success && o.success()) : (o && o.fail && o.fail({ errMsg: 'access fail ' + r.status })); })
+        .catch(function (e) { o && o.fail && o.fail({ errMsg: String(e) }); });
+    },
     readFile: function (o) {
       var p = o.filePath, enc = o.encoding;
       if (isVirtualPath(p)) { o.success && o.success({ data: vfsRead(p, enc === 'utf8' || enc === 'utf-8') }); return; }
-      fetch(p).then(function (r) { return (enc === 'utf8' || enc === 'utf-8') ? r.text() : r.arrayBuffer(); })
-        .then(function (d) { o.success && o.success({ data: d }); })
+      fetch(p).then(function (r) {
+        if (!r.ok) { o.fail && o.fail({ errMsg: 'readFile fail ' + r.status }); return; }
+        return (enc === 'utf8' || enc === 'utf-8') ? r.text() : r.arrayBuffer();
+      }).then(function (d) { if (d !== undefined) o.success && o.success({ data: d }); })
         .catch(function (e) { o.fail && o.fail({ errMsg: String(e) }); });
     },
     readFileSync: function (path, encoding) {
       var wantText = (encoding === 'utf8' || encoding === 'utf-8');
       if (isVirtualPath(path)) return vfsRead(path, wantText);
+      // Default (no encoding) returns text, matching the previous behaviour;
+      // only an explicit non-utf8 encoding requests a binary ArrayBuffer.
       if (wantText || !encoding) {
         var text = syncFetch(path);
         return text === null ? '' : text;
@@ -359,8 +425,13 @@
       if (o && isVirtualPath(o.destPath)) vfs[o.destPath] = vfs[o.srcPath] !== undefined ? vfs[o.srcPath] : '';
       o && o.success && o.success();
     },
-    writeFile: function (o) { if (isVirtualPath(o.filePath)) vfs[o.filePath] = String(o.data || ''); o && o.success && o.success(); },
-    writeFileSync: function (p, data) { if (isVirtualPath(p)) vfs[p] = String(data || ''); },
+    writeFile: function (o) {
+      if (isVirtualPath(o.filePath)) vfs[o.filePath] = o.data instanceof ArrayBuffer ? strFromArrayBuffer(o.data) : String(o.data == null ? '' : o.data);
+      o && o.success && o.success();
+    },
+    writeFileSync: function (p, data) {
+      if (isVirtualPath(p)) vfs[p] = data instanceof ArrayBuffer ? strFromArrayBuffer(data) : String(data == null ? '' : data);
+    },
     saveFile: function (o) { o && o.success && o.success({ savedFilePath: o.tempFilePath }); },
     getSavedFileList: function (o) { o && o.success && o.success({ fileList: [] }); },
     mkdir: function (o) { o && o.success && o.success(); },

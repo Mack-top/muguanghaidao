@@ -31,9 +31,20 @@ MIME = {
     ".atlas": "text/plain",
 }
 
+# Keep default TLS verification (hostname + certificate) so a tampered origin
+# response cannot poison the on-disk mirror.
 sslctx = ssl.create_default_context()
-sslctx.check_hostname = False
-sslctx.verify_mode = ssl.CERT_NONE
+
+
+def _safe_join(root, path):
+    """Join `path` under `root` and require the result to stay inside `root`
+    (realpath + prefix check), preventing path traversal via '..' or siblings
+    that merely share a string prefix."""
+    root = os.path.realpath(root)
+    fn = os.path.realpath(os.path.join(root, path.replace("/", os.sep)))
+    if fn != root and not fn.startswith(root + os.sep):
+        return None
+    return fn
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -44,8 +55,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def _resolve(self, path):
         path = path.split("?")[0].lstrip("/")
-        fn = os.path.normpath(os.path.join(ROOT, path.replace("/", os.sep)))
-        if not fn.startswith(os.path.normpath(ROOT)):
+        fn = _safe_join(ROOT, path)
+        if not fn:
             return None, None
         if os.path.isfile(fn):
             return fn, "local"
