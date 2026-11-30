@@ -1,5 +1,5 @@
 {
- "revision": 28,
+ "revision": 29,
  "brief": {
   "question": "微信小游戏《暮光海岛》(appid wx40672c6f884bb771) 是如何工作的：技术栈、包结构、核心逻辑与网络行为",
   "purpose": "用户要求基于证据的可追溯逆向调查报告",
@@ -252,8 +252,18 @@
     "ev_55d2ee7a6126a461e2e48febc7f6322c8ca364e041a2dc17d79485ce07c09a7c"
    ],
    "registered": "2026-11-30T23:22:01Z"
+  },
+  {
+   "id": "fnd_23",
+   "statement": "返修单未结项处理(第8轮,2026-11-30):6 个未结项中 3 项本地可修已修——GD-01(P0 提示弹层内容为空)本地缓解:polyfill wx.showModal 实现为真实 DOM 模态(标题+可读内容+显式关闭按钮,Content 为 Error/对象转文本,空内容兜底'（无内容）'),console_demo.txt L91-96 实证 2026-11-29 曾因登录 mock 触发 Object.assign TypeError→wx.showModal(提示)路径,当前 polyfill getLaunchOptionsSync/getEnterOptionsSync 已含 query/referrerInfo 完整结构;FE-09 停滞反馈:index.html 看门狗(>15s 且未建 WS→状态文案+重新加载按钮,WS OPEN/Login success 解除);ART-05 letterbox 硬边:body 背景改深墨绿上下渐变。3 项维持非本地结论——FE-04/FE-07 待复核(真机项:300%笔画清晰度/44px 热区量取),ART-14 待处理(原厂美术资产,编目于原厂资源描述报告供项目方)。返修单工作簿已按单据流程更新状态与处理说明(编号未变更)",
+   "evidence_ids": [
+    "ev_f4fefeff8e14322f56836e9b841338e2190910d2580fb998dc9f8243acb9c07d",
+    "ev_13adb46b146e3ac190fb7cee972cade7c0e58d9543ec55ea2eba784ff28ef02b",
+    "ev_8d083891c12ec35fc1b695af55445dda794f252bc65b2c96bfe6f4e947c326da"
+   ],
+   "registered": "2026-11-30T23:49:07Z"
   }
  ],
- "handoff": "进展(第7轮-原厂描述编目与本地知识引用,2026-11-30):fnd_22 入账;原厂资源描述报告+本地知识引用库落地;外链替换完成;字体口径修正",
- "updated": "2026-11-30T23:22:01Z"
+ "handoff": "进展(第8轮-返修单未结项,2026-11-30):fnd_23 入账;GD-01 本地缓解/FE-09/ART-05 已修,FE-04/07 待真机复核,ART-14 留项目方;返修单 26/29 闭环",
+ "updated": "2026-11-30T23:49:07Z"
 }

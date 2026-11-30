@@ -7,10 +7,14 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230a1626'/%3E%3Ccircle cx='16' cy='14' r='7' fill='%23f0c674'/%3E%3Cpath d='M6 26h20l-4-6h-4l-2 3-2-3h-4z' fill='%236ee7a8'/%3E%3C/svg%3E">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
-  html, body { width:100%; height:100%; background:#05070d; overflow:hidden; }
-  body { display:flex; align-items:center; justify-content:center; }
+  html, body { width:100%; height:100%; overflow:hidden; }
+  /* ART-05：非手机比例(letterbox)填充带——深墨绿 + 自上而下渐隐过渡，消除近黑硬边"贴片"感 */
+  body {
+    display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(180deg, #1a2416 0%, #101a0e 34%, #0b130a 50%, #101a0e 66%, #1a2416 100%);
+  }
   #stage { position:relative; width:100vw; height:100vh; display:flex; align-items:center; justify-content:center; }
-  #gameCanvas { display:block; width:100%; height:100%; object-fit:contain; }
+  #gameCanvas { display:block; width:100%; height:100%; object-fit:contain; background:transparent; }
   #hud { position:fixed; right:10px; top:10px; z-index:9999; width:340px; max-height:52vh; overflow:auto;
          background:rgba(10,16,28,.88); color:#cfe3ff; font:12px/1.5 Consolas,monospace;
          border:1px solid #2b4266; border-radius:8px; padding:10px; }
@@ -21,11 +25,21 @@
   #hud .warn { color:#f0c674; }
   #toggle { position:fixed; left:10px; top:10px; z-index:10000; background:#1a2942; color:#8fd8ff;
             border:1px solid #2b4266; border-radius:6px; padding:6px 10px; cursor:pointer; font-size:12px; }
+  /* FE-09：加载/连接停滞超时提示 + 重试入口 */
+  #stall {
+    position:fixed; left:50%; bottom:12vh; transform:translateX(-50%); z-index:9998;
+    background:rgba(10,16,28,.92); color:#f0c674; font:13px/1.6 Consolas,monospace;
+    border:1px solid #2b4266; border-radius:10px; padding:12px 18px; text-align:center;
+    display:none; max-width:80vw;
+  }
+  #stall button { margin-top:8px; min-height:32px; min-width:120px; cursor:pointer; font-size:13px;
+                  background:#548235; color:#fff; border:0; border-radius:6px; padding:6px 14px; }
 </style>
 </head>
 <body>
 <div id="stage"><canvas id="gameCanvas" width="750" height="1334"></canvas></div>
 <button id="toggle">显示日志</button>
+<div id="stall"></div>
 <div id="hud" style="display:none"><h4>启动诊断（暮光海岛 Web 研究环境）</h4><div id="log"></div></div>
 <script>
 (function () {
@@ -42,8 +56,40 @@
     d.textContent = text;
     logEl.appendChild(d);
     hud.scrollTop = hud.scrollHeight;
+    __stall.activity();
+    // FE-09：检测到引擎已建立 WS 或进入登录流程 → 解除停滞看门狗
+    if (text && (text.indexOf('[wx-polyfill][WS] OPEN') >= 0 || text.indexOf('Login success') >= 0)) {
+      __stall.connected = true;
+      __stall.hide();
+    }
   }
   window.__diag = append;
+
+  // ---------- FE-09：加载/连接停滞看门狗（停滞 >15s 且从未建立 WS 时给出状态文案 + 重试入口） ----------
+  var __stall = (function () {
+    var el = document.getElementById('stall');
+    var bootedAt = Date.now(), last = Date.now(), connected = false, timer = null;
+    function show(seconds) {
+      el.innerHTML = '仍在加载 / 连接服务器…（已等待 ' + seconds + ' 秒，未见服务器连接）<br>' +
+        '本地研究环境可点下方重试；若反复出现请查看右上角日志。' +
+        '<br><button id="stallRetry">重新加载</button>';
+      el.style.display = 'block';
+      var b = document.getElementById('stallRetry');
+      if (b) b.addEventListener('click', function () { location.reload(); });
+    }
+    function hide() { el.style.display = 'none'; }
+    function tick() {
+      if (connected) return hide();
+      var idle = Math.round((Date.now() - last) / 1000);
+      var total = Math.round((Date.now() - bootedAt) / 1000);
+      if (idle >= 15 && total >= 15) show(idle); else hide();
+    }
+    function start() { timer = setInterval(tick, 1000); }
+    function activity() { last = Date.now(); }
+    return { start: start, activity: activity, hide: hide, connected: false };
+  })();
+  __stall.start();
+
 
   // Forward engine console into HUD (filtered)
   var origLog = console.log, origWarn = console.warn, origErr = console.error;

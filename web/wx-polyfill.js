@@ -560,7 +560,63 @@
     requirePrivacyAuthorize: successNoop,
     getSetting: function (o) { o && o.success && o.success({ authSetting: {} }); },
     openSetting: successNoop,
-    showModal: function (o) { console.log('[wx.showModal]', o && o.title, o && o.content); o && o.success && o.success({ confirm: false, cancel: true }); },
+    // 模态弹窗：Web 下以 DOM 覆盖层真实呈现（GD-01 本地缓解：弹层必有可读内容 + 显式关闭按钮，
+    // 不再只靠点空白/吞掉）。vendor 传入的 content 可能是 Error 对象等，统一转为可读文本。
+    showModal: function (o) {
+      o = o || {};
+      var title = o.title == null || o.title === '' ? '提示' : String(o.title);
+      var raw = o.content;
+      var content = raw == null ? '（无内容）'
+        : (raw instanceof Error ? (raw.message || String(raw))
+        : (typeof raw === 'object' ? (raw.message || raw.errMsg || raw.msg || JSON.stringify(raw)) : String(raw)));
+      console.log('[wx.showModal]', title, content);
+      try {
+        var overlay = document.createElement('div');
+        overlay.setAttribute('data-wx-modal', '1');
+        overlay.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:rgba(4,8,14,.62);' +
+          'display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;';
+        var box = document.createElement('div');
+        box.style.cssText = 'min-width:280px;max-width:86vw;background:#16202e;color:#e6eefc;' +
+          'border:1px solid #2b4266;border-radius:12px;padding:18px 20px;box-shadow:0 12px 40px rgba(0,0,0,.5);';
+        var h = document.createElement('div');
+        h.textContent = title;
+        h.style.cssText = 'font-size:17px;font-weight:600;margin-bottom:10px;color:#f5e1b4;';
+        var p = document.createElement('div');
+        p.textContent = content;
+        p.style.cssText = 'font-size:14px;line-height:1.55;white-space:pre-wrap;word-break:break-all;max-height:46vh;overflow:auto;';
+        var btn = document.createElement('button');
+        btn.textContent = o.confirmText || '确定';
+        btn.style.cssText = 'margin-top:14px;min-width:96px;min-height:36px;font-size:14px;cursor:pointer;' +
+          'background:#548235;color:#fff;border:0;border-radius:8px;padding:8px 14px;';
+        function done(result) {
+          if (!overlay.parentNode) return;
+          overlay.parentNode.removeChild(overlay);
+          var r = { confirm: !!result, cancel: !result, errMsg: 'showModal:ok' };
+          o.success && o.success(r);
+          o.complete && o.complete(r);
+        }
+        btn.addEventListener('click', function () { done(true); });
+        var row = document.createElement('div');
+        row.style.cssText = 'text-align:right;';
+        if (o.showCancel !== false && (o.cancelText !== undefined || o.showCancel === true)) {
+          var cancel = document.createElement('button');
+          cancel.textContent = o.cancelText || '取消';
+          cancel.style.cssText = 'margin-top:14px;margin-right:10px;min-width:96px;min-height:36px;font-size:14px;cursor:pointer;' +
+            'background:#2b4266;color:#cfe3ff;border:0;border-radius:8px;padding:8px 14px;';
+          cancel.addEventListener('click', function () { done(false); });
+          row.appendChild(cancel);
+        }
+        row.appendChild(btn);
+        box.appendChild(h); box.appendChild(p); box.appendChild(row);
+        overlay.appendChild(box);
+        document.body ? document.body.appendChild(overlay) : document.documentElement.appendChild(overlay);
+      } catch (e) {
+        // DOM 不可用时退回回调直通，保证不阻塞流程
+        var r2 = { confirm: false, cancel: true, errMsg: 'showModal:ok (dom unavailable)' };
+        o.success && o.success(r2);
+        o.complete && o.complete(r2);
+      }
+    },
     showToast: function (o) { console.log('[wx.showToast]', o && o.title); o && o.success && o.success(); },
     hideLoading: noop, showLoading: successNoop,
     vibrateShort: noop, vibrateLong: noop,

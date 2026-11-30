@@ -145,4 +145,60 @@ env.flush();
 assert.equal(prBlocked, true);
 assert.equal(env.calls.requests.length, 0);
 results.demo_allowlist_blocks_external_mixgame_urls = true;
+
+// 2026-11-30 (返修单 GD-01 本地缓解): wx.showModal 必须渲染真实可见模态——
+// 标题 + 可读内容（Error/对象转文本）+ 显式确定按钮，而非吞回调。
+env = boot();
+env.context.document = {
+  getElementById() { return {}; },
+  createElement(tag) {
+    return {
+      tag, children: [], style: {}, textContent: '', innerHTML: '',
+      setAttribute() {}, addEventListener(ev, fn) { this['on_' + ev] = fn; },
+      appendChild(c) { this.children.push(c); }
+    };
+  },
+  body: { appendChild(c) { env.created = c; c.parentNode = { removeChild(x) { if (x === env.created) env.created = null; } }; } },
+  documentElement: { appendChild() {} }
+};
+let modalResult = null;
+env.context.wx.showModal({
+  title: '提示',
+  content: new TypeError('Cannot convert undefined or null to object'),
+  showCancel: false,
+  success(r) { modalResult = r; }
+});
+assert.ok(env.created, 'showModal must attach a DOM overlay');
+const findNode = (n, pred, acc = []) => {
+  if (pred(n)) acc.push(n);
+  (n.children || []).forEach(c => findNode(c, pred, acc));
+  return acc;
+};
+const texts = findNode(env.created, n => n.tag === 'div' && n.textContent).map(n => n.textContent);
+assert.ok(texts.includes('提示'), 'title rendered');
+assert.ok(texts.some(t => t.includes('Cannot convert undefined or null to object')), 'Error content rendered readable');
+const btns = findNode(env.created, n => n.tag === 'button');
+assert.ok(btns.length >= 1, 'explicit confirm button exists (显式关闭按钮)');
+btns[0].on_click();
+assert.equal(modalResult.confirm, true);   // 跨 vm realm 对象：逐字段断言
+assert.equal(modalResult.cancel, false);
+assert.equal(modalResult.errMsg, 'showModal:ok');
+// 无内容时渲染兜底文案“（无内容）”，绝不出现空弹层
+env = boot();
+env.context.document = {
+  getElementById() { return {}; },
+  createElement(tag) {
+    return {
+      tag, children: [], style: {}, textContent: '', innerHTML: '',
+      setAttribute() {}, addEventListener(ev, fn) { this['on_' + ev] = fn; },
+      appendChild(c) { this.children.push(c); }
+    };
+  },
+  body: { appendChild(c) { env.created2 = c; c.parentNode = { removeChild(x) { if (x === env.created2) env.created2 = null; } }; } },
+  documentElement: { appendChild() {} }
+};
+env.context.wx.showModal({ title: '提示', content: null, success() {} });
+const texts2 = findNode(env.created2, n => n.tag === 'div' && n.textContent).map(n => n.textContent);
+assert.ok(texts2.includes('（无内容）'), 'empty content must render fallback text, never a blank dialog');
+results.show_modal_renders_readable_dialog = true;
 console.log(JSON.stringify(results, null, 2));
