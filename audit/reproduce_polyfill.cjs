@@ -129,4 +129,20 @@ env.flush();
 assert.equal(httpFailed, true);
 assert.equal(env.calls.requests.length, 0);
 results.demo_allowlist_still_blocks_real_backends = true;
+
+// 2026-11-30: 外部主机携带 /mix-game/ 路径（如原厂 CDN 全 URL）必须按主机白名单拦截，
+// 协议相对 //host 同样拦截（DEMO 白名单漏洞回归）。
+env = boot();
+httpFailed = false;
+env.context.wx.request({ url: 'https://incubator-static.easygame2021.com/mix-game/mr_wx_online/remote/resources/config.1be56.json', fail() { httpFailed = true; }, complete() {} });
+env.flush();
+assert.equal(httpFailed, true);
+assert.equal(env.calls.requests.length, 0);
+env = boot();
+let prBlocked = false;
+env.context.wx.request({ url: '//incubator-static.easygame2021.com/mix-game/x', fail() { prBlocked = true; }, complete() {} });
+env.flush();
+assert.equal(prBlocked, true);
+assert.equal(env.calls.requests.length, 0);
+results.demo_allowlist_blocks_external_mixgame_urls = true;
 console.log(JSON.stringify(results, null, 2));

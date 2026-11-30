@@ -236,10 +236,12 @@
     // ===== 离线演示：拦截非白名单外部请求，不连真实游戏/第三方服务 =====
     // 仅放行本地回环（含 /mix-game/ 镜像）与 file:/data:/blob: 资源。
     if (DEMO_MODE) {
-      var allowedHost = /^(https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$))/i.test(url)
+      // 仅放行：本机回环主机、源相对路径（含 /mix-game/ 本地镜像）、file:/data:/blob:。
+      // 锚定正则：外部主机 + /mix-game/ 组合（如原厂 CDN 全 URL）与协议相对 //host 一律拦截。
+      var allowedHost =
+        /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/i.test(url)  // 回环兜底（通常已被 toFetchable 改写为源相对）
         || /^(file:|data:|blob:)/i.test(url)
-        || url.charAt(0) === '/'      // 源相对路径（含改写后的本地镜像 /mix-game/...）
-        || /\/mix-game\//.test(url);
+        || (url.charAt(0) === '/' && url.charAt(1) !== '/');            // 源相对
       if (!allowedHost) {
         console.warn('[wx-polyfill][DEMO] 拦截非白名单请求 ->', url);
         setTimeout(function () {

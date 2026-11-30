@@ -35,7 +35,7 @@ local_project/                       ← 微信开发者工具导入这个目录
 根目录  : cdn_mirror/  （174.6 MB / 4534 文件，全量 bundle 资源）
 ```
 
-- 缺文件自动回源原厂 CDN 并缓存（lazy mirror），首次跑后会越来越"离线"
+- **默认完全离线**（2026-11-30 起）：缺失文件不再回源原厂 CDN，而是由 `local_fallback/` 本地占位层兜底（明确标注的占位图，响应带 `X-Local-Fallback: 1`）；确需回源补抓时显式设 `MGHD_ALLOW_ORIGIN=1`
 - 窗口保持开着即可；跑完游戏 Ctrl+C 关闭
 
 **第 2 步 — 微信开发者工具**：
@@ -92,10 +92,16 @@ local_project/                       ← 微信开发者工具导入这个目录
 
 - `../ev_stage/localize_cdn.py` — 按 bundle config 清单全量下载镜像（断点续传）
 - `../ev_stage/verify_mirror.py` — 对清单核验完整性
-- `../serve_cdn.py` — lazy-mirror 服务器（本地命中直回，缺失回源缓存）
+- `../serve_cdn.py` — 镜像服务器（本地命中直回，默认不回源原厂；占位兜底见 `../local_fallback/`）
 - `../start_mirror.bat` — 一键启动
 
-## 六、本地化之外仍需联网的部分（无法静态本地化）
+# ## 六、本地化之外仍需联网的部分（无法静态本地化）
+
+> **2026-11-30 更新（fnd_21）**：原厂 CDN 散件（分享图 wx_share_*、贸易船/远征/纯分享图、
+> 支付横幅 payBanner、私域二维码）当年未随 bundle 清单镜像，本地运行时会 404。
+> 现由仓库根 `local_fallback/` 明确标注的本地占位图兜底（`X-Local-Fallback: 1`，非原厂资料），
+> 且 `serve_cdn.py` 默认不再回源原厂——**静态资料已 100% 本地可解析**（探针：
+> `python ev_stage/check_local_assets.py`）。下表为服务类端点，属服务器权威，无法静态本地化：
 
 | 域名 | 用途 | 能否本地化 |
 |---|---|---|

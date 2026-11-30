@@ -1,0 +1,126 @@
+{
+ "regenerated": "2026-11-30",
+ "note": "clearly-marked local placeholders for vendor assets absent from cdn_mirror; served via X-Local-Fallback",
+ "files": [
+  {
+   "path": "mix-game/pay/mr_wx/payBanner.png",
+   "size": 15234,
+   "purpose": "客服消息卡·充值横幅"
+  },
+  {
+   "path": "mix-game/privateDomain/General_Customer_Service2.png",
+   "size": 10814,
+   "purpose": "客服面板二维码"
+  },
+  {
+   "path": "mix-game/privateDomain/Subscriptions-QR-Code.png",
+   "size": 10814,
+   "purpose": "社区订阅二维码"
+  },
+  {
+   "path": "mix-game/share/mr_wx_share/wx_share_21.png",
+   "size": 13718,
+   "purpose": "分享卡"
+  },
+  {
+   "path": "mix-game/share/mr_wx_share/wx_share_22.png",
+   "size": 13718,
+   "purpose": "分享卡"
+  },
+  {
+   "path": "mix-game/share/mr_wx_share/wx_share_23.png",
+   "size": 13718,
+   "purpose": "分享卡"
+  },
+  {
+   "path": "mix-game/share/mr_wx_share/wx_share_24.png",
+   "size": 13718,
+   "purpose": "分享卡"
+  },
+  {
+   "path": "mix-game/share/mr_wx_share/wx_share_25.png",
+   "size": 13718,
+   "purpose": "分享卡"
+  },
+  {
+   "path": "mix-game/share/mr_wx_share/wx_share_26.png",
+   "size": 13718,
+   "purpose": "分享卡"
+  },
+  {
+   "path": "mix-game/share/mr_wx_share/wx_share_27.png",
+   "size": 13718,
+   "purpose": "分享卡"
+  },
+  {
+   "path": "mix-game/share/mr_wx_share/wx_share_28.png",
+   "size": 13718,
+   "purpose": "分享卡"
+  },
+  {
+   "path": "mix-game/share/mr_wx_share/wx_share_29.png",
+   "size": 13718,
+   "purpose": "分享卡"
+  },
+  {
+   "path": "mix-game/share/mr_wx_share/wx_share_101.png",
+   "size": 13723,
+   "purpose": "助威分享卡"
+  },
+  {
+   "path": "mix-game/share/mr_wx_share/wx_share_104.png",
+   "size": 13723,
+   "purpose": "助威分享卡"
+  },
+  {
+   "path": "mix-game/share/mr_wx_share/wx_share_105.png",
+   "size": 13723,
+   "purpose": "助威分享卡"
+  },
+  {
+   "path": "mix-game/share/mr_wx_share/wx_share_106.png",
+   "size": 13723,
+   "purpose": "助威分享卡"
+  },
+  {
+   "path": "mix-game/share/mr_wx_share/wx_share_107.png",
+   "size": 13723,
+   "purpose": "助威分享卡"
+  },
+  {
+   "path": "mix-game/share/mr_wx_share/wx_share_default.png",
+   "size": 13723,
+   "purpose": "默认分享卡"
+  },
+  {
+   "path": "mix-game/share/mr_ship_share",
+   "size": 14387,
+   "purpose": "贸易船分享图(代码常量,无扩展名)"
+  },
+  {
+   "path": "mix-game/share/mr_ship_share.png",
+   "size": 14224,
+   "purpose": "贸易船分享图(带扩展名变体)"
+  },
+  {
+   "path": "mix-game/share/mr_pure_share",
+   "size": 14346,
+   "purpose": "纯分享图(代码常量,无扩展名)"
+  },
+  {
+   "path": "mix-game/share/mr_pure_share.png",
+   "size": 14233,
+   "purpose": "纯分享图(带扩展名变体)"
+  },
+  {
+   "path": "mix-game/share/mr_expedition_share/mr_expedition_share",
+   "size": 14340,
+   "purpose": "远征分享图(代码常量,无扩展名)"
+  },
+  {
+   "path": "mix-game/share/mr_expedition_share/mr_expedition_share.png",
+   "size": 14236,
+   "purpose": "远征分享图(带扩展名变体)"
+  }
+ ]
+}

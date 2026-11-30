@@ -30,12 +30,13 @@ python audit/reproduce_python.py && node audit/reproduce_polyfill.cjs
 | `local_project/` | 微信开发者工具导入工程（本地化补丁 + 实测登录墙记录） |
 | `unpacked_main/` `unpacked_script/` `unpacked_plugin/` | 解密解包后的原始产物（未污染基线） |
 | `cdn_mirror/` | 原厂 CDN 全量本地镜像（~4536 载荷文件 / 174.6MB；`_manifest.json` 为 URL 口径索引，`_missing_classified.json` 为缺口分类） |
+| `local_fallback/` | 明确标注的本地占位图（原厂散件未镜像的兜底，`fill_local_placeholders.py` 生成；`check_local_assets.py` 校验全可解析） |
 | `ev_stage/` | 工具链：`decrypt2.py`（V1MMWX 解密）、`localize_cdn.py` / `verify_mirror.py`（镜像与核验）、`proto_parse.py → proto_gen.py → proto_doc.py`（协议还原）、`rebuild_manifest.py`、`classify_missing.py`、`ledger_round4.py` |
 | `protocol_dump/` | 协议数据：`protocol_raw.json` / `protocol_map.json` + 4 个 `.proto` |
 | `audit/` | 代码审计报告与两条回归探针（`reproduce_python.py` / `reproduce_polyfill.cjs`） |
 | `investigation.cany/` | 证据账本（20 条结论 fnd_1~fnd_20、32 条工件证据，可复查） |
 | `tools_automator/` | Node 自动化子项目（overrides 已钉死易受攻击传递依赖） |
-| `serve_cdn.py` | lazy-mirror 服务器（DevTools 流程用；缺失文件回源缓存） |
+| `serve_cdn.py` | 镜像服务器（DevTools 流程用；**默认离线不回源**，缺失散件走 `local_fallback/` 占位层） |
 | `暮光海岛_调查报告.md` | 主调查报告（5 轮，全部论断可追溯至账本证据） |
 | `暮光海岛_协议还原.md` | 756 消息 / 2280 字段协议文档（由 `proto_doc.py` 生成，配对规律实时计算） |
 | `暮光海岛_项目审计报告.md` | 2026-11-29 静态审计 + 2026-11-30 修复执行记录 |
@@ -49,5 +50,8 @@ python audit/reproduce_python.py && node audit/reproduce_polyfill.cjs
   LF 行尾，改动 = 31 处 CDN 域名替换 + 1 处 DevTools require 补丁；原始文件在 `unpacked_script/`。
 - 镜像缺口：3 个 TTF 字体原厂 CDN 本就 404（真机走系统字体兜底）；`_missing.txt` 已分类
   （3741 预期 404 / 407 瞬时端口冲突 / 1 其他）。
+- **原厂资料全本地运行（fnd_21）**：31 处 CDN 域名替换覆盖的 21 个散件 URL（分享图/支付横幅/
+  二维码）当年未镜像，现已由明确标注的本地占位层兜底；`serve_cdn.py` 默认离线不回源
+  （`MGHD_ALLOW_ORIGIN=1` 才开）；DEMO 白名单按主机锚定判断，外部主机携带 /mix-game/ 一律拦截。
 - 登录墙：服务器权威架构，测试号 code 无法通过原厂 AppID 的 jscode2session 校验（40029），
   属预期而非缺陷。

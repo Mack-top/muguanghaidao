@@ -32,6 +32,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = HERE                                                  # web/ (index.html, wx-polyfill.js, game.js, ...)
 MIRROR = os.path.join(os.path.dirname(HERE), "cdn_mirror")   # repo/cdn_mirror (URL "/mix-game/..." maps here)
+FALLBACK = os.path.join(os.path.dirname(HERE), "local_fallback")  # 本地占位层(明确标注,非原厂资料)
 PORT = int(os.environ.get("MGHD_PORT", "9234"))
 HOST = os.environ.get("MGHD_HOST", "0.0.0.0")
 
@@ -76,6 +77,10 @@ class Handler(BaseHTTPRequestHandler):
             fn = _safe_join(MIRROR, path.lstrip("/"))
             if fn and os.path.isfile(fn):
                 return fn, "mirror"
+            # 本地占位层(明确标注的非原厂图)，不联网。
+            fb = _safe_join(FALLBACK, path.lstrip("/"))
+            if fb and os.path.isfile(fb):
+                return fb, "fallback"
             return None, None
         # Web build files.
         fn = _safe_join(ROOT, path.lstrip("/") or "index.html")
@@ -113,6 +118,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Access-Control-Allow-Origin", "*")
         self.send_header("X-Content-Type-Options", "nosniff")
+        if src == "fallback":
+            self.send_header("X-Local-Fallback", "1")  # 本地占位图，非原厂资料
         self.send_header("ETag", etag)
         self.send_header("Last-Modified", mtime)
         self.send_header("Cache-Control", "public, max-age=300")
@@ -121,7 +128,10 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Vary", "Accept-Encoding")
         self.end_headers()
         if self.command != "HEAD":
-            self.wfile.write(body)
+            try:
+                self.wfile.write(body)
+            except (BrokenPipeError, ConnectionResetError):
+                self.log_message("client aborted mid-transfer: %s", fn)
 
     def do_GET(self):
         fn, src = self._resolve(self.path)

@@ -32,7 +32,11 @@ MGHD_PORT=9235 python web/serve.py        # 自定义端口
 - **gzip**：html/js/json/css/txt 等文本资产按 `Accept-Encoding` 压缩传输（game.js 2.46MB →
   ~0.59MB）。
 - **安全头**：`X-Content-Type-Options: nosniff`；CDN 回源保持默认 TLS 校验（无 CERT_NONE）。
+- **本地占位层**：镜像未命中的原厂散件（分享图/支付横幅/私域二维码，当年未随 bundle 镜像）
+  由 `../local_fallback/` 提供**明确标注的本地占位图**（响应带 `X-Local-Fallback: 1`，非原厂资料），
+  保证静态资料 100% 本地可解析、运行零外联。
 - **单进程**：同时服务 Web 页面（`web/`）与镜像（`cdn_mirror/`），不再需要 9235 二号服务。
+  `serve_cdn.py`（DevTools 流程）同样默认不回源原厂（`MGHD_ALLOW_ORIGIN=1` 才开）。
 
 ## 浏览器侧（wx-polyfill.js）
 
@@ -43,6 +47,8 @@ MGHD_PORT=9235 python web/serve.py        # 自定义端口
 - **URL 归一化（2026-11-30 新增）**：游戏配置硬编码的 `http://127.0.0.1:9234/...` 会被改写为
   源相对路径——本机运行时解析到 127.0.0.1:9234，在反向代理预览环境（如沙箱
   `https://{port}-{id}.e2b.app`）解析到代理主机，两种场景均可用。
+- **DEMO 白名单按主机锚定（2026-11-30 收紧）**：仅放行回环主机 / 源相对路径（拒绝协议相对
+  `//host`）；外部主机即使携带 `/mix-game/` 路径（如原厂 CDN 全 URL）也一律拦截。
 - 其余修复史（WXWebAssembly 原生构造器、WS send 解包、存储持久化、HTTP 一次结算、
   分包失败上报等）见 `../audit/代码审计报告.md` 与 `../audit/reproduce_polyfill.cjs` 回归探针。
 
@@ -50,7 +56,8 @@ MGHD_PORT=9235 python web/serve.py        # 自定义端口
 
 ```bash
 python audit/reproduce_python.py     # 服务器行为 + 穿越阻断 + 校验器断言
-node audit/reproduce_polyfill.cjs    # polyfill 行为断言（含 URL 归一化）
+node audit/reproduce_polyfill.cjs    # polyfill 行为断言（含 URL 归一化、白名单收紧）
+python ev_stage/check_local_assets.py  # 原厂资料全本地化：21 个散件 URL 全可解析 + 0 静态域名残留
 ```
 
 两条探针全绿 = 本环境当前交付口径。
