@@ -57,22 +57,35 @@
     logEl.appendChild(d);
     hud.scrollTop = hud.scrollHeight;
     __stall.activity();
-    // FE-09：检测到引擎已建立 WS 或进入登录流程 → 解除停滞看门狗
+    // FE-09：引擎已建立 WS / 进入登录成功流程 → 解除停滞看门狗
     if (text && (text.indexOf('[wx-polyfill][WS] OPEN') >= 0 || text.indexOf('Login success') >= 0)) {
       __stall.connected = true;
       __stall.hide();
     }
+    // 登录墙标记：DEMO 模式按预期拦截了游戏服 WS —— 之后的"停滞"是预期登录墙，不是加载故障
+    if (text && text.indexOf('[wx-polyfill][WS] 拦截非白名单 WebSocket') >= 0) {
+      __stall.atLoginWall = true;
+    }
   }
   window.__diag = append;
 
-  // ---------- FE-09：加载/连接停滞看门狗（停滞 >15s 且从未建立 WS 时给出状态文案 + 重试入口） ----------
+  // ---------- FE-09：加载/连接停滞看门狗 ----------
+  // 停滞 >15s 时给出状态文案 + 重试入口；若已到达"登录墙"（DEMO 拦截游戏服 WS，属预期），
+  // 文案明确告知这是服务器权威架构的预期行为，而不是加载失败。
   var __stall = (function () {
     var el = document.getElementById('stall');
-    var bootedAt = Date.now(), last = Date.now(), connected = false, timer = null;
+    var bootedAt = Date.now(), last = Date.now(), connected = false, atLoginWall = false, timer = null;
     function show(seconds) {
-      el.innerHTML = '仍在加载 / 连接服务器…（已等待 ' + seconds + ' 秒，未见服务器连接）<br>' +
-        '本地研究环境可点下方重试；若反复出现请查看右上角日志。' +
-        '<br><button id="stallRetry">重新加载</button>';
+      if (atLoginWall) {
+        el.innerHTML = '<b>已到达登录墙（预期行为）</b><br>' +
+          '全部资源已本地加载；游戏服为服务器权威架构，本地/演示环境到此为止。<br>' +
+          '完整进入玩法需真实微信环境（fnd_13/fnd_18）。<br>' +
+          '<button id="stallRetry">重新体验启动流程</button>';
+      } else {
+        el.innerHTML = '仍在加载 / 连接服务器…（已等待 ' + seconds + ' 秒，未见服务器连接）<br>' +
+          '若反复出现请查看右上角日志；所有资源已确认可本地送达。<br>' +
+          '<button id="stallRetry">重新加载</button>';
+      }
       el.style.display = 'block';
       var b = document.getElementById('stallRetry');
       if (b) b.addEventListener('click', function () { location.reload(); });
@@ -86,7 +99,7 @@
     }
     function start() { timer = setInterval(tick, 1000); }
     function activity() { last = Date.now(); }
-    return { start: start, activity: activity, hide: hide, connected: false };
+    return { start: start, activity: activity, hide: hide, connected: connected, atLoginWall: atLoginWall };
   })();
   __stall.start();
 

@@ -19,6 +19,7 @@ python serve_cdn.py            # 本地 CDN 镜像 127.0.0.1:9234，然后用开
 
 ```bash
 python audit/reproduce_python.py && node audit/reproduce_polyfill.cjs && python ev_stage/check_local_assets.py
+python ev_stage/verify_http_serve.py --url http://127.0.0.1:9234   # 启动链全量 HTTP 实测（需先启动 web/serve.py）
 ```
 
 ## 目录导览
