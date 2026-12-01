@@ -130,7 +130,22 @@ class Handler(BaseHTTPRequestHandler):
             except (BrokenPipeError, ConnectionResetError):
                 self.log_message("client aborted mid-transfer: %s", fn)
 
+    def _health(self):
+        if urllib.parse.urlsplit(self.path).path != "/__local_health":
+            return False
+        body = b'{"service":"muguanghaidao-web","version":1}'
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        if self.command != "HEAD":
+            self.wfile.write(body)
+        return True
+
     def do_GET(self):
+        if self._health():
+            return
         fn, src = self._resolve(self.path)
         if not fn:
             self.send_error(404, "not found: " + self.path)
@@ -138,6 +153,8 @@ class Handler(BaseHTTPRequestHandler):
         self._send(fn, src)
 
     def do_HEAD(self):
+        if self._health():
+            return
         fn, src = self._resolve(self.path)
         if not fn:
             self.send_error(404)

@@ -1,26 +1,29 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-
-echo [1/2] checking local service (single-process, port 9234)...
-
-netstat -ano | findstr /C:":9234" | findstr /C:"LISTENING" >nul 2>&1
-if errorlevel 1 (
-  echo     starting web acceptance server on 9234...
-  start "web-9234" /min python "%~dp0web\serve.py"
-  timeout /t 2 /nobreak >nul
-) else (
-  echo     9234 already running
-)
-
-echo [2/2] opening acceptance board...
-start "" "http://127.0.0.1:9234/acceptance.html"
-
+title Twilight Isle - Web acceptance server
+echo Checking Python 3.8+...
+py -3 -c "import sys; sys.exit(0 if sys.version_info >= (3,8) else 1)" >nul 2>&1
+if not errorlevel 1 goto use_py
+python -c "import sys; sys.exit(0 if sys.version_info >= (3,8) else 1)" >nul 2>&1
+if not errorlevel 1 goto use_python
 echo.
-echo Done. Acceptance board: http://127.0.0.1:9234/acceptance.html
-echo Game page:              http://127.0.0.1:9234/
+echo ERROR: Python 3.8+ was not found. Install Python 3 with PATH enabled.
+echo Then run this file again. No server has been started.
+pause
+exit /b 1
+
+:use_py
+py -3 -u "%~dp0web\start.py"
+goto finished
+
+:use_python
+python -u "%~dp0web\start.py"
+
+:finished
+set "RESULT=%ERRORLEVEL%"
 echo.
-echo Keep the minimized console window open while reviewing.
-echo (Old dual-service 9234+9235 stack is retired; web\serve.py serves both.)
-timeout /t 4 /nobreak >nul
-endlocal
+if not "%RESULT%"=="0" echo Startup failed. Copy the error above for diagnosis.
+echo This window may be closed after the service has stopped.
+pause
+exit /b %RESULT%

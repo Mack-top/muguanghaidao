@@ -9,7 +9,7 @@
 ```bash
 # Web 浏览器验收（推荐，单进程）
 python web/serve.py            # http://127.0.0.1:9234/ ｜ 验收台 /acceptance.html
-# 或双击 启动Web验收.bat（Windows）
+# 或双击 启动Web验收.bat（Windows，检查 Python / HTTP 就绪，保持窗口打开）
 
 # 微信开发者工具验收
 python serve_cdn.py            # 本地 CDN 镜像 127.0.0.1:9234，然后用开发者工具导入 local_project/
