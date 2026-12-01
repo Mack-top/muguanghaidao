@@ -1,0 +1,36 @@
+{
+ "id": "ev_406f0a445b4f394e112cc521d04c421a63dfcefab09f14f16ae7ab647ac02aa0",
+ "subject": {
+  "kind": "binary",
+  "sha256": "64762e2365a42aa1cd7df452a834ec440e86f78a7fb815c11cc894d8b86bfdcc",
+  "name": "暮光海岛_UI美术返修单.xlsx"
+ },
+ "operation": "art_rework_workbook_inventory",
+ "params": {
+  "path": "暮光海岛_UI美术返修单.xlsx"
+ },
+ "result": {
+  "plain_english": "美术返修单工作簿编目：4表(总览/美术14/前端10/策划5=29项),含检查项/现状/验收标准/状态,version 2548,2026-11-30基于Web验收环境产出",
+  "size": 21858
+ },
+ "summary": "美术返修单工作簿编目：4表(总览/美术14/前端10/策划5=29项),含检查项/现状/验收标准/状态,version 2548,2026-11-30基于Web验收环境产出",
+ "confidence": "inferred",
+ "authority": "original-files",
+ "environment": {
+  "clean_room": false,
+  "engine": "builtin",
+  "engine_version": "0.6.1",
+  "host": "linux-x86_64"
+ },
+ "limitations": [
+  {
+   "code": "snapshot",
+   "message": "sha256 captured at evidence creation time (2026-11-30)"
+  }
+ ],
+ "coverage": {
+  "status": "unknown"
+ },
+ "locations": [],
+ "links": []
+}

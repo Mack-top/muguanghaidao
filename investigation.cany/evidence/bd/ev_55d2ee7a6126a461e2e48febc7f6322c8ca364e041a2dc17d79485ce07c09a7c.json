@@ -1,0 +1,36 @@
+{
+ "id": "ev_55d2ee7a6126a461e2e48febc7f6322c8ca364e041a2dc17d79485ce07c09a7c",
+ "subject": {
+  "kind": "text",
+  "sha256": "bd2608f2d54fc7e346d2b0aadf1e6b25a18267699c350894612fe959e2bfd7a4",
+  "name": "02_第三方技术与算法出处.md"
+ },
+ "operation": "local_knowledge_reference",
+ "params": {
+  "path": "docs/local_reference/02_第三方技术与算法出处.md"
+ },
+ "result": {
+  "plain_english": "本地知识引用02：V1MMWX算法/Cocos/protobuf.js/Spine/meshopt/NotoSansSC(OFL)/npm依赖的外部知识→本地对应物对照表",
+  "size": 3864
+ },
+ "summary": "本地知识引用02：V1MMWX算法/Cocos/protobuf.js/Spine/meshopt/NotoSansSC(OFL)/npm依赖的外部知识→本地对应物对照表",
+ "confidence": "inferred",
+ "authority": "original-files",
+ "environment": {
+  "clean_room": false,
+  "engine": "builtin",
+  "engine_version": "0.6.1",
+  "host": "linux-x86_64"
+ },
+ "limitations": [
+  {
+   "code": "snapshot",
+   "message": "sha256 captured at evidence creation time (2026-11-30)"
+  }
+ ],
+ "coverage": {
+  "status": "unknown"
+ },
+ "locations": [],
+ "links": []
+}

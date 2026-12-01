@@ -173,9 +173,22 @@
 
   // ---------- network ----------
   var DEMO_MODE = true;   // 离线演示模式：拦截登录，注入模拟会话，用于 Web 功能验收
+
+  // ---------- URL 归一化（预览代理兼容） ----------
+  // 本地化补丁把资源根写死为 http://127.0.0.1:9234/...。当页面从其他源加载
+  // （如沙箱预览代理 https://{port}-{id}.e2b.app）时，绝对 127.0.0.1 地址会打到
+  // 用户自己的机器而失败。改写为源相对路径后两种场景都成立：本地时 "/" 仍解析到
+  // 127.0.0.1:9234；预览代理时解析到代理主机，由代理转发回本服务器。
+  function toFetchable(url) {
+    var u = String(url == null ? '' : url);
+    var m = /^https?:\/\/(?:127\.0\.0\.1|localhost)(?::\d+)?(\/.*)?$/i.exec(u);
+    if (m) return m[1] || '/';
+    return u;
+  }
+
   function httpRequest(opts) {
     opts = opts || {};
-    var url = opts.url || '';
+    var url = toFetchable(opts.url || '');
     var method = (opts.method || 'GET').toUpperCase();
     var task = { abort: function () { if (xhr) xhr.abort(); } };
     var xhr = null;
@@ -223,9 +236,12 @@
     // ===== 离线演示：拦截非白名单外部请求，不连真实游戏/第三方服务 =====
     // 仅放行本地回环（含 /mix-game/ 镜像）与 file:/data:/blob: 资源。
     if (DEMO_MODE) {
-      var allowedHost = /^(https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$))/i.test(url)
+      // 仅放行：本机回环主机、源相对路径（含 /mix-game/ 本地镜像）、file:/data:/blob:。
+      // 锚定正则：外部主机 + /mix-game/ 组合（如原厂 CDN 全 URL）与协议相对 //host 一律拦截。
+      var allowedHost =
+        /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/i.test(url)  // 回环兜底（通常已被 toFetchable 改写为源相对）
         || /^(file:|data:|blob:)/i.test(url)
-        || /\/mix-game\//.test(url);
+        || (url.charAt(0) === '/' && url.charAt(1) !== '/');            // 源相对
       if (!allowedHost) {
         console.warn('[wx-polyfill][DEMO] 拦截非白名单请求 ->', url);
         setTimeout(function () {
@@ -394,14 +410,14 @@
   }
   var fs = {
     access: function (o) {
-      var p = o.filePath;
-      if (isVirtualPath(p)) { o && o.success && o.success(); return; }
+      var p = toFetchable(o.filePath);
+      if (isVirtualPath(o.filePath)) { o && o.success && o.success(); return; }
       // Memory map has no real FS; for HTTP paths honour the HTTP status.
       fetch(p).then(function (r) { r.ok ? (o && o.success && o.success()) : (o && o.fail && o.fail({ errMsg: 'access fail ' + r.status })); })
         .catch(function (e) { o && o.fail && o.fail({ errMsg: String(e) }); });
     },
     readFile: function (o) {
-      var p = o.filePath, enc = o.encoding;
+      var p = toFetchable(o.filePath), enc = o.encoding;
       if (isVirtualPath(p)) { o.success && o.success({ data: vfsRead(p, enc === 'utf8' || enc === 'utf-8') }); return; }
       fetch(p).then(function (r) {
         if (!r.ok) { o.fail && o.fail({ errMsg: 'readFile fail ' + r.status }); return; }
@@ -415,10 +431,10 @@
       // Default (no encoding) returns text, matching the previous behaviour;
       // only an explicit non-utf8 encoding requests a binary ArrayBuffer.
       if (wantText || !encoding) {
-        var text = syncFetch(path);
+        var text = syncFetch(toFetchable(path));
         return text === null ? '' : text;
       }
-      var buf = syncFetch(path, 'arraybuffer');
+      var buf = syncFetch(toFetchable(path), 'arraybuffer');
       return buf === null ? new ArrayBuffer(0) : buf;
     },
     copyFile: function (o) {
@@ -459,8 +475,8 @@
     createImage: function () { return new Image(); },
     createInnerAudioContext: function () {
       var a = new Audio();
-      return {
-        src: '', autoplay: false, loop: false, volume: 1, duration: 0, currentTime: 0, paused: true,
+      var audio = {
+        autoplay: false, loop: false, volume: 1, duration: 0, currentTime: 0, paused: true,
         play: function () { return a.play(); }, pause: function () { a.pause(); },
         stop: function () { a.pause(); a.currentTime = 0; },
         destroy: function () { a.pause(); },
@@ -470,6 +486,14 @@
         onPlay: noop, onPause: noop, onStop: noop, onTimeUpdate: noop,
         offCanplay: noop, offError: noop, offEnded: noop
       };
+      // Rewrite absolute 127.0.0.1 URLs to origin-relative (preview proxy safe).
+      try {
+        Object.defineProperty(audio, 'src', {
+          get: function () { return a.src; },
+          set: function (v) { a.src = toFetchable(v); }
+        });
+      } catch (e) { audio.src = ''; }
+      return audio;
     },
 
     getStorageSync: function (k) { return store[k] !== undefined ? store[k] : ''; },
@@ -485,7 +509,7 @@
     downloadFile: function (o) {
       var progressCbs = [];
       var req = httpRequest({ url: o.url, success: function (res) {
-        o.success && o.success({ tempFilePath: o.url, statusCode: res.statusCode, data: res.data });
+        o.success && o.success({ tempFilePath: toFetchable(o.url), statusCode: res.statusCode, data: res.data });
       }, fail: o.fail, complete: o.complete });
       req.onProgressUpdate = function (cb) { if (cb) progressCbs.push(cb); return req; };
       req.offProgressUpdate = function (cb) {
@@ -536,7 +560,63 @@
     requirePrivacyAuthorize: successNoop,
     getSetting: function (o) { o && o.success && o.success({ authSetting: {} }); },
     openSetting: successNoop,
-    showModal: function (o) { console.log('[wx.showModal]', o && o.title, o && o.content); o && o.success && o.success({ confirm: false, cancel: true }); },
+    // 模态弹窗：Web 下以 DOM 覆盖层真实呈现（GD-01 本地缓解：弹层必有可读内容 + 显式关闭按钮，
+    // 不再只靠点空白/吞掉）。vendor 传入的 content 可能是 Error 对象等，统一转为可读文本。
+    showModal: function (o) {
+      o = o || {};
+      var title = o.title == null || o.title === '' ? '提示' : String(o.title);
+      var raw = o.content;
+      var content = raw == null ? '（无内容）'
+        : (raw instanceof Error ? (raw.message || String(raw))
+        : (typeof raw === 'object' ? (raw.message || raw.errMsg || raw.msg || JSON.stringify(raw)) : String(raw)));
+      console.log('[wx.showModal]', title, content);
+      try {
+        var overlay = document.createElement('div');
+        overlay.setAttribute('data-wx-modal', '1');
+        overlay.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:rgba(4,8,14,.62);' +
+          'display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;';
+        var box = document.createElement('div');
+        box.style.cssText = 'min-width:280px;max-width:86vw;background:#16202e;color:#e6eefc;' +
+          'border:1px solid #2b4266;border-radius:12px;padding:18px 20px;box-shadow:0 12px 40px rgba(0,0,0,.5);';
+        var h = document.createElement('div');
+        h.textContent = title;
+        h.style.cssText = 'font-size:17px;font-weight:600;margin-bottom:10px;color:#f5e1b4;';
+        var p = document.createElement('div');
+        p.textContent = content;
+        p.style.cssText = 'font-size:14px;line-height:1.55;white-space:pre-wrap;word-break:break-all;max-height:46vh;overflow:auto;';
+        var btn = document.createElement('button');
+        btn.textContent = o.confirmText || '确定';
+        btn.style.cssText = 'margin-top:14px;min-width:96px;min-height:36px;font-size:14px;cursor:pointer;' +
+          'background:#548235;color:#fff;border:0;border-radius:8px;padding:8px 14px;';
+        function done(result) {
+          if (!overlay.parentNode) return;
+          overlay.parentNode.removeChild(overlay);
+          var r = { confirm: !!result, cancel: !result, errMsg: 'showModal:ok' };
+          o.success && o.success(r);
+          o.complete && o.complete(r);
+        }
+        btn.addEventListener('click', function () { done(true); });
+        var row = document.createElement('div');
+        row.style.cssText = 'text-align:right;';
+        if (o.showCancel !== false && (o.cancelText !== undefined || o.showCancel === true)) {
+          var cancel = document.createElement('button');
+          cancel.textContent = o.cancelText || '取消';
+          cancel.style.cssText = 'margin-top:14px;margin-right:10px;min-width:96px;min-height:36px;font-size:14px;cursor:pointer;' +
+            'background:#2b4266;color:#cfe3ff;border:0;border-radius:8px;padding:8px 14px;';
+          cancel.addEventListener('click', function () { done(false); });
+          row.appendChild(cancel);
+        }
+        row.appendChild(btn);
+        box.appendChild(h); box.appendChild(p); box.appendChild(row);
+        overlay.appendChild(box);
+        document.body ? document.body.appendChild(overlay) : document.documentElement.appendChild(overlay);
+      } catch (e) {
+        // DOM 不可用时退回回调直通，保证不阻塞流程
+        var r2 = { confirm: false, cancel: true, errMsg: 'showModal:ok (dom unavailable)' };
+        o.success && o.success(r2);
+        o.complete && o.complete(r2);
+      }
+    },
     showToast: function (o) { console.log('[wx.showToast]', o && o.title); o && o.success && o.success(); },
     hideLoading: noop, showLoading: successNoop,
     vibrateShort: noop, vibrateLong: noop,
@@ -607,6 +687,7 @@
   // ---------- window.fsUtils (consumed by engine-adapter) ----------
   function syncFetch(path, responseType) {
     // Synchronous XHR is required because the Cocos engine calls read*Sync.
+    path = toFetchable(path);
     var xhr = new XMLHttpRequest();
     xhr.open('GET', path, false);
     if (responseType) xhr.responseType = responseType;
@@ -623,14 +704,14 @@
       var wantText = (encoding === 'utf8' || encoding === 'utf-8');
       if (isVirtualPath(path)) return vfsRead(path, wantText);
       if (wantText || !encoding) {
-        var text = syncFetch(path);
+        var text = syncFetch(toFetchable(path));
         return text === null ? '' : text;
       }
-      var buf = syncFetch(path, 'arraybuffer');
+      var buf = syncFetch(toFetchable(path), 'arraybuffer');
       return buf === null ? new ArrayBuffer(0) : buf;
     },
     readJsonSync: function (path) {
-      var text = isVirtualPath(path) ? vfsRead(path, true) : syncFetch(path);
+      var text = isVirtualPath(path) ? vfsRead(path, true) : syncFetch(toFetchable(path));
       if (text === null || text === '') return isVirtualPath(path) ? {} : new Error('readJsonSync failed: ' + path);
       try { return JSON.parse(text); } catch (e) { return e; }
     },
@@ -650,22 +731,22 @@
     downloadFile: function (url, dest, headers, cb) {
       if (typeof dest === 'function') { cb = dest; dest = null; }
       else if (typeof headers === 'function') { cb = headers; headers = null; }
-      fetch(url).then(function (r) { return r.arrayBuffer(); })
+      fetch(toFetchable(url)).then(function (r) { return r.arrayBuffer(); })
         .then(function (b) {
           if (dest && isVirtualPath(dest)) vfs[dest] = strFromArrayBuffer(b);
           cb && cb(null, b);
         }).catch(function (e) { cb && cb(e); });
     },
     readText: function (path, cb) {
-      fetch(path).then(function (r) { return r.text(); })
+      fetch(toFetchable(path)).then(function (r) { return r.text(); })
         .then(function (t) { cb && cb(null, t); }).catch(function (e) { cb && cb(e); });
     },
     readArrayBuffer: function (path, cb) {
-      fetch(path).then(function (r) { return r.arrayBuffer(); })
+      fetch(toFetchable(path)).then(function (r) { return r.arrayBuffer(); })
         .then(function (b) { cb && cb(null, b); }).catch(function (e) { cb && cb(e); });
     },
     readJson: function (path, cb) {
-      fetch(path).then(function (r) { return r.json(); })
+      fetch(toFetchable(path)).then(function (r) { return r.json(); })
         .then(function (j) { cb && cb(null, j); }).catch(function (e) { cb && cb(e); });
     },
     loadSubpackage: function (name, cb) { loadSubpackage({ name: name, success: function () { cb && cb(null); }, fail: function (e) { cb && cb(e); } }); },

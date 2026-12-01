@@ -1,0 +1,36 @@
+{
+ "id": "ev_4439516c50cdde3aab89d6222297970867a7114cf0402ea314570f0fd6d82dea",
+ "subject": {
+  "kind": "text",
+  "sha256": "e901f3d5d617a666b4cdfcd85568566db3343b3e489dad641c3eafdf932bbac8",
+  "name": "_manifest.json"
+ },
+ "operation": "mirror_manifest_rebuild",
+ "params": {
+  "path": "cdn_mirror/_manifest.json"
+ },
+ "result": {
+  "plain_english": "cdn_mirror/_manifest.json 按 URL 相对口径从磁盘重建：4536 个载荷文件 / 177,970,092B，与游戏 URL 结构一一对应",
+  "size": 353663
+ },
+ "summary": "cdn_mirror/_manifest.json 按 URL 相对口径从磁盘重建：4536 个载荷文件 / 177,970,092B，与游戏 URL 结构一一对应",
+ "confidence": "inferred",
+ "authority": "original-files",
+ "environment": {
+  "clean_room": false,
+  "engine": "builtin",
+  "engine_version": "0.6.1",
+  "host": "linux-x86_64"
+ },
+ "limitations": [
+  {
+   "code": "snapshot",
+   "message": "sha256 captured at evidence creation time (2026-11-30); mutable artifacts may change later"
+  }
+ ],
+ "coverage": {
+  "status": "unknown"
+ },
+ "locations": [],
+ "links": []
+}

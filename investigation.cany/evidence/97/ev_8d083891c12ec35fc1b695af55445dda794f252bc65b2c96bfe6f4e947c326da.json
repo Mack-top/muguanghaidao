@@ -1,0 +1,36 @@
+{
+ "id": "ev_8d083891c12ec35fc1b695af55445dda794f252bc65b2c96bfe6f4e947c326da",
+ "subject": {
+  "kind": "binary",
+  "sha256": "971dd7b1352fdf12b0c39251037d92a6d3c6a193cdce3567e1d5d346d59e0552",
+  "name": "暮光海岛_UI美术返修单.xlsx"
+ },
+ "operation": "rework_sheet_status_update",
+ "params": {
+  "path": "暮光海岛_UI美术返修单.xlsx"
+ },
+ "result": {
+  "plain_english": "返修单状态更新:GD-01/FE-09/ART-05→已修复(处理说明含实现与边界),FE-04/FE-07→待复核(真机项),ART-14→待处理(原厂美术,项目方)",
+  "size": 22406
+ },
+ "summary": "返修单状态更新:GD-01/FE-09/ART-05→已修复(处理说明含实现与边界),FE-04/FE-07→待复核(真机项),ART-14→待处理(原厂美术,项目方)",
+ "confidence": "inferred",
+ "authority": "original-files",
+ "environment": {
+  "clean_room": false,
+  "engine": "builtin",
+  "engine_version": "0.6.1",
+  "host": "linux-x86_64"
+ },
+ "limitations": [
+  {
+   "code": "snapshot",
+   "message": "sha256 captured at evidence creation time (2026-11-30)"
+  }
+ ],
+ "coverage": {
+  "status": "unknown"
+ },
+ "locations": [],
+ "links": []
+}

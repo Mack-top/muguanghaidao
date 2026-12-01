@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
-const source = fs.readFileSync(path.join(__dirname, '../web_run/wx-polyfill.js'), 'utf8');
+const source = fs.readFileSync(path.join(__dirname, '../web/wx-polyfill.js'), 'utf8');
 const disk = new Map();
 function boot() {
   const calls = { requests: [], sockets: [], sent: [], timers: [] };
@@ -106,4 +106,99 @@ env = boot();
 assert.ok(typeof env.context.WXWebAssembly.Module === 'function');
 assert.ok(typeof env.context.WXWebAssembly.Memory === 'function');
 results.wxwasm_exposes_native_constructors = true;
+
+// 2026-11-30: absolute localhost asset URLs are rewritten to origin-relative
+// paths, so the page works behind a reverse-proxy preview origin as well.
+env = boot();
+env.context.wx.request({ url: 'http://127.0.0.1:9234/mix-game/remote/resources/config.1be56.json?v=3', success() {}, complete() {} });
+env.flush();
+assert.equal(env.calls.requests.length, 1);
+assert.equal(env.calls.requests[0].url, '/mix-game/remote/resources/config.1be56.json?v=3');
+// localhost variant rewritten too; and origin-relative URLs pass the DEMO allowlist.
+env = boot();
+env.context.wx.request({ url: 'http://localhost:9234/assets/main/config.73cd7.json', success() {}, complete() {} });
+env.flush();
+assert.equal(env.calls.requests[0].url, '/assets/main/config.73cd7.json');
+results.localhost_asset_urls_rewritten_to_origin_relative = true;
+
+// The DEMO allowlist must still block external hosts while allowing same-origin.
+env = boot();
+httpFailed = false;
+env.context.wx.request({ url: 'https://game-account.easygame2021.com/user/login', fail() { httpFailed = true; }, complete() {} });
+env.flush();
+assert.equal(httpFailed, true);
+assert.equal(env.calls.requests.length, 0);
+results.demo_allowlist_still_blocks_real_backends = true;
+
+// 2026-11-30: 外部主机携带 /mix-game/ 路径（如原厂 CDN 全 URL）必须按主机白名单拦截，
+// 协议相对 //host 同样拦截（DEMO 白名单漏洞回归）。
+env = boot();
+httpFailed = false;
+env.context.wx.request({ url: 'https://incubator-static.easygame2021.com/mix-game/mr_wx_online/remote/resources/config.1be56.json', fail() { httpFailed = true; }, complete() {} });
+env.flush();
+assert.equal(httpFailed, true);
+assert.equal(env.calls.requests.length, 0);
+env = boot();
+let prBlocked = false;
+env.context.wx.request({ url: '//incubator-static.easygame2021.com/mix-game/x', fail() { prBlocked = true; }, complete() {} });
+env.flush();
+assert.equal(prBlocked, true);
+assert.equal(env.calls.requests.length, 0);
+results.demo_allowlist_blocks_external_mixgame_urls = true;
+
+// 2026-11-30 (返修单 GD-01 本地缓解): wx.showModal 必须渲染真实可见模态——
+// 标题 + 可读内容（Error/对象转文本）+ 显式确定按钮，而非吞回调。
+env = boot();
+env.context.document = {
+  getElementById() { return {}; },
+  createElement(tag) {
+    return {
+      tag, children: [], style: {}, textContent: '', innerHTML: '',
+      setAttribute() {}, addEventListener(ev, fn) { this['on_' + ev] = fn; },
+      appendChild(c) { this.children.push(c); }
+    };
+  },
+  body: { appendChild(c) { env.created = c; c.parentNode = { removeChild(x) { if (x === env.created) env.created = null; } }; } },
+  documentElement: { appendChild() {} }
+};
+let modalResult = null;
+env.context.wx.showModal({
+  title: '提示',
+  content: new TypeError('Cannot convert undefined or null to object'),
+  showCancel: false,
+  success(r) { modalResult = r; }
+});
+assert.ok(env.created, 'showModal must attach a DOM overlay');
+const findNode = (n, pred, acc = []) => {
+  if (pred(n)) acc.push(n);
+  (n.children || []).forEach(c => findNode(c, pred, acc));
+  return acc;
+};
+const texts = findNode(env.created, n => n.tag === 'div' && n.textContent).map(n => n.textContent);
+assert.ok(texts.includes('提示'), 'title rendered');
+assert.ok(texts.some(t => t.includes('Cannot convert undefined or null to object')), 'Error content rendered readable');
+const btns = findNode(env.created, n => n.tag === 'button');
+assert.ok(btns.length >= 1, 'explicit confirm button exists (显式关闭按钮)');
+btns[0].on_click();
+assert.equal(modalResult.confirm, true);   // 跨 vm realm 对象：逐字段断言
+assert.equal(modalResult.cancel, false);
+assert.equal(modalResult.errMsg, 'showModal:ok');
+// 无内容时渲染兜底文案“（无内容）”，绝不出现空弹层
+env = boot();
+env.context.document = {
+  getElementById() { return {}; },
+  createElement(tag) {
+    return {
+      tag, children: [], style: {}, textContent: '', innerHTML: '',
+      setAttribute() {}, addEventListener(ev, fn) { this['on_' + ev] = fn; },
+      appendChild(c) { this.children.push(c); }
+    };
+  },
+  body: { appendChild(c) { env.created2 = c; c.parentNode = { removeChild(x) { if (x === env.created2) env.created2 = null; } }; } },
+  documentElement: { appendChild() {} }
+};
+env.context.wx.showModal({ title: '提示', content: null, success() {} });
+const texts2 = findNode(env.created2, n => n.tag === 'div' && n.textContent).map(n => n.textContent);
+assert.ok(texts2.includes('（无内容）'), 'empty content must render fallback text, never a blank dialog');
+results.show_modal_renders_readable_dialog = true;
 console.log(JSON.stringify(results, null, 2));

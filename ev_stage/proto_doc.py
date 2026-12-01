@@ -29,6 +29,28 @@ for name, v in sorted(c2s.items(), key=lambda kv: kv[1]["opcode"] or 0):
                  "off": off, "fields": len(v["fields"]),
                  "ack_fields": len(s2c[an]["fields"]) if an else 0})
 
+# computed statistics (2026-11-30 audit: replace hardcoded 259/311/233/237/ranges)
+paired = [r for r in rows if r["ack_op"]]
+exact = [r for r in paired if r["off"] == 10000]
+off1 = [r for r in paired if r["off"] not in (10000,)]
+off1_op = sorted({r["off"] for r in off1})
+s2c_ops = [v["opcode"] for v in s2c.values() if v["opcode"]]
+c2s_ops = [r["req_op"] for r in rows]
+STATS = {
+    "c2s": len(c2s), "s2c": len(s2c),   # 口径：全部消息数（含少量无 OpCode 条目）
+    "c2s_op_min": min(c2s_ops), "c2s_op_max": max(c2s_ops),
+    "s2c_op_count": len(s2c_ops),
+    "s2c_op_min": min(s2c_ops), "s2c_op_max": max(s2c_ops),
+    "paired": len(paired), "exact": len(exact),
+    "off1": len(off1), "off1_ops": off1_op,
+    "protocol": len(psh),
+    "common": len({k.split(".", 1)[1] for k in d if k.startswith("common.")}),
+    "fields": sum(len(v["fields"]) for v in d.values()),
+}
+shared_op = [v["opcode"] for k, v in d.items()
+             if (k.startswith("protocol.") or k.startswith("common.")) and v.get("opcode")]
+STATS["shared_op"] = len(shared_op)
+
 # functional domain by keyword
 DOMAINS = [
     ("会话/玩家", ["Player", "Login", "Session", "Heart", "Kick", "SetUserInfo", "SetAuthorize", "ServerTime", "Func", "Newbie", "Guide", "Subscription", "Entitlement"]),
@@ -62,10 +84,10 @@ doc.append("| 属性 | 值 |")
 doc.append("|---|---|")
 doc.append("| 传输 | WebSocket 二进制（`wss://game-mushroom.easygame2021.com/mushroom/ws/player`） |")
 doc.append("| 序列化 | protobuf（proto2 风格，内嵌 protobuf.js 全量运行时） |")
-doc.append("| 上行消息 | Client2Server 命名空间，259 条，OpCode **10001–12351** |")
-doc.append("| 下行消息 | Server2Client 命名空间，311 条，OpCode **20000–26083** |")
-doc.append("| 配对规律 | Ack OpCode ≈ 请求 OpCode **+10000**（233/237 精确吻合，4 条差 1 为编号插入偏移） |")
-doc.append("| 共享类型 | protocol 命名空间 155 个 + common 命名空间 31 个复合数据结构（无 OpCode，嵌在各消息中） |")
+doc.append(f"| 上行消息 | Client2Server 命名空间，{STATS['c2s']} 条，OpCode **{STATS['c2s_op_min']}–{STATS['c2s_op_max']}** |")
+doc.append(f"| 下行消息 | Server2Client 命名空间，{STATS['s2c']} 条，OpCode **{STATS['s2c_op_min']}–{STATS['s2c_op_max']}** |")
+doc.append(f"| 配对规律 | Ack OpCode ≈ 请求 OpCode **+10000**（实测 {STATS['exact']}/{STATS['paired']} 精确吻合，{STATS['off1']} 条为编号插入偏移（差 {'/'.join(str(o-10000) for o in STATS['off1_ops'])}），由本脚本对 protocol_raw.json 实时计算） |")
+doc.append(f"| 共享类型 | protocol 命名空间 {STATS['protocol']} 个 + common 命名空间 {STATS['common']} 个复合数据结构（主体无 OpCode、嵌在各消息中；{STATS['shared_op']} 条例外——好友服 FS/C2FS/FS2C/FS2LS 等自带 1001–1005/50000–50025 独立 OpCode） |")
 doc.append("| 鉴权 | authToken（LS2C_LoginSuccess 返回 sessionId）+ 断线重连/踢下线机制 |\n")
 doc.append("上行 Opcode 千位段划分（观察值）：10000–10099 玩家与会话、11000–11099 农场与蘑菇、11100–11499 商店/背包/建筑、11500–11999 社交与玩法、12000–12351 活动与运营。\n")
 
@@ -112,11 +134,27 @@ for k in SAMPLES:
         doc.append(f"| {f['num']} | {f['name']} | {f['type']} | {'是' if f['repeated'] else '否'} |")
 
 doc.append(f"\n## 5. 完整消息清单\n")
-doc.append(f"- Client2Server：259 条（client2server.proto）")
-doc.append(f"- Server2Client：311 条（server2client.proto）")
-doc.append(f"- protocol 共享类型：155 条（common.proto）")
-doc.append(f"- common 共享类型：31 条（shared_common.proto）")
+doc.append(f"- Client2Server：{STATS['c2s']} 条（client2server.proto）")
+doc.append(f"- Server2Client：{STATS['s2c']} 条（server2client.proto，其中 {STATS['s2c'] - STATS['s2c_op_count']} 条无 OpCode）")
+doc.append(f"- protocol 共享类型：{STATS['protocol']} 条（common.proto）")
+doc.append(f"- common 共享类型：{STATS['common']} 条（shared_common.proto）")
 doc.append(f"- 全部消息的机器可读定义：`protocol_dump/protocol_raw.json`、配对表 `protocol_dump/protocol_map.json`\n")
+
+# 附：共享类型中的独立 OpCode（好友服 FS 子协议）——2026-11-30 审计 P2-7 落地
+shared_rows = sorted(
+    ((k.split(".", 1)[1], v["opcode"], len(v["fields"]))
+     for k, v in d.items()
+     if (k.startswith("protocol.") or k.startswith("common.")) and v["opcode"]),
+    key=lambda x: x[1])
+doc.append("\n## 附. 共享类型中的独立 OpCode（好友服 FS 子协议）\n")
+doc.append("protocol/common 两命名空间的复合类型主体不带 OpCode、嵌入各消息中；以下 "
+           f"{len(shared_rows)} 条例外，自带独立 OpCode（1001–1005 会话类与 50000–50025 好友服），"
+           "走独立连接/子协议通道：\n")
+doc.append("| OpCode | 消息 | 字段数 |")
+doc.append("|---|---|---|")
+for _name, _op, _fc in shared_rows:
+    doc.append(f"| {_op} | {_name} | {_fc} |")
+doc.append("")
 
 open(os.path.join(REPO_ROOT, "暮光海岛_协议还原.md"), "w", encoding="utf-8").write("\n".join(doc))
 print("saved 暮光海岛_协议还原.md")

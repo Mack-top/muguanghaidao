@@ -1,0 +1,36 @@
+{
+ "id": "ev_13adb46b146e3ac190fb7cee972cade7c0e58d9543ec55ea2eba784ff28ef02b",
+ "subject": {
+  "kind": "binary",
+  "sha256": "15b1dbfb6dcfac4578669a0b453d7f6064c52eff45f4cd2f9e6d619cf0e1222e",
+  "name": "index.html"
+ },
+ "operation": "fe09_art05_local_fix",
+ "params": {
+  "path": "web/index.html"
+ },
+ "result": {
+  "plain_english": "FE-09+ART-05 本地修复(Web 壳):letterbox 深墨绿渐变过渡消除硬边;停滞看门狗>15s 且未建立 WS 时显示状态文案+重新加载按钮,WS OPEN/Login success 解除",
+  "size": 6504
+ },
+ "summary": "FE-09+ART-05 本地修复(Web 壳):letterbox 深墨绿渐变过渡消除硬边;停滞看门狗>15s 且未建立 WS 时显示状态文案+重新加载按钮,WS OPEN/Login success 解除",
+ "confidence": "inferred",
+ "authority": "original-files",
+ "environment": {
+  "clean_room": false,
+  "engine": "builtin",
+  "engine_version": "0.6.1",
+  "host": "linux-x86_64"
+ },
+ "limitations": [
+  {
+   "code": "snapshot",
+   "message": "sha256 captured at evidence creation time (2026-11-30)"
+  }
+ ],
+ "coverage": {
+  "status": "unknown"
+ },
+ "locations": [],
+ "links": []
+}

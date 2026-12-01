@@ -1,0 +1,36 @@
+{
+ "id": "ev_239756d0f5a0c5385d5f6977dd3a7130ba37935e9293471f10b8359596cea6c7",
+ "subject": {
+  "kind": "text",
+  "sha256": "5f6a22ea044572744bca6a629b0693eaf54a7249564b5fae85c28b6ebd9289e0",
+  "name": "_local_placeholders.json"
+ },
+ "operation": "local_placeholder_generation",
+ "params": {
+  "path": "local_fallback/_local_placeholders.json"
+ },
+ "result": {
+  "plain_english": "原厂散件未镜像的兜底：24 张明确标注的本地占位图清单（分享图/支付横幅/私域二维码），与 cdn_mirror 原厂快照严格隔离",
+  "size": 3056
+ },
+ "summary": "原厂散件未镜像的兜底：24 张明确标注的本地占位图清单（分享图/支付横幅/私域二维码），与 cdn_mirror 原厂快照严格隔离",
+ "confidence": "inferred",
+ "authority": "original-files",
+ "environment": {
+  "clean_room": false,
+  "engine": "builtin",
+  "engine_version": "0.6.1",
+  "host": "linux-x86_64"
+ },
+ "limitations": [
+  {
+   "code": "snapshot",
+   "message": "sha256 captured at evidence creation time (2026-11-30)"
+  }
+ ],
+ "coverage": {
+  "status": "unknown"
+ },
+ "locations": [],
+ "links": []
+}

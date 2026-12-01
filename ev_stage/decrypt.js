@@ -1,8 +1,15 @@
-// Decrypt WeChat PC V1MMWX-encrypted wxapkg (per unveilr public algorithm)
+// Decrypt WeChat PC V1MMWX-encrypted wxapkg (per public research; algorithm
+// documented locally in docs/local_reference/02_第三方技术与算法出处.md item 1;
+// runnable Python reference: ev_stage/decrypt2.py)
 const crypto = require('crypto');
 const fs = require('fs');
+const path = require('path');
 
-const src = 'D:/Work/git_xiaoyouxi/暮光海岛/ev_stage/wx40672c6f884bb771_222.wxapkg';
+// 2026-11-30 审计修复：原为硬编码 D:/Work/... 绝对路径，改为仓库相对 + 命令行覆盖。
+// 用法: node decrypt.js [输入.wxapkg] [输出.wxapkg]
+const REPO = path.resolve(__dirname, '..');
+const src = process.argv[2] || path.join(__dirname, 'wx40672c6f884bb771_222.wxapkg');
+const outDefault = path.join(__dirname, 'main_decrypted.wxapkg');
 const wxidCandidates = ['wxid_relmgn8d87kd22_f200'];
 
 function tryDecrypt(buf, wxid, xorVariant) {
@@ -39,7 +46,7 @@ for (const wxid of wxidCandidates) {
     const v = validate(dec);
     if (dec[0] === 0xBE) {
       console.log('WXID', wxid, 'variant', variant, '->', JSON.stringify(v));
-      const out = 'D:/Work/git_xiaoyouxi/暮光海岛/ev_stage/main_decrypted.wxapkg';
+      const out = process.argv[3] || outDefault;
       fs.writeFileSync(out, dec);
       console.log('written:', out, dec.length, 'bytes');
       process.exit(0);

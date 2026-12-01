@@ -1,0 +1,36 @@
+{
+ "id": "ev_59da3647b56d4d1e64352ccf7154f75a410e3b0cf985684e10a61fb1ac60a64e",
+ "subject": {
+  "kind": "text",
+  "sha256": "6ccd37e8b0e621e5a1f89f2fa383978b5a00a4a50e9972f127595d02ed1a0b0f",
+  "name": "fill_local_placeholders.py"
+ },
+ "operation": "local_placeholder_generation",
+ "params": {
+  "path": "ev_stage/fill_local_placeholders.py"
+ },
+ "result": {
+  "plain_english": "占位图生成器：灰底棋盘纹+LOCAL PLACEHOLDER 标注，PNG 按微信分享/二维码尺寸",
+  "size": 5339
+ },
+ "summary": "占位图生成器：灰底棋盘纹+LOCAL PLACEHOLDER 标注，PNG 按微信分享/二维码尺寸",
+ "confidence": "inferred",
+ "authority": "original-files",
+ "environment": {
+  "clean_room": false,
+  "engine": "builtin",
+  "engine_version": "0.6.1",
+  "host": "linux-x86_64"
+ },
+ "limitations": [
+  {
+   "code": "snapshot",
+   "message": "sha256 captured at evidence creation time (2026-11-30)"
+  }
+ ],
+ "coverage": {
+  "status": "unknown"
+ },
+ "locations": [],
+ "links": []
+}

@@ -1,0 +1,36 @@
+{
+ "id": "ev_3c50040f47cc91d431e27031ef81dd6613eb6f671d6c767f8ff0c95cf8b96637",
+ "subject": {
+  "kind": "text",
+  "sha256": "484799b02c267d9d8947848c91299aecca91b309dccac907d06fd79e76be3b1d",
+  "name": "暮光海岛_原厂资源描述报告.md"
+ },
+ "operation": "vendor_description_catalog",
+ "params": {
+  "path": "暮光海岛_原厂资源描述报告.md"
+ },
+ "result": {
+  "plain_english": "原厂描述编目报告：出版合规信息(原厂原文逐字,来源042ff8a45.da3e7.json)/资源命名体系(5808路径族分布)/镜像载荷构成(4536文件按类型)/散件31URL用途/字体精确口径(FZY4JW已镜像+2个未命中)/UI文本(7350处去重5077条)/库存保全声明",
+  "size": 11690
+ },
+ "summary": "原厂描述编目报告：出版合规信息(原厂原文逐字,来源042ff8a45.da3e7.json)/资源命名体系(5808路径族分布)/镜像载荷构成(4536文件按类型)/散件31URL用途/字体精确口径(FZY4JW已镜像+2个未命中)/UI文本(7350处去重5077条)/库存保全声明",
+ "confidence": "inferred",
+ "authority": "original-files",
+ "environment": {
+  "clean_room": false,
+  "engine": "builtin",
+  "engine_version": "0.6.1",
+  "host": "linux-x86_64"
+ },
+ "limitations": [
+  {
+   "code": "snapshot",
+   "message": "sha256 captured at evidence creation time (2026-11-30)"
+  }
+ ],
+ "coverage": {
+  "status": "unknown"
+ },
+ "locations": [],
+ "links": []
+}

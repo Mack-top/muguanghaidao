@@ -1,0 +1,36 @@
+{
+ "id": "ev_f4fefeff8e14322f56836e9b841338e2190910d2580fb998dc9f8243acb9c07d",
+ "subject": {
+  "kind": "text",
+  "sha256": "35959f861de7668c52134cbe87e152d92890a8a725fa301b9c3b4f064816599c",
+  "name": "wx-polyfill.js"
+ },
+ "operation": "gd01_local_mitigation",
+ "params": {
+  "path": "web/wx-polyfill.js"
+ },
+ "result": {
+  "plain_english": "GD-01 本地缓解:wx.showModal 实现为真实 DOM 模态(标题+可读内容+显式确定/取消按钮,Error/对象转文本,空内容渲染兜底文案);回归探针 show_modal_renders_readable_dialog",
+  "size": 38410
+ },
+ "summary": "GD-01 本地缓解:wx.showModal 实现为真实 DOM 模态(标题+可读内容+显式确定/取消按钮,Error/对象转文本,空内容渲染兜底文案);回归探针 show_modal_renders_readable_dialog",
+ "confidence": "inferred",
+ "authority": "original-files",
+ "environment": {
+  "clean_room": false,
+  "engine": "builtin",
+  "engine_version": "0.6.1",
+  "host": "linux-x86_64"
+ },
+ "limitations": [
+  {
+   "code": "snapshot",
+   "message": "sha256 captured at evidence creation time (2026-11-30)"
+  }
+ ],
+ "coverage": {
+  "status": "unknown"
+ },
+ "locations": [],
+ "links": []
+}
