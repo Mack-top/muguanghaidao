@@ -1,0 +1,109 @@
+{
+  "baseline": "011244fff905d12487c34f6971010ce0ee8f2eeb",
+  "scope": "local-only audit; review_delivery success means defect reproduced, not fixed",
+  "checks": [
+    {
+      "command": [
+        "python",
+        "audit/reproduce_launcher.py"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "stdout": "[web] \"GET /__local_health HTTP/1.1\" 200 -\n\nStopped.\n[web] \"GET /__local_health HTTP/1.1\" 200 -\nReusing the running Web acceptance server.\n[web] \"HEAD /__local_health HTTP/1.1\" 200 -\n",
+      "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 1.512s\n\nOK\n"
+    },
+    {
+      "command": [
+        "python",
+        "audit/reproduce_python.py"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "stdout": "[web] \"GET /mix-game/x/f.json?v=9&z=1 HTTP/1.1\" 200 -\n[web] \"GET /mix-game/%78/f.json HTTP/1.1\" 200 -\n[web] \"GET /page.js HTTP/1.1\" 200 -\n[web] \"GET /page.js HTTP/1.1\" 304 -\n[web] \"GET /page.js HTTP/1.1\" 200 -\n[web] code 404, message not found: /mix-game/../page.js\n[web] \"GET /mix-game/../page.js HTTP/1.1\" 404 -\n{\n  \"path_traversal_blocked_read_and_write\": true,\n  \"cdn_tls_verification_enabled\": true,\n  \"web_server_is_purely_local_no_outbound_code\": true,\n  \"verifier_reports_missing_and_exits_nonzero\": {\n    \"rc\": 1,\n    \"summary\": [\n      \"resources: config=False import_missing=2635 pack_missing=278 native=1272 zero_hit=1272\",\n      \"label-plus: config=False import_missing=1 pack_missing=1 native=0 zero_hit=0\"\n    ]\n  },\n  \"web_server_http_behaviour\": {\n    \"query_string_ok\": true,\n    \"percent_encoding_ok\": true,\n    \"etag_304_ok\": true,\n    \"gzip_ok\": true,\n    \"traversal_404_ok\": true\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "audit/reproduce_polyfill.cjs"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "stdout": "{\n  \"demo_mode_blocks_unmatched_external_http_and_ws\": true,\n  \"websocket_sends_payload_and_calls_success\": true,\n  \"persisted_key_restored_after_reload\": true,\n  \"transport_error_callbacks_fire_once\": {\n    \"failures\": 1,\n    \"completes\": 1\n  },\n  \"http_404_dispatched_to_success\": {\n    \"ok404\": 1,\n    \"fail404\": 0\n  },\n  \"wxwasm_exposes_native_constructors\": true,\n  \"localhost_asset_urls_rewritten_to_origin_relative\": true,\n  \"demo_allowlist_still_blocks_real_backends\": true,\n  \"demo_allowlist_blocks_external_mixgame_urls\": true,\n  \"show_modal_renders_readable_dialog\": true\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "ev_stage/check_local_assets.py"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "stdout": "{\n \"asset_urls_checked\": 21,\n \"mirror\": 0,\n \"local_fallback\": 21,\n \"missing\": [],\n \"vendor_static_domain_remaining\": [],\n \"ok\": true\n}\nCHECK OK: all 21 localized asset URLs resolve locally (0 mirror + 21 placeholder); 0 vendor static-domain remnants\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "ev_stage/verify_mirror.py"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "stdout": "mirror on disk: 4536 files, 178.0MB\nresources: config=True import_missing=0 pack_missing=0 native=1272 zero_hit=86\nlabel-plus: config=True import_missing=0 pack_missing=0 native=0 zero_hit=0\n===SUMMARY===\n  zero-hit: ('resources', 0, 'cc.Asset', 'remote/resources/native/00/001b4e0a-5bad-427f-b491-24b780590647.89f87')\n  zero-hit: ('resources', 5, 'cc.Asset', 'remote/resources/native/00/00fbb9b2-5932-4968-bf67-ac687470b944.adf7f')\n  zero-hit: ('resources', 17, 'cc.Asset', 'remote/resources/native/03/03ba23f1-a5f9-4aea-8faa-233644337972.ee643')\n  zero-hit: ('resources', 37, 'cc.Asset', 'remote/resources/native/08/08b7fc8a-f206-4413-acf6-43e34a8587d1.91548')\n  zero-hit: ('resources', 45, 'cc.Asset', 'remote/resources/native/0a/0a67f430-c420-4fbe-8b72-0282505ebae9.630cd')\n  zero-hit: ('resources', 56, 'cc.Asset', 'remote/resources/native/0b/0bbb462c-3e85-495f-9121-369dd15b7e8c.d0c78')\n  zero-hit: ('resources', 60, 'cc.Asset', 'remote/resources/native/0c/0c2cf004-5b5e-47cd-96fe-3efa1b3476af.5778f')\n  zero-hit: ('resources', 80, 'cc.Asset', 'remote/resources/native/11/11213db5-7a1d-4869-81c0-89e4aefe20ee.03bb8')\n  zero-hit: ('resources', 81, 'cc.Asset', 'remote/resources/native/11/1162b16a-a467-4163-9c4d-e687c19236a5.60f5d')\n  zero-hit: ('resources', 83, 'cc.Asset', 'remote/resources/native/12/122b2590-e50a-4142-9019-366380c9bc38.d0493')\n  ... and 76 more\nVERIFY OK: all expected resources present and non-empty.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "ev_stage/verify_http_serve.py",
+        "--url",
+        "http://127.0.0.1:9234"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "stdout": "verify_http_serve: 4612 URLs against http://127.0.0.1:9234\n----\nok=4612 fail=0 / total=4612\nBOOT-CHAIN OK: every asset the game requests is served with HTTP 200.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "npm",
+        "audit",
+        "--json"
+      ],
+      "cwd": "tools_automator",
+      "exit_code": 0,
+      "stdout": "{\n  \"auditReportVersion\": 2,\n  \"vulnerabilities\": {},\n  \"metadata\": {\n    \"vulnerabilities\": {\n      \"info\": 0,\n      \"low\": 0,\n      \"moderate\": 0,\n      \"high\": 0,\n      \"critical\": 0,\n      \"total\": 0\n    },\n    \"dependencies\": {\n      \"prod\": 76,\n      \"dev\": 0,\n      \"optional\": 0,\n      \"peer\": 0,\n      \"peerOptional\": 0,\n      \"total\": 75\n    }\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "npm",
+        "test"
+      ],
+      "cwd": "tools_automator",
+      "exit_code": 1,
+      "stdout": "\n> tools_automator@1.0.0 test\n> echo \"Error: no test specified\" && exit 1\n\nError: no test specified\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "audit/review_delivery.py"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "stdout": "[web] \"GET /__local_health HTTP/1.1\" 200 -\n[web] code 404, message not found: /game.js\n[web] \"GET /game.js HTTP/1.1\" 404 -\n[web] \"GET /serve.py HTTP/1.1\" 200 -\n[web] \"GET /wx-polyfill.js HTTP/1.1\" 200 -\n[web] \"GET /wx-polyfill.js HTTP/1.1\" 200 -\n{\n  \"mode\": \"known-defect reproduction, not a release gate\",\n  \"wrong_html_for_all_asset_urls_accepted\": {\n    \"exit\": 0,\n    \"summary\": [\n      \"ok=4612 fail=0 / total=4612\",\n      \"BOOT-CHAIN OK: every asset the game requests is served with HTTP 200.\"\n    ]\n  },\n  \"launcher_accepts_six_empty_files_without_boot_assets\": true,\n  \"health_true_with_empty_resource_roots\": true,\n  \"server_python_source_publicly_served\": 200,\n  \"gzip_sent_despite_q_zero\": true,\n  \"identity_variant_missing_vary\": true,\n  \"mirror_verifier_ignores_all_native_missing\": {\n    \"simulated_native_zero_hit\": 1272,\n    \"result\": \"VERIFY OK: all expected resources present and non-empty.\"\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "audit/review_delivery.cjs"
+      ],
+      "cwd": ".",
+      "exit_code": 0,
+      "stdout": "{\n  \"mode\": \"known-defect reproduction, not a security pass\",\n  \"request_allowlist_backslash_bypass\": {\n    \"input\": \"/\\\\external.invalid/blocked\",\n    \"browserResolution\": \"https://external.invalid/blocked\"\n  },\n  \"fsUtils_external_fetch_not_blocked\": \"https://external.invalid/asset.txt\",\n  \"fsUtils_readText_404_reported_as_success\": {\n    \"error\": null,\n    \"data\": \"NOT_FOUND\"\n  },\n  \"fsUtils_downloadFile_404_reported_as_success\": {\n    \"error\": null,\n    \"byteLength\": 3\n  }\n}\n",
+      "stderr": ""
+    }
+  ]
+}
