@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+/* ===== 暮光海岛 正式运营平台 · 全局视觉基线 ===== */
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: #0b160f;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* 细滚动条（深林主题） */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2f5c3f transparent;
+}
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: #2f5c3f;
+  border-radius: 999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: #4b7756;
+}
+
+/* 数字等宽，避免 KPI 跳动 */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 暮光氛围：页面底部极光渐隐 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(1200px 500px at 50% -10%, rgba(251, 191, 36, 0.05), transparent 60%),
+    radial-gradient(900px 420px at 85% 110%, rgba(74, 222, 128, 0.06), transparent 60%);
+}
+
+@keyframes float-reward {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 14px) scale(0.85);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1.06);
+  }
+  75% {
+    opacity: 1;
+    transform: translate(-50%, -18px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -52px) scale(0.95);
+  }
+}
+.animate-float-reward {
+  animation: float-reward 1.7s ease-out forwards;
+}
+
+@keyframes mail-badge {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.25);
+  }
+}
+.animate-mail-badge {
+  animation: mail-badge 1.6s ease-in-out infinite;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-toast-in {
+  animation: toast-in 0.25s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

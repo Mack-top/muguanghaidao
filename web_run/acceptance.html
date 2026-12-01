@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>暮光海岛 · 启动画面与 UI 美术验收台</title>
+<style>
+  :root{
+    --bg:#0d1510; --bg2:#111c15; --card:#16241b; --card2:#1b2c21;
+    --line:#2a3d2f; --line2:#375041;
+    --ink:#e9f0e6; --ink2:#a9bda8; --ink3:#7d917e;
+    --gold:#e8b962; --gold2:#c99b45;
+    --ok:#5fd08a; --bad:#e8705f; --wait:#e8b962; --none:#6d7f70;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(1200px 600px at 20% -10%,#1c2f21 0%,transparent 60%),var(--bg);
+    color:var(--ink);
+    font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--gold)}
+  .wrap{max-width:1560px;margin:0 auto;padding:18px 20px 60px}
+
+  /* ---------- header ---------- */
+  header{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;
+    padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:16px}
+  h1{margin:0;font-size:20px;letter-spacing:.5px}
+  h1 small{display:block;font-size:12px;font-weight:400;color:var(--ink3);letter-spacing:0;margin-top:4px}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--ink2)}
+  .chip{border:1px solid var(--line2);background:#14201a;border-radius:999px;padding:4px 10px;white-space:nowrap}
+  .chip b{color:var(--gold);font-weight:600}
+
+  /* ---------- tabs ---------- */
+  .tabs{display:flex;gap:6px;margin-bottom:14px}
+  .tab{border:1px solid var(--line);background:var(--card);color:var(--ink2);cursor:pointer;
+    padding:8px 16px;border-radius:9px;font-size:13px}
+  .tab.on{border-color:var(--gold2);color:var(--gold);background:#1d2a1d}
+  .panel{display:none}
+  .panel.on{display:block}
+
+  /* ---------- layout ---------- */
+  .stage-grid{display:grid;grid-template-columns:minmax(420px,520px) minmax(0,1fr);gap:18px;align-items:start}
+  @media (max-width:1080px){ .stage-grid{grid-template-columns:1fr} }
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:10px 14px;border-bottom:1px solid var(--line);background:var(--card2)}
+  .card-h h2{margin:0;font-size:13px;font-weight:600;letter-spacing:.4px}
+  .card-b{padding:14px}
+
+  /* ---------- device stage ---------- */
+  .dev-bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+  .dev{border:1px solid var(--line2);background:#14201a;color:var(--ink2);border-radius:8px;
+    padding:5px 10px;font-size:12px;cursor:pointer}
+  .dev.on{border-color:var(--gold2);color:var(--gold);background:#24301f}
+  .stagebox{background:#080d09;border:1px solid var(--line);border-radius:12px;
+    display:flex;align-items:center;justify-content:center;padding:10px;min-height:420px}
+  #stage{width:390px;height:844px;max-width:100%;border:0;border-radius:8px;background:#000;
+    transform-origin:top center}
+  .stage-note{font-size:12px;color:var(--ink3);margin-top:8px;line-height:1.7}
+  .stage-note b{color:var(--ink2);font-weight:600}
+
+  /* ---------- checklist ---------- */
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+  .btn{border:1px solid var(--line2);background:#16241b;color:var(--ink);border-radius:8px;
+    padding:7px 12px;font-size:12.5px;cursor:pointer;transition:.15s}
+  .btn:hover{border-color:var(--gold2);color:var(--gold)}
+  .btn.primary{border-color:var(--gold2);color:#20180a;background:linear-gradient(180deg,#efc473,#d8a851);font-weight:600}
+  .btn.sm{padding:4px 9px;font-size:12px}
+
+  .prog{display:flex;align-items:center;gap:12px;margin-left:auto}
+  .bar{width:180px;height:8px;background:#22332a;border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+  .bar > i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#4fae74,#8fd6a4);transition:width .25s}
+  .prog span{font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
+
+  .group{margin-bottom:18px}
+  .group-h{display:flex;align-items:center;gap:10px;margin:0 0 8px;
+    font-size:12.5px;color:var(--gold);letter-spacing:1px}
+  .group-h::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  .item{background:var(--card2);border:1px solid var(--line);border-left:3px solid var(--none);
+    border-radius:10px;padding:10px 12px;margin-bottom:8px;transition:.18s}
+  .item.s-ok{border-left-color:var(--ok)}
+  .item.s-bad{border-left-color:var(--bad)}
+  .item.s-wait{border-left-color:var(--wait)}
+  .item-top{display:flex;gap:10px;align-items:flex-start}
+  .idx{font-size:11px;color:var(--ink3);min-width:22px;padding-top:2px;font-variant-numeric:tabular-nums}
+  .body{flex:1;min-width:0}
+  .title{font-size:13.5px;color:var(--ink);cursor:pointer}
+  .hint{font-size:12px;color:var(--ink3);margin-top:3px;line-height:1.65;display:none}
+  .item.open .hint{display:block}
+  .seg{display:flex;gap:4px;flex-shrink:0}
+  .seg button{border:1px solid var(--line2);background:transparent;color:var(--ink3);
+    font-size:11.5px;padding:3px 8px;border-radius:6px;cursor:pointer;white-space:nowrap}
+  .seg button:hover{color:var(--ink)}
+  .seg button.on[data-v="ok"]{background:#1e3d2a;border-color:#3f7d55;color:#8fe3ad}
+  .seg button.on[data-v="bad"]{background:#3d211c;border-color:#7d433a;color:#f19b8c}
+  .seg button.on[data-v="wait"]{background:#3a3018;border-color:#7d6730;color:#f0cf8c}
+  .note{width:100%;margin-top:8px;background:#101a13;border:1px solid var(--line);border-radius:7px;
+    color:var(--ink);font:12px/1.6 inherit;padding:6px 8px;resize:vertical;display:none}
+  .item.open .note{display:block}
+  .item.open{background:#1a2a1f}
+
+  /* ---------- gallery ---------- */
+  .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+  .shot{background:var(--card2);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:zoom-in}
+  .shot img{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:#060a07}
+  .shot .cap{padding:8px 10px;font-size:12px;color:var(--ink2)}
+  .shot .cap b{display:block;color:var(--gold);font-size:12px;margin-bottom:2px}
+  #lb{position:fixed;inset:0;background:rgba(5,8,6,.94);display:none;align-items:center;justify-content:center;
+    z-index:99;padding:24px;cursor:zoom-out}
+  #lb.on{display:flex}
+  #lb img{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+
+  /* ---------- summary ---------- */
+  .sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:12px}
+  .kpi{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .kpi b{display:block;font-size:22px;font-variant-numeric:tabular-nums;line-height:1.2}
+  .kpi span{font-size:11.5px;color:var(--ink3)}
+  .kpi.ok b{color:var(--ok)} .kpi.bad b{color:var(--bad)} .kpi.wait b{color:var(--wait)} .kpi.none b{color:var(--none)}
+  textarea.concl{width:100%;min-height:96px;background:#101a13;border:1px solid var(--line);
+    border-radius:9px;color:var(--ink);font:13px/1.7 inherit;padding:10px;resize:vertical}
+
+  .scope{background:#13201a;border:1px solid var(--line);border-left:3px solid var(--gold2);
+    border-radius:10px;padding:10px 14px;font-size:12.5px;color:var(--ink2);margin-bottom:14px;line-height:1.75}
+  .scope b{color:var(--gold)}
+  .scope .no{color:#f19b8c}
+  footer{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink3);line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>暮光海岛 · 启动画面与 UI 美术验收台
+      <small>范围：启动链路首屏 / 加载反馈 / 场景与角色美术 / 合规文本 / 多机型适配（不含玩法）</small>
+    </h1>
+    <div class="meta">
+      <span class="chip">环境 <b>本地 Web 研究环境</b></span>
+      <span class="chip">账号服 <b>离线模拟（DEMO）</b></span>
+      <span class="chip">构建 <b>version 2548</b></span>
+      <span class="chip">清单 <b>29 项</b></span>
+    </div>
+  </header>
+
+  <div class="scope">
+    <b>本次只看两件事：启动画面能不能正常呈现，UI 美术质量是否达标。</b>
+    可用范围：引擎启动 → 品牌 logo → 加载进度 → 场景与角色渲染 → 底部合规信息。<br />
+    <span class="no">不覆盖：</span>登录后玩法、背包/战斗/社交等游戏内界面、音效音频、真实支付与广告——这些需要真实登录态与服务端，不在本轮验收内。
+  </div>
+
+  <div class="tabs">
+    <button class="tab on" data-tab="live">在线验收</button>
+    <button class="tab" data-tab="gal">截图留档</button>
+    <button class="tab" data-tab="res">验收结论</button>
+  </div>
+
+  <!-- ============ 在线验收 ============ -->
+  <div class="panel on" id="p-live">
+    <div class="stage-grid">
+
+      <!-- 左：实时画面 -->
+      <div class="card">
+        <div class="card-h">
+          <h2>实时画面</h2>
+          <span style="font-size:11.5px;color:var(--ink3)" id="devLabel">390 × 844</span>
+        </div>
+        <div class="card-b">
+          <div class="dev-bar">
+            <button class="dev on" data-w="390" data-h="844">iPhone 14</button>
+            <button class="dev" data-w="375" data-h="667">iPhone SE</button>
+            <button class="dev" data-w="360" data-h="780">安卓常见</button>
+            <button class="dev" data-w="430" data-h="932">大屏 Pro Max</button>
+            <button class="dev" data-w="768" data-h="1024">平板 4:3</button>
+            <button class="dev" data-w="0" data-h="0">自适应</button>
+          </div>
+          <div class="stagebox">
+            <iframe id="stage" src="/" title="game"></iframe>
+          </div>
+          <div class="dev-bar" style="margin:10px 0 0">
+            <button class="btn sm" id="reload">重新加载</button>
+            <button class="btn sm" id="shotNow">截当前画面</button>
+            <a class="btn sm" href="/" target="_blank" style="text-decoration:none;display:inline-block">新窗口打开</a>
+          </div>
+          <div class="stage-note">
+            <b>操作提示：</b>切分辨率会重新加载游戏，约 15～20 秒进入稳定画面。首帧出现后可对照右侧清单逐项核。
+            画面卡在「连接中..」属预期——本轮只验收渲染，不要求进入玩法。
+          </div>
+        </div>
+      </div>
+
+      <!-- 右：清单 -->
+      <div class="card">
+        <div class="card-h">
+          <h2>验收清单</h2>
+          <div class="prog">
+            <div class="bar"><i id="bar"></i></div>
+            <span id="progTxt">0 / 29</span>
+          </div>
+        </div>
+        <div class="card-b">
+          <div class="toolbar">
+            <button class="btn sm" id="expandAll">展开说明</button>
+            <button class="btn sm" id="onlyTodo">只看未验</button>
+            <button class="btn sm" id="resetBtn">重置</button>
+            <button class="btn primary sm" id="exportBtn" style="margin-left:auto">导出结果</button>
+          </div>
+          <div id="list"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============ 截图留档 ============ -->
+  <div class="panel" id="p-gal">
+    <div class="card">
+      <div class="card-h"><h2>启动画面多分辨率留档</h2>
+        <span style="font-size:11.5px;color:var(--ink3)">点击图片放大 · 本轮实测抓取</span></div>
+      <div class="card-b">
+        <div class="gal">
+          <div class="shot"><img src="shots/ui_loading_early.png" alt="启动6秒"><div class="cap"><b>启动约 6 秒 · 390×844</b>logo 完整、进度条接近满格、提示弹层已出现</div></div>
+          <div class="shot"><img src="shots/ui_loading_done.png" alt="稳定态"><div class="cap"><b>稳定态 · 390×844</b>「连接中..」状态与底部合规信息完整</div></div>
+          <div class="shot"><img src="shots/ui_375x667.png" alt="375x667"><div class="cap"><b>375 × 667（16:9 短屏）</b>纵向空间最紧，检查底部文字是否被挤压</div></div>
+          <div class="shot"><img src="shots/ui_360x780.png" alt="360x780"><div class="cap"><b>360 × 780（安卓常见）</b>最窄宽度，检查文字换行与 logo 缩放</div></div>
+          <div class="shot"><img src="shots/ui_430x932.png" alt="430x932"><div class="cap"><b>430 × 932（大屏）</b>检查元素是否被拉散、间距是否失衡</div></div>
+          <div class="shot"><img src="shots/ui_768x1024.png" alt="768x1024"><div class="cap"><b>768 × 1024（平板 4:3）</b>非手机比例，检查上下填充区与内容居中</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 结论 ============ -->
+  <div class="panel" id="p-res">
+    <div class="card">
+      <div class="card-h"><h2>验收结论</h2><span style="font-size:11.5px;color:var(--ink3)">自动汇总 · 可随清单实时更新</span></div>
+      <div class="card-b">
+        <div class="sum">
+          <div class="kpi ok"><b id="kOk">0</b><span>通过</span></div>
+          <div class="kpi bad"><b id="kBad">0</b><span>不通过</span></div>
+          <div class="kpi wait"><b id="kWait">0</b><span>待确认</span></div>
+          <div class="kpi none"><b id="kNone">29</b><span>未验</span></div>
+          <div class="kpi"><b id="kRate">0%</b><span>通过率</span></div>
+        </div>
+        <div style="font-size:12.5px;color:var(--ink2);margin-bottom:6px">结论与遗留问题</div>
+        <textarea class="concl" id="concl" placeholder="例：启动画面整体通过；平板 4:3 比例下上下填充偏生硬，建议补一层渐隐；提示弹层内容为空需策划确认是否应有文案。"></textarea>
+        <div class="toolbar" style="margin-top:12px">
+          <button class="btn primary sm" id="exportBtn2">导出 JSON</button>
+          <button class="btn sm" id="copyMd">复制 Markdown 摘要</button>
+          <span style="font-size:11.5px;color:var(--ink3)">数据保存在本机浏览器，刷新不丢</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    数据自动保存在浏览器 localStorage（键 <code>mg_ui_art_v1</code>）。导出的 JSON 可直接发给美术/策划作为返修单。<br />
+    本页仅用于启动画面与 UI 美术的本地验收，不连接真实游戏服务，不含绕过登录或服务端校验的逻辑。
+  </footer>
+</div>
+
+<div id="lb"><img alt="preview"></div>
+
+<script>
+(function(){
+  'use strict';
+  var KEY = 'mg_ui_art_v1';
+
+  var GROUPS = [
+    { name:'A 启动链路与品牌首屏', items:[
+      ['启动后 5 秒内出现品牌画面','从打开页面到首屏出现的时间。超过 5 秒会明显削弱第一印象，需确认是否为首屏资源体积问题。'],
+      ['「暮光海岛」logo 完整无裁切','四角、笔画外沿都在画面内，没有被屏幕边缘切掉。'],
+      ['logo 描边、投影与立体层次清晰','放大看边缘是否干净，有无锯齿、毛边、压缩噪点。'],
+      ['logo 装饰元素（蘑菇/幽灵）位置正常','装饰与文字的相对位置稳定，没有互相遮挡或错位。'],
+      ['右上角版本号「2548」可见且不抢主视觉','字号、透明度合适，不压在 logo 主体上。']
+    ]},
+    { name:'B 加载反馈与弹层', items:[
+      ['「正在加载资源」文案与进度条对齐','文案水平居中，与进度条间距均匀。'],
+      ['进度条底板与填充对比清晰','圆角一致、填充不溢出、无锯齿；满格时仍有可见底板。'],
+      ['「连接中..」状态文字位置合理','出现在角色上方而非压住脸部，字号与整体协调。'],
+      ['「提示」弹层标题栏样式统一','圆角、描边、字重与游戏内其他弹层一致。'],
+      ['「提示」弹层内容区是否有内容','当前实测仅显示标题与关闭提示，内容区为空，需策划/美术确认是否应有文案或插图。']
+    ]},
+    { name:'C 场景与角色美术', items:[
+      ['草地背景与角色色调统一','没有突兀色差，整体在同一套色板内。'],
+      ['主角（蘑菇鸟）造型完整清晰','五官、帽饰、翅膀细节可辨，无糊边。'],
+      ['场景道具分辨率足够','收音机、大蘑菇放大后不糊，与原画精度匹配。'],
+      ['前景装饰层次分明','草花、星星、音符不遮挡主体，前后景关系清楚。'],
+      ['光影方向一致','角色投影与场景光源方向一致，没有互相矛盾。'],
+      ['整体风格统一','手绘卡通风，未混入其他风格素材。']
+    ]},
+    { name:'D 底部合规与文本', items:[
+      ['「健康游戏忠告」完整且排版居中','四句忠告齐全，行距合理，不被裁切。'],
+      ['ISBN / 批文号 / 出版单位 / 著作权人齐全','四行资质信息完整，编号可核对。'],
+      ['小字号文本在手机上仍可辨认','300% 放大后不糊、不发虚，笔画不粘连。'],
+      ['文字与背景对比度足够','深色底上可读，不依赖放大才能看清。'],
+      ['无错别字、断行错误、文字溢出','逐行核对文案，特别注意长英文编号的换行位置。']
+    ]},
+    { name:'E 适配与交互', items:[
+      ['刘海屏安全区内无关键元素被遮挡','顶部版本号、底部合规信息不被刘海/圆角遮挡。'],
+      ['多种屏幕比例下无裁切或拉伸','19.5:9、16:9、4:3 三种比例逐一比对，元素比例不失真。'],
+      ['超长屏上下填充区过渡自然','平板比例下上下留出近黑区域，检查是否生硬、是否需要渐隐。'],
+      ['可点击元素热区足够','关闭/确认类元素点击区域不小于 44×44。'],
+      ['改变窗口尺寸后 UI 自适应重排','拖动窗口大小，元素不重叠、不越界。']
+    ]},
+    { name:'F 已知项与边界（记录用）', items:[
+      ['进度条长期停在接近满格','因等待服务端连接，属当前环境预期表现，非渲染缺陷。'],
+      ['「显示日志」按钮为研究环境注入','非游戏原生 UI，正式包中不存在，验收时忽略。'],
+      ['音频与骨骼动画表现','本轮未纳入音画同步验收，仅确认渲染无报错。']
+    ]}
+  ];
+
+  var state = load();
+  function load(){
+    try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; }
+  }
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
+  }
+
+  var flat = [];
+  var listEl = document.getElementById('list');
+  var gIdx = 0;
+  GROUPS.forEach(function(g){
+    var gh = document.createElement('div');
+    gh.className = 'group-h';
+    gh.textContent = g.name;
+    listEl.appendChild(gh);
+
+    g.items.forEach(function(it){
+      var no = flat.length + 1;
+      flat.push({ no:no, group:g.name, title:it[0], hint:it[1] });
+      var rec = state[no] || {};
+
+      var el = document.createElement('div');
+      el.className = 'item' + (rec.v ? ' s-' + rec.v : '');
+      el.dataset.no = no;
+
+      el.innerHTML =
+        '<div class="item-top">' +
+          '<div class="idx">' + String(no).padStart(2,'0') + '</div>' +
+          '<div class="body">' +
+            '<div class="title">' + esc(it[0]) + '</div>' +
+            '<div class="hint">' + esc(it[1]) + '</div>' +
+          '</div>' +
+          '<div class="seg">' +
+            '<button data-v="ok">通过</button>' +
+            '<button data-v="bad">不通过</button>' +
+            '<button data-v="wait">待确认</button>' +
+          '</div>' +
+        '</div>' +
+        '<textarea class="note" placeholder="备注 / 问题描述 / 截图文件名">' + esc(rec.n || '') + '</textarea>';
+
+      if(rec.v) el.querySelector('.seg button[data-v="'+rec.v+'"]').classList.add('on');
+      if(rec.n) el.querySelector('.note').value = rec.n;
+
+      el.querySelector('.title').onclick = function(){ el.classList.toggle('open'); };
+
+      el.querySelectorAll('.seg button').forEach(function(b){
+        b.onclick = function(){
+          var v = b.dataset.v;
+          var cur = (state[no] && state[no].v) || '';
+          var next = cur === v ? '' : v;
+          state[no] = state[no] || {};
+          if(next){ state[no].v = next; } else { delete state[no].v; }
+          el.className = 'item' + (next ? ' s-' + next : '') + (el.classList.contains('open') ? ' open' : '');
+          el.querySelectorAll('.seg button').forEach(function(x){ x.classList.remove('on'); });
+          if(next) b.classList.add('on');
+          if(next && next !== 'ok') el.classList.add('open');
+          save(); render();
+        };
+      });
+
+      var ta = el.querySelector('.note');
+      ta.oninput = function(){
+        state[no] = state[no] || {};
+        state[no].n = ta.value;
+        save();
+      };
+
+      listEl.appendChild(el);
+    });
+  });
+
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
+  }); }
+
+  function counts(){
+    var c = { ok:0, bad:0, wait:0, none:0 };
+    flat.forEach(function(f){
+      var v = state[f.no] && state[f.no].v;
+      if(v === 'ok') c.ok++; else if(v === 'bad') c.bad++; else if(v === 'wait') c.wait++; else c.none++;
+    });
+    return c;
+  }
+
+  function render(){
+    var c = counts(), total = flat.length, done = c.ok + c.bad + c.wait;
+    var pct = Math.round(done / total * 100);
+    document.getElementById('bar').style.width = pct + '%';
+    document.getElementById('progTxt').textContent = done + ' / ' + total;
+    document.getElementById('kOk').textContent = c.ok;
+    document.getElementById('kBad').textContent = c.bad;
+    document.getElementById('kWait').textContent = c.wait;
+    document.getElementById('kNone').textContent = c.none;
+    document.getElementById('kRate').textContent = Math.round(c.ok / total * 100) + '%';
+  }
+
+  /* ---------- 工具栏 ---------- */
+  var onlyTodo = false;
+  document.getElementById('expandAll').onclick = function(e){
+    var open = this.textContent === '展开说明';
+    document.querySelectorAll('.item').forEach(function(it){ it.classList.toggle('open', open); });
+    this.textContent = open ? '收起说明' : '展开说明';
+  };
+  document.getElementById('onlyTodo').onclick = function(){
+    onlyTodo = !onlyTodo;
+    this.textContent = onlyTodo ? '显示全部' : '只看未验';
+    document.querySelectorAll('.item').forEach(function(it){
+      var no = +it.dataset.no;
+      var v = state[no] && state[no].v;
+      var hide = onlyTodo && (v === 'ok');
+      it.style.display = hide ? 'none' : '';
+    });
+  };
+  document.getElementById('resetBtn').onclick = function(){
+    if(!confirm('清空所有验收标记与备注？此操作不可撤销。')) return;
+    state = {}; save();
+    location.reload();
+  };
+
+  /* ---------- 导出 ---------- */
+  function buildJSON(){
+    var c = counts();
+    return {
+      project:'暮光海岛', scope:'启动画面与 UI 美术', build:'2548',
+      exportedAt:new Date().toISOString(),
+      counts:c, conclusion:document.getElementById('concl').value,
+      items:flat.map(function(f){
+        var r = state[f.no] || {};
+        return { no:f.no, group:f.group, title:f.title,
+          status: r.v === 'ok' ? '通过' : r.v === 'bad' ? '不通过' : r.v === 'wait' ? '待确认' : '未验',
+          note: r.n || '' };
+      })
+    };
+  }
+  document.getElementById('exportBtn').onclick = doExport;
+  document.getElementById('exportBtn2').onclick = doExport;
+  function doExport(){
+    var blob = new Blob([JSON.stringify(buildJSON(), null, 2)], {type:'application/json'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '暮光海岛_UI美术验收_' + new Date().toISOString().slice(0,10) + '.json';
+    a.click(); URL.revokeObjectURL(a.href);
+  }
+  document.getElementById('copyMd').onclick = function(){
+    var d = buildJSON(), c = d.counts;
+    var md = '# 暮光海岛 · 启动画面与 UI 美术验收\n\n'
+      + '- 构建：' + d.build + '\n- 时间：' + d.exportedAt + '\n'
+      + '- 结果：通过 ' + c.ok + ' / 不通过 ' + c.bad + ' / 待确认 ' + c.wait + ' / 未验 ' + c.none + '\n\n';
+    var bad = d.items.filter(function(i){ return i.status !== '通过' && i.status !== '未验'; });
+    if(bad.length){
+      md += '## 需处理项\n\n';
+      bad.forEach(function(i){ md += '- [' + i.status + '] ' + i.no + '. ' + i.title + (i.note ? '：' + i.note : '') + '\n'; });
+      md += '\n';
+    }
+    if(d.conclusion) md += '## 结论\n\n' + d.conclusion + '\n';
+    navigator.clipboard.writeText(md).then(function(){
+      var b = document.getElementById('copyMd'), t = b.textContent;
+      b.textContent = '已复制'; setTimeout(function(){ b.textContent = t; }, 1500);
+    });
+  };
+
+  /* ---------- 结论框 ---------- */
+  var concl = document.getElementById('concl');
+  if(state.__concl) concl.value = state.__concl;
+  concl.oninput = function(){ state.__concl = concl.value; save(); };
+
+  /* ---------- 实时画面 ---------- */
+  var stage = document.getElementById('stage');
+  var devLabel = document.getElementById('devLabel');
+  var stagebox = document.querySelector('.stagebox');
+
+  function fit(){
+    var w = parseInt(stage.dataset.w, 10) || 0;
+    var h = parseInt(stage.dataset.h, 10) || 0;
+    var availW = stagebox.clientWidth - 24;
+    var availH = Math.max(420, window.innerHeight - 240);
+    if(!w || !h){
+      stage.style.width = availW + 'px';
+      stage.style.height = availH + 'px';
+      stage.style.transform = 'none';
+      devLabel.textContent = '自适应';
+      return;
+    }
+    var scale = Math.min(1, availW / w, availH / h);
+    stage.style.width = w + 'px';
+    stage.style.height = h + 'px';
+    stage.style.transform = 'scale(' + scale + ')';
+    stage.style.marginBottom = (h * scale - h) + 'px';
+    devLabel.textContent = w + ' × ' + h + (scale < 1 ? '（缩放 ' + Math.round(scale*100) + '%）' : '');
+  }
+
+  document.querySelectorAll('.dev').forEach(function(b){
+    b.onclick = function(){
+      document.querySelectorAll('.dev').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      stage.dataset.w = b.dataset.w;
+      stage.dataset.h = b.dataset.h;
+      fit();
+      stage.src = '/?r=' + Date.now();
+    };
+  });
+
+  document.getElementById('reload').onclick = function(){ stage.src = '/?r=' + Date.now(); };
+  document.getElementById('shotNow').onclick = function(){
+    // 提示用户用系统截图，因为跨 iframe 无法直接取 canvas 像素
+    alert('请用截图工具截取左侧画面，或点「新窗口打开」后在浏览器里截图保存，再粘贴到对应条目的备注里。');
+  };
+
+  window.addEventListener('resize', fit);
+  fit();
+  render();
+
+  /* ---------- 标签页 ---------- */
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.onclick = function(){
+      document.querySelectorAll('.tab').forEach(function(x){ x.classList.remove('on'); });
+      document.querySelectorAll('.panel').forEach(function(x){ x.classList.remove('on'); });
+      t.classList.add('on');
+      document.getElementById('p-' + t.dataset.tab).classList.add('on');
+      if(t.dataset.tab === 'live') fit();
+    };
+  });
+
+  /* ---------- 灯箱 ---------- */
+  var lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
+  document.querySelectorAll('.shot img').forEach(function(img){
+    img.onclick = function(){ lbImg.src = img.src; lb.classList.add('on'); };
+  });
+  lb.onclick = function(){ lb.classList.remove('on'); };
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') lb.classList.remove('on'); });
+})();
+</script>
+</body>
+</html>

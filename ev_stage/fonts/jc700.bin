@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>404页面不存在 - 查字体网</title>
+    <link rel="stylesheet" href="/assets/css/common.css?v=1794894008">
+<link rel="stylesheet" href="https://cdn.qikekeji.com/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<link type="image/x-icon" rel="shortcut icon" href="/assets/images/favicon.png">
+
+
+</head>
+<body class="page-404">
+<header class="site-header">
+    <div class="site-container header-inner">
+        <a class="site-brand" href="/" aria-label="查字体网首页">
+            <img class="brand-logo" src="/assets/images/favicon.png" width="40" height="40" alt="" aria-hidden="true">
+            <span class="brand-copy">
+                <strong>查字体网</strong>
+                <small>CHAZITI</small>
+            </span>
+        </a>
+        <nav class="site-nav" aria-label="主导航">
+            <a href="/">首页</a>
+            <a href="/free/">免费字体库</a>
+            <a href="/check/">商用检查</a>
+        </nav>
+        <a class="header-link" href="/about.html">关于查字体</a>
+    </div>
+</header>
+
+<main class="error-page">
+    <div class="site-container">
+        <p class="error-code">404</p>
+        <h1>这一页，暂时没有找到。</h1>
+        <p class="error-description">链接可能已失效，或页面地址有误。你可以回到字体库，继续寻找合适的字体。</p>
+        <div class="error-actions">
+            <a class="button button-primary" href="/">回到首页</a>
+            <a class="button button-outline" href="/free/">浏览字体库</a>
+        </div>
+        <nav class="error-suggestions" aria-label="其他去处">
+            <span>也可以看看</span>
+            <a href="/free/">免费字体</a>
+            <a href="/check/">商用检查</a>
+            <a href="/about.html">关于查字体网</a>
+        </nav>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="site-container">
+        <div class="footer-main">
+            <div class="footer-brand">
+                <a class="site-brand" href="/" aria-label="查字体网首页">
+                    <img class="brand-logo" src="/assets/images/favicon.png" width="40" height="40" alt="" aria-hidden="true">
+                    <span class="brand-copy">
+                        <strong>查字体网</strong>
+                        <small>CHAZITI</small>
+                    </span>
+                </a>
+                <p class="footer-intro">非营利性字体资料网站，致力于整理字体信息、提供效果预览与获取指引，帮助你了解字体并尊重创作者权益。使用前请核对原作者的授权说明。</p>
+            </div>
+            <div class="footer-links">
+                <section class="footer-group">
+                    <h2 class="footer-heading">站内导航</h2>
+                    <ul>
+                        <li><a href="/">首页</a></li>
+                        <li><a href="/free/">免费字体大全</a></li>
+                        <li><a href="/check/">商用检查</a></li>
+                        <li><a href="/font-encyclopedia.html">字体百科</a></li>
+                        <li><a href="/faqs.html">常见问答</a></li>
+                        <li><a rel="nofollow" href="/about.html">关于我们</a></li>
+                    </ul>
+                </section>
+                <section class="footer-group">
+                    <h2 class="footer-heading">站点条款</h2>
+                    <ul>
+                        <li><a rel="nofollow" href="/statement.html">网站声明</a></li>
+                        <li><a rel="nofollow" href="/terms-of-service.html">服务条款</a></li>
+                        <li><a rel="nofollow" href="/privacy-policy.html">隐私政策</a></li>
+                        <li><a rel="nofollow" href="/cookie-policy.html">Cookie政策</a></li>
+                    </ul>
+                </section>
+                <section class="footer-group">
+                    <h2 class="footer-heading">联系交流</h2>
+                    <ul>
+                        <li><a rel="nofollow" href="/contact.html">联系我们</a></li>
+                        <li><a title="点击打开QQ交流：2011689829" target="_blank" rel="nofollow noopener noreferrer" href="http://wpa.qq.com/msgrd?v=3&amp;uin=2011689829&amp;site=qq&amp;menu=yes">QQ：2011689829</a></li>
+                    </ul>
+                </section>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="footer-friends">
+                <span>友情链接</span>
+                <a href="https://uutool.cn" target="_blank" rel="nofollow noopener noreferrer">UU在线工具</a>
+                                <a href="https://www.mfonts.cn/" target="_blank" rel="nofollow noopener noreferrer">字库星球</a>
+            </p>
+            <p class="footer-copyright">
+                <span>Copyright © 2026 <a href="/">查字体网</a> All Rights Reserved</span>
+                <a rel="nofollow" href="http://beian.miit.gov.cn" target="_blank">桂ICP备17007729号-30</a>
+                <a rel="nofollow" href="https://beian.mps.gov.cn/#/query/webSearch?code=45030502000840" target="_blank" class="gab">桂公网安备45030502000840号</a>
+            </p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.qikekeji.com/libs/jquery/jquery-1.9.1.min.js"></script>
+<script src="https://cdn.qikekeji.com/libs/vue/2.5.17/vue.min.js"></script>
+<script src="https://cdn.qikekeji.com/libs/layer/3.0.3/layer.js"></script>
+<script src="https://cdn.qikekeji.com/libs/clipboard/2.0.1/clipboard.min.js"></script>
+<script>
+    // 生成仅用于本地保存的随机访客标识，不作为服务端身份凭据
+    function get_user_id() {
+        if (window.crypto && typeof window.crypto.getRandomValues === 'function' && typeof Uint8Array !== 'undefined') {
+            var randomBytes = new Uint8Array(16); // 浏览器生成的随机字节
+            window.crypto.getRandomValues(randomBytes);
+            var visitorId = ''; // 十六进制访客标识
+            for (var byteIndex = 0; byteIndex < randomBytes.length; byteIndex++) {
+                visitorId += ('0' + randomBytes[byteIndex].toString(16)).slice(-2);
+            }
+            return visitorId;
+        }
+        var fallbackId = ''; // 旧浏览器使用的随机访客标识
+        for (var digitIndex = 0; digitIndex < 32; digitIndex++) {
+            fallbackId += Math.floor(Math.random() * 16).toString(16);
+        }
+        return fallbackId;
+    }
+</script>
+<script src="/assets/js/common.min.js?v=1794887570"></script>
+<script src="https://cdn.qikekeji.com/libs/requirejs/require.js"></script>
+<script>
+    // 为商用检查页复用已加载的全局依赖，避免重复加载
+    define('jquery', [], function () {
+        return window.jQuery;
+    });
+    // 为旧页面提供全局 Vue 的模块入口
+    define('vue', [], function () {
+        return window.Vue;
+    });
+    // 为旧页面提供全局弹窗的模块入口
+    define('layers', [], function () {
+        return window.layer;
+    });
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Z9YZ4L2WBL"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+        dataLayer.push(arguments);
+    }
+
+    gtag('js', new Date());
+
+    gtag('config', 'G-Z9YZ4L2WBL');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4844968020329761"
+        crossorigin="anonymous"></script>
+
+</body>
+</html>
